@@ -1,0 +1,43 @@
+## Usage
+
+```tsx
+import { StatusDot } from "@/components/ui/status-dot"
+```
+
+```tsx
+<StatusDot status="online" />
+```
+
+Status Dot is a `<span>` with a color for each status: green for `online`, amber for `away`, red for `busy` and gray for `offline`. Set the size with a class such as `size-3`.
+
+## Examples
+
+### Pulse
+
+`pulse` adds a ring that grows and fades around the dot, for something live. It doesn't run when the reader has turned on reduced motion.
+
+<ComponentPreview name="status-dot-pulse" />
+
+### On an avatar
+
+Put the dot inside an [Avatar](/docs/components/avatar) and pin it to the corner. The ring in the background color cuts it out from the photo.
+
+<ComponentPreview name="status-dot-avatar" />
+
+## API Reference
+
+### StatusDot
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `status` | `"online" \| "away" \| "busy" \| "offline"` | `"online"` |
+| `pulse` | `boolean` | `false` |
+| `aria-label` | `string` | the status, e.g. `"Online"` |
+
+Takes the props of a `<span>`. `data-status` holds the status.
+
+## Accessibility
+
+- A color alone means nothing to a screen reader, so the dot is `role="img"` named after its status: "Online", "Busy". Pass `aria-label` to translate it or to say more, such as "Busy until 3 PM".
+- When text next to the dot already says the status, pass `aria-hidden="true"` so it isn't read twice, as the pulse example does.
+- The pulse is hidden under `prefers-reduced-motion: reduce`.

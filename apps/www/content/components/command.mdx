@@ -1,0 +1,160 @@
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command"
+```
+
+```tsx
+<Command label="Command menu">
+  <CommandInput placeholder="Type a command or search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem onSelect={() => console.log("calendar")}>Calendar</CommandItem>
+      <CommandItem onSelect={() => console.log("emoji")}>Search emoji</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+Command is built on [cmdk](https://cmdk.paco.me). It filters and sorts the items as you type, so you render the full list and cmdk hides what doesn't match. `CommandDialog` puts the menu in our [Dialog](/docs/components/dialog), which is built on Base UI.
+
+## Examples
+
+### Inline
+
+Render `Command` without a dialog to embed it in the page. Give it a border so it reads as one control.
+
+<ComponentPreview name="command-inline" />
+
+### Groups and shortcuts
+
+Group items under a `heading` with `CommandGroup`, and divide groups with `CommandSeparator`. `CommandShortcut` shows a key hint at the end of the item. It's only a label: bind the keys yourself.
+
+<ComponentPreview name="command-groups" />
+
+### Empty state
+
+`CommandEmpty` shows when no item matches the search. Put any content in it. This example controls the search with `value` and `onValueChange` on `CommandInput`, so it opens on a query with no matches.
+
+<ComponentPreview name="command-empty" />
+
+### Checked items
+
+Set `data-checked` on a `CommandItem` to show a check at the end of it. Use it for menus that pick one value, like a status. Items with a `CommandShortcut` don't show the check.
+
+<ComponentPreview name="command-checked" />
+
+### Dialog
+
+Open `CommandDialog` from a keyboard shortcut. Listen for ⌘K and Ctrl+K on the document and toggle `open`. Close the dialog in each item's `onSelect`.
+
+<ComponentPreview name="command-dialog" />
+
+## API Reference
+
+### Command
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | – |
+| `value` | `string` | – |
+| `defaultValue` | `string` | – |
+| `onValueChange` | `(value: string) => void` | – |
+| `shouldFilter` | `boolean` | `true` |
+| `filter` | `(value, search, keywords) => number` | – |
+| `loop` | `boolean` | `false` |
+| `disablePointerSelection` | `boolean` | `false` |
+| `vimBindings` | `boolean` | `true` |
+| `className` | `string` | – |
+
+`value` is the highlighted item, not a selection. Set `shouldFilter={false}` to filter the items yourself, for example from a server.
+
+### CommandDialog
+
+Wraps its children in our `Dialog`. Put a `Command` inside it. It also takes the Base UI Dialog root props, such as `modal`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `title` | `string` | `"Command Palette"` |
+| `description` | `string` | `"Search for a command to run..."` |
+| `showCloseButton` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`title` and `description` are visually hidden. They become the dialog's `aria-labelledby` and `aria-describedby`. `className` goes to the dialog popup.
+
+### CommandInput
+
+All other `<input>` props are passed through, except `type` and `onChange`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `onValueChange` | `(search: string) => void` | – |
+| `placeholder` | `string` | – |
+| `className` | `string` | – |
+
+### CommandList
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | – |
+| `className` | `string` | – |
+
+### CommandEmpty
+
+Shows its children when no item matches the search. Takes `className` and the props of a `<div>`.
+
+### CommandGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `heading` | `ReactNode` | – |
+| `value` | `string` | – |
+| `forceMount` | `boolean` | `false` |
+| `className` | `string` | – |
+
+### CommandItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onSelect` | `(value: string) => void` | – |
+| `value` | `string` | The item's text |
+| `keywords` | `string[]` | – |
+| `disabled` | `boolean` | `false` |
+| `forceMount` | `boolean` | `false` |
+| `data-checked` | `boolean` | – |
+| `className` | `string` | – |
+
+Pass a stable `value` when the item's text can change between renders. `keywords` adds extra words the search matches.
+
+### CommandSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `alwaysRender` | `boolean` | `false` |
+| `className` | `string` | – |
+
+The separator hides while there's a search query, unless `alwaysRender` is set.
+
+### CommandShortcut
+
+A `<span>` for a key hint. Takes `className` and the props of a `<span>`.
+
+See the [cmdk docs](https://github.com/pacocoursey/cmdk#parts-and-styling) for the full reference.
+
+## Accessibility
+
+- The input has `role="combobox"`, the list `role="listbox"` and each item `role="option"`. Focus stays in the input, and `aria-activedescendant` points at the highlighted item.
+- Up and Down arrows move the highlight. Home and End jump to the first and last item, Alt with an arrow jumps between groups, and Enter runs the item's `onSelect`. Ctrl+N and Ctrl+J move down, and Ctrl+P and Ctrl+K move up, unless `vimBindings` is `false`.
+- Pass `label` to `Command` when you use it inline. cmdk renders it as a visually hidden `<label>` for the input. In `CommandDialog`, the hidden `title` names the dialog.

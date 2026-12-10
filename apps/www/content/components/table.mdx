@@ -1,0 +1,107 @@
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+```
+
+```tsx
+<Table>
+  <TableCaption>A list of your recent invoices.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead className="w-25">Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell className="font-medium">INV001</TableCell>
+      <TableCell>Paid</TableCell>
+      <TableCell>Credit Card</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+Each part renders the native table element of the same name: `<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>` and `<caption>`. `Table` wraps the `<table>` in a `<div>` that scrolls sideways when the table is wider than its container, so a wide table doesn't stretch the page.
+
+## Examples
+
+### Footer
+
+Put totals in `TableFooter`. It renders a `<tfoot>` with a top border and a muted background.
+
+<ComponentPreview name="table-footer" />
+
+### Actions
+
+Put a dropdown menu in the last cell for per-row actions. Give each trigger its own `aria-label`, naming the row, so screen reader users can tell the buttons apart. While a menu is open, its row keeps the hover background, because `TableRow` styles any row holding an element with `aria-expanded="true"`.
+
+<ComponentPreview name="table-actions" />
+
+## API Reference
+
+### Table
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<table>` props are passed through to the `<table>`. `className` goes on the `<table>`, not on the scrolling wrapper.
+
+### TableHeader, TableBody, TableFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<thead>`, `<tbody>` and `<tfoot>` props are passed through.
+
+### TableRow
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<tr>` props are passed through.
+
+### TableHead, TableCell
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<th>` and `<td>` props are passed through, including `colSpan` and `scope`.
+
+### TableCaption
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<caption>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="table-container"` | Always, on the scrolling wrapper |
+| `data-slot="table"` | Always, on the `<table>`. The other parts use `table-header`, `table-body`, `table-footer`, `table-row`, `table-head`, `table-cell` and `table-caption` |
+| `data-state="selected"` | Set it yourself on a `TableRow` to give it the selected background |
+
+## Accessibility
+
+- The parts are native table elements, so screen readers announce rows, columns and the header of each cell.
+- `TableCaption` names the table. It must be the first child of `Table`; it's shown below the table with `caption-bottom`, but stays first in the DOM.
+- `TableHead` renders a `<th>`, which is a column header inside `TableHeader`. To mark a row header in the body, use `TableHead` with `scope="row"`.
+- Cells don't wrap text (`whitespace-nowrap`). On narrow screens the wrapper scrolls sideways instead of squeezing columns.
+- The wrapper has no `tabIndex`. Chromium browsers still let Tab focus it when it overflows, and the arrow keys then scroll it. Browsers that don't do this leave keyboard users to reach hidden columns through focusable content inside the table.

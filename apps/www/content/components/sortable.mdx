@@ -1,0 +1,75 @@
+## Usage
+
+```tsx
+import {
+  Sortable,
+  SortableHandle,
+  SortableItem,
+} from "@/components/ui/sortable"
+```
+
+```tsx
+const [tasks, setTasks] = useState([
+  { id: "a", title: "Research" },
+  { id: "b", title: "Design" },
+])
+
+<Sortable value={tasks} onValueChange={setTasks}>
+  <ol>
+    {tasks.map((task, index) => (
+      <SortableItem key={task.id} id={task.id} index={index} label={task.title}>
+        <SortableHandle />
+        {task.title}
+      </SortableItem>
+    ))}
+  </ol>
+</Sortable>
+```
+
+Sortable is built on [dnd-kit](https://dndkit.com). `Sortable` holds the drag state and calls `onValueChange` with the new order when an item drops. Each item needs a unique `id`, and `SortableItem` needs it plus its `index`. Put the items in any list element: an `<ol>`, a `<ul>` or a wrapping row.
+
+Every item reorders with the keyboard as well as the pointer. Focus a handle, press Space to pick the item up, move it with the arrow keys, and press Space to drop it or Escape to put it back.
+
+## Examples
+
+### Without a handle
+
+Leave out `SortableHandle` and the whole item drags. dnd-kit makes the item focusable and gives it the button role, so give it a visible focus style, as here.
+
+<ComponentPreview name="sortable-without-handle" />
+
+## API Reference
+
+### Sortable
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `{ id: string \| number }[]` | – |
+| `onValueChange` | `(value) => void` | – |
+
+`value` can also be an object of lists, one per group: that is how [Kanban](/docs/components/kanban) works. Then `onValueChange` runs while the item is dragged across groups, and once more with the old value if the drag is canceled.
+
+### SortableItem
+
+An `<li>`. Takes the props of an `<li>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `id` | `string \| number` | – |
+| `index` | `number` | – |
+| `label` | `string` | `String(id)` |
+| `group` | `string \| number` | – |
+| `disabled` | `boolean` | `false` |
+
+`data-dragging` is set while the item is dragged.
+
+### SortableHandle
+
+A ghost icon [Button](/docs/components/button) with a grip icon, named "Move" plus the item's `label`. Takes the props of `Button`.
+
+## Accessibility
+
+- The handle, or the item when there's no handle, is announced as draggable and is described by instructions for the keyboard.
+- Screen readers hear each step through a live region, with the item's `label` and its place: "Picked up Write the copy, position 3 of 5", "moved to position 2 of 5", "Dropped Write the copy at position 2 of 5". Always pass `label`; without it they hear the `id`.
+- Focus stays on the handle after a drop, so you can move the same item again.
+- Name the list with `aria-label` or a heading, as the examples do.

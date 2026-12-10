@@ -1,0 +1,221 @@
+## Usage
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+```
+
+```tsx
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
+
+<Combobox items={frameworks}>
+  <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
+  <ComboboxContent>
+    <ComboboxEmpty>No framework found.</ComboboxEmpty>
+    <ComboboxList>
+      {(item: string) => (
+        <ComboboxItem key={item} value={item}>
+          {item}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+Combobox is built on the [Base UI Combobox](https://base-ui.com/react/components/combobox). Pass your data to `items` and a render function to `ComboboxList`. The combobox filters the items as you type and calls the function once per match. `ComboboxInput` is an [Input Group](/docs/components/input-group) with the chevron trigger built in.
+
+## Examples
+
+### Multiple
+
+Set `multiple` to let people pick more than one item. Show the picks as chips with `ComboboxChips`, and pass the anchor from `useComboboxAnchor()` to both the chips and `ComboboxContent`, so the popup lines up with the whole field.
+
+<ComponentPreview name="combobox-multiple" />
+
+### Groups
+
+Pass groups to `items`, each with its own `items` array. Render each group with `ComboboxGroup` and `ComboboxLabel`, and its items with `ComboboxCollection`. Filtering hides groups with no matches.
+
+<ComponentPreview name="combobox-groups" />
+
+### Clear button
+
+Set `showClear` on `ComboboxInput`. The clear button appears once there's a value and takes the place of the chevron.
+
+<ComponentPreview name="combobox-clear" />
+
+### Disabled
+
+Set `disabled` on `Combobox` to disable the input and the trigger together.
+
+<ComponentPreview name="combobox-disabled" />
+
+### Auto highlight
+
+Set `autoHighlight` to highlight the first match as you type, so Enter picks it straight away.
+
+<ComponentPreview name="combobox-auto-highlight" />
+
+## API Reference
+
+### Combobox
+
+The root. It renders no element of its own.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `any[] \| Group[]` | – |
+| `value` | `Value \| Value[] \| null` | – |
+| `defaultValue` | `Value \| Value[] \| null` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `inputValue` | `string` | – |
+| `defaultInputValue` | `string` | – |
+| `onInputValueChange` | `(inputValue, eventDetails) => void` | – |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | – |
+| `autoHighlight` | `boolean` | `false` |
+| `openOnInputClick` | `boolean` | `true` |
+| `filter` | `((item, query) => boolean) \| null` | – |
+| `limit` | `number` | `-1` |
+| `itemToStringLabel` | `(value) => string` | – |
+| `isItemEqualToValue` | `(itemValue, value) => boolean` | `Object.is` |
+| `modal` | `boolean` | `false` |
+
+Set `filter` to `null` to turn off filtering, for example when the server already filters the results.
+
+### ComboboxInput
+
+The input, wrapped in an `InputGroup` with the trigger and clear buttons. Other props go to the `<input>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showTrigger` | `boolean` | `true` |
+| `showClear` | `boolean` | `false` |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `placeholder` | `string` | – |
+| `className` | `string` | – |
+| `children` | `ReactNode` | – |
+
+`className` and `size` go on the `InputGroup` wrapper, not the `<input>`. `children` render inside the wrapper, after the buttons.
+
+### ComboboxContent
+
+The popup. It wraps Base UI's `Portal`, `Positioner` and `Popup`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset` | `number \| OffsetFunction` | `6` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `alignOffset` | `number \| OffsetFunction` | `0` |
+| `anchor` | `Element \| RefObject<Element> \| VirtualElement \| () => Element` | The input |
+| `className` | `string \| (state) => string` | – |
+
+### ComboboxList
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode \| (item, index) => ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ComboboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | `null` |
+| `disabled` | `boolean` | `false` |
+| `onClick` | `(event) => void` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ComboboxGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `any[]` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ComboboxLabel
+
+The heading of a `ComboboxGroup`. Takes `className` and the props of a `<div>`.
+
+### ComboboxCollection
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `(item, index) => ReactNode` | – |
+
+### ComboboxEmpty
+
+Shows its children only when no items match. Takes `className` and the props of a `<div>`.
+
+### ComboboxSeparator
+
+A line between items or groups. Takes `className` and the props of a `<div>`.
+
+### ComboboxChips
+
+The field that holds the chips and `ComboboxChipsInput` in a multiple combobox. Takes `ref`, `className` and the props of a `<div>`.
+
+### ComboboxChip
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showRemove` | `boolean` | `true` |
+| `removeLabel` | `string` | `"Remove <text>"` |
+| `className` | `string \| (state) => string` | – |
+
+`removeLabel` is the accessible name of the icon-only remove button. When the chip's children are plain text, it defaults to "Remove" plus that text, otherwise to "Remove".
+
+### ComboboxClear
+
+The clear button that `showClear` renders. Use it directly to place the button yourself. Its accessible name is "Clear"; pass `aria-label` to change it.
+
+### ComboboxChipsInput
+
+The `<input>` inside `ComboboxChips`. Takes the same props as Base UI's `Combobox.Input`.
+
+### ComboboxTrigger
+
+The chevron button. `ComboboxInput` renders it for you, named "Show suggestions", unless `showTrigger` is `false`. Used on its own, it shows only the chevron, so give it text children or an `aria-label`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### ComboboxValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode \| (value) => ReactNode` | – |
+| `placeholder` | `ReactNode` | – |
+
+### useComboboxAnchor
+
+Returns a ref for `ComboboxChips`. Pass the same ref to `anchor` on `ComboboxContent`.
+
+See the [Base UI Combobox API](https://base-ui.com/react/components/combobox#api-reference) for the full reference.
+
+## Accessibility
+
+- The input has `role="combobox"` with `aria-expanded` and `aria-controls`. Focus stays in the input while the Up and Down arrows move the highlight.
+- Escape closes the popup. With the popup already closed, Escape clears the value.
+- With chips, Backspace in an empty input removes the last chip. Left Arrow at the start of the input moves focus to the chips, and Backspace or Delete removes the focused chip.
+- Give the input a name with `aria-label`, or a `<Label htmlFor>` that matches its `id`.
+- The chevron button is named "Show suggestions", the clear button "Clear", and each chip's remove button "Remove" plus the chip's text, so screen readers can tell them apart.

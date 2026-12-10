@@ -1,0 +1,31 @@
+## Usage
+
+```tsx
+import { useIsMobile } from "@/hooks/use-mobile"
+```
+
+```tsx
+const isMobile = useIsMobile()
+```
+
+`useIsMobile` returns `true` while the viewport is narrower than 768px, the same width as Tailwind's default `md` breakpoint, and re-renders the component when the viewport crosses it. [Sidebar](/docs/components/sidebar) uses it to switch to a sheet on small screens.
+
+It's a React hook, so call it from a Client Component (a file with `"use client"`).
+
+### Server rendering
+
+The server can't measure the viewport, so `useIsMobile` returns `false` on the server and during hydration, then the real value right after. Phones get one render of the desktop layout first. Where that would flash, prefer CSS (`md:hidden`, `max-md:flex`) and keep the hook for behavior that CSS can't express.
+
+### Change the breakpoint
+
+The width is the `MOBILE_BREAKPOINT` constant at the top of `hooks/use-mobile.ts`. Change it there, and keep it in step with the Tailwind breakpoint your layout uses.
+
+## API Reference
+
+### useIsMobile
+
+Takes no arguments.
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `isMobile` | `boolean` | `true` when `(max-width: 767px)` matches, `false` otherwise and on the server |

@@ -1,0 +1,163 @@
+## Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+```
+
+```tsx
+<Carousel aria-label="Featured products">
+  <CarouselContent>
+    <CarouselItem aria-label="1 of 3">...</CarouselItem>
+    <CarouselItem aria-label="2 of 3">...</CarouselItem>
+    <CarouselItem aria-label="3 of 3">...</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+Carousel is built on [Embla Carousel](https://www.embla-carousel.com). `CarouselPrevious` and `CarouselNext` sit outside the slides, 3rem to the left and right, so leave room for them or move them with `className`.
+
+## Examples
+
+### Sizes
+
+Each slide is full width by default. Set a `basis-*` class on `CarouselItem` to show more than one at a time.
+
+<ComponentPreview name="carousel-size" />
+
+### Spacing
+
+Slides are spaced with a negative margin on `CarouselContent` and a matching padding on each `CarouselItem`. Change both to change the gap: `-ml-1` and `pl-1` here, instead of the default `-ml-4` and `pl-4`.
+
+<ComponentPreview name="carousel-spacing" />
+
+### Orientation
+
+`orientation="vertical"` stacks the slides. Give `CarouselContent` a height, and use `-mt-*` and `pt-*` for spacing instead of `-ml-*` and `pl-*`.
+
+<ComponentPreview name="carousel-orientation" />
+
+### Dots
+
+`CarouselDots` renders one button per scroll position. The current one stretches into a pill.
+
+<ComponentPreview name="carousel-dots" />
+
+### Gallery
+
+A row of thumbnails under the slides. Each thumbnail calls `scrollTo` from `useCarousel`, and `selectedIndex` marks the one on screen. The arrows move inside the image with `inset-s-3` and `inset-e-3`.
+
+<ComponentPreview name="carousel-gallery" />
+
+### Stories
+
+Instagram-style stories: full-bleed portrait slides with a row of pills across the top, filled up to the current slide. Set `ms-0` on `CarouselContent` and `ps-0` on each `CarouselItem` to remove the gap between slides.
+
+<ComponentPreview name="carousel-stories" />
+
+### Center mode
+
+`align: "center"` with `loop` keeps the current slide in the middle and lets its neighbors peek in from both sides. Slides other than `selectedIndex` are scaled down and faded.
+
+<ComponentPreview name="carousel-center" />
+
+### Options
+
+`opts` is passed to Embla. Use it to loop, change the alignment, or start on another slide. See the [Embla options](https://www.embla-carousel.com/api/options/) for the full list.
+
+```tsx
+<Carousel opts={{ align: "start", loop: true }}>
+```
+
+### API
+
+`setApi` hands you the Embla instance. Use it to read the current slide, listen for events, or scroll from your own controls.
+
+<ComponentPreview name="carousel-api" />
+
+To run code when the slide changes, subscribe to `select`, and unsubscribe when the effect cleans up.
+
+```tsx
+React.useEffect(() => {
+  if (!api) return
+  const onSelect = () => console.log(api.selectedScrollSnap())
+  api.on("select", onSelect)
+  return () => {
+    api.off("select", onSelect)
+  }
+}, [api])
+```
+
+## API Reference
+
+### Carousel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `opts` | `EmblaOptionsType` | – |
+| `plugins` | `EmblaPluginType[]` | – |
+| `setApi` | `(api: CarouselApi) => void` | – |
+| `className` | `string` | – |
+
+Renders a `<div>`. `orientation` sets Embla's `axis`, so `opts.axis` is ignored. See the [Embla plugins](https://www.embla-carousel.com/plugins/) for autoplay, auto height and more.
+
+### CarouselContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders the viewport and, inside it, the flex row that holds the slides. `className` goes on the row.
+
+### CarouselItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>`.
+
+### CarouselPrevious and CarouselNext
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"outline"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon-sm"` |
+| `className` | `string \| (state) => string` | – |
+
+They take the rest of the [Button](/docs/components/button) props. Each disables itself when there is no slide to scroll to.
+
+### CarouselDots
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` with a button for each scroll position, which can be fewer than the slides when several are on screen at once. The current button has `aria-current` and `data-active`.
+
+### useCarousel
+
+Returns the carousel's context from inside a `Carousel`, for building your own controls: `api`, `scrollPrev`, `scrollNext`, `scrollTo`, `canScrollPrev`, `canScrollNext`, `selectedIndex`, `snapCount`, `orientation`, `opts` and `carouselRef`. `selectedIndex` is the current scroll position, counted from 0, and `snapCount` is how many there are. It throws when called outside a `Carousel`.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="carousel"` | Always, on `Carousel`. `CarouselContent`, `CarouselItem`, `CarouselPrevious` and `CarouselNext` have their own slot names |
+| `data-disabled` | On `CarouselPrevious` or `CarouselNext`, when there is no slide in that direction |
+| `data-active` | On the button in `CarouselDots` for the current slide |
+
+## Accessibility
+
+- `Carousel` renders `role="region"` with `aria-roledescription="carousel"`. Give it an `aria-label`, so screen readers can name the region.
+- Each `CarouselItem` renders `role="group"` with `aria-roledescription="slide"`. Label each one with its position, such as `aria-label="1 of 5"`.
+- `CarouselPrevious` and `CarouselNext` are named "Previous slide" and "Next slide" by visually hidden text.
+- Each button in `CarouselDots` is named "Go to slide 1", "Go to slide 2" and so on, and the current one has `aria-current`. Each has a 24px hit area around its 8px dot.
+- With focus anywhere inside, Left and Right Arrow move between slides. In a vertical carousel, Up and Down Arrow do.
+- At either end the button that can't scroll gets `aria-disabled` and stays focusable, so keyboard focus isn't lost when it disables.

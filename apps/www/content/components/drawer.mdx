@@ -1,0 +1,186 @@
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose render={<Button />}>Submit</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+Drawer is built on the [Base UI Drawer](https://base-ui.com/react/components/drawer). It opens from the bottom by default and the user can swipe it away. `DrawerContent` renders the portal, overlay, viewport and popup for you. Set `showSwipeHandle` on `Drawer` to show a grab handle, as the demo above does.
+
+## Examples
+
+### Swipe direction
+
+`swipeDirection` on `Drawer` sets which way the user swipes to close it, and with it the edge the drawer sits on: `down` opens from the bottom, `left` from the left. Side drawers are 75% of the screen width, and `24rem` wide from the `sm` breakpoint up.
+
+<ComponentPreview name="drawer-swipe-direction" />
+
+### Scrollable content
+
+The content is a flex column. Give the body `min-h-0 flex-1 overflow-y-auto` so it scrolls while the header and footer stay in place. Top and bottom drawers grow up to the screen height minus `6rem`.
+
+<ComponentPreview name="drawer-scrollable-content" />
+
+### Non-modal
+
+Set `modal={false}` to let the user keep using the page while the drawer is open. The overlay isn't rendered. Add `disablePointerDismissal` so clicks on the page don't close it.
+
+<ComponentPreview name="drawer-non-modal" />
+
+### Nested
+
+Put a `Drawer` inside another `DrawerContent`. The parent stays open, shrinks slightly and stacks behind the new drawer.
+
+<ComponentPreview name="drawer-nested" />
+
+### Snap points
+
+`snapPoints` lets the drawer rest at set heights. Numbers from 0 to 1 are fractions of the viewport height, larger numbers are pixels, and strings can use `px` or `rem`. The drawer opens at the first point. Snap points work for `up` and `down` drawers only.
+
+<ComponentPreview name="drawer-snap-points" />
+
+## API Reference
+
+### Drawer
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showSwipeHandle` | `boolean` | `false` |
+| `swipeDirection` | `"up" \| "right" \| "down" \| "left"` | `"down"` |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean \| "trap-focus"` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+| `snapPoints` | `(number \| string)[]` | – |
+| `snapPoint` | `number \| string \| null` | – |
+| `defaultSnapPoint` | `number \| string \| null` | first snap point |
+| `onSnapPointChange` | `(snapPoint, eventDetails) => void` | – |
+| `snapToSequentialPoints` | `boolean` | `false` |
+
+### DrawerTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### DrawerContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+`className` goes on the popup, the panel that slides in.
+
+### DrawerHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>`. In top and bottom drawers, its text is centered on small screens and left-aligned from the `md` breakpoint.
+
+### DrawerFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` pinned to the bottom with `mt-auto`. It has no top padding, so add `pt-4` when it follows the header directly.
+
+### DrawerTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<h2>`.
+
+### DrawerDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<p>`.
+
+### DrawerClose
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### DrawerSwipeHandle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+A decorative `<div>` with `aria-hidden`. `showSwipeHandle` renders it for you.
+
+### DrawerPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+### DrawerOverlay
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+`DrawerContent` already renders the portal and, for modal drawers, the overlay. Use `DrawerPortal` and `DrawerOverlay` only when you build your own content part.
+
+See the [Base UI Drawer API](https://base-ui.com/react/components/drawer#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-swipe-direction` | On the popup, set to the `swipeDirection` prop |
+| `data-swiping` | On the popup while the user drags it |
+| `data-expanded` | On the popup when it rests at the full-height snap point |
+| `data-nested-drawer-open` | On the popup when a nested drawer is open on top of it |
+
+## Accessibility
+
+- The popup has `role="dialog"`. `DrawerTitle` labels it and `DrawerDescription` describes it, so always include a title.
+- The drawer is modal by default: focus stays inside it, the page can't scroll, and the rest of the page ignores the pointer.
+- Opening moves focus to the first focusable element inside. Closing returns focus to the trigger.
+- Escape closes the topmost drawer.
+- The swipe handle is hidden from assistive technology, and swiping needs a pointer. Always include a `DrawerClose` button.

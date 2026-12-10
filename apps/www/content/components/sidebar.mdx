@@ -1,0 +1,348 @@
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+```
+
+`SidebarProvider` holds the open state and wraps the whole layout. Put the `Sidebar` next to a `SidebarInset`, which renders the page's `<main>`.
+
+```tsx
+// app/layout.tsx
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <SidebarTrigger />
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+```
+
+```tsx
+// components/app-sidebar.tsx
+export function AppSidebar() {
+  return (
+    <Sidebar>
+      <SidebarHeader />
+      <SidebarContent>
+        <SidebarGroup />
+        <SidebarGroup />
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
+  )
+}
+```
+
+A sidebar is made of these parts:
+
+- `SidebarProvider` handles the open state, the keyboard shortcut and the width variables.
+- `Sidebar` is the container. On screens narrower than 768px it becomes a sheet that slides in from its side.
+- `SidebarHeader` and `SidebarFooter` stick to the top and bottom.
+- `SidebarContent` scrolls and holds the `SidebarGroup`s.
+- `SidebarTrigger` and `SidebarRail` open and close it.
+
+The previews below are sized to fit this page. In an app, leave out the `className`s that the examples put on `SidebarProvider` and `Sidebar`: by default the sidebar fills the height of the screen.
+
+## Examples
+
+### Header
+
+Put a `DropdownMenu` in the header to switch workspaces.
+
+<ComponentPreview name="sidebar-header" />
+
+### Footer
+
+The footer is a good place for the account menu.
+
+<ComponentPreview name="sidebar-footer" />
+
+### Collapsible group
+
+Wrap a `SidebarGroup` in a [Collapsible](/docs/components/collapsible) and render the label as its trigger. `Collapsible` sets `data-open` while open, so `group-data-open/collapsible:rotate-180` turns the chevron.
+
+<ComponentPreview name="sidebar-group-collapsible" />
+
+### Group action
+
+`SidebarGroupAction` puts a button in the group's top corner. It's icon-only, so give it `sr-only` text.
+
+<ComponentPreview name="sidebar-group-action" />
+
+### Menu action
+
+`SidebarMenuAction` sits at the end of a menu item. With `showOnHover` it stays hidden on desktop until the item is hovered or has focus, so keyboard users still reach it. Here it opens a `DropdownMenu`.
+
+<ComponentPreview name="sidebar-menu-action" />
+
+### Sub-menu
+
+Nest a `SidebarMenuSub` in a `SidebarMenuItem`. To fold it away, wrap the item in a `Collapsible` with `render={<SidebarMenuItem />}`, as in the demo at the top of this page. That keeps the `<li>` directly inside the `<ul>`.
+
+<ComponentPreview name="sidebar-menu-sub" />
+
+### Menu badge
+
+<ComponentPreview name="sidebar-menu-badge" />
+
+### Menu skeleton
+
+Show `SidebarMenuSkeleton`s while the menu loads. Each one picks a fixed text width from its React id, so server and client render the same width.
+
+<ComponentPreview name="sidebar-menu-skeleton" />
+
+### Input
+
+`SidebarInput` is an [Input](/docs/components/input) sized for the sidebar. Give it a label, because the placeholder isn't one.
+
+<ComponentPreview name="sidebar-input" />
+
+### Floating
+
+`variant="floating"` insets the sidebar with rounded corners and a ring.
+
+<ComponentPreview name="sidebar-floating" />
+
+### Inset
+
+`variant="inset"` insets the `SidebarInset` instead, on the sidebar's background.
+
+<ComponentPreview name="sidebar-inset" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to `SidebarProvider` to control it. `onOpenChange` also fires for the trigger, the rail and the keyboard shortcut.
+
+<ComponentPreview name="sidebar-controlled" />
+
+### Collapse to icons
+
+`collapsible="icon"` shrinks the sidebar to its icons instead of hiding it, as in the demo at the top of this page. Give each `SidebarMenuButton` a `tooltip`: it shows only while the sidebar is collapsed to icons.
+
+```tsx
+<Sidebar collapsible="icon">
+  {/* ... */}
+  <SidebarMenuButton tooltip="Inbox">
+    <InboxIcon />
+    <span>Inbox</span>
+  </SidebarMenuButton>
+</Sidebar>
+```
+
+Use `group-data-[collapsible=icon]:hidden` on anything that should hide when collapsed to icons. Menu actions, badges, sub-menus and group actions already do.
+
+### useSidebar
+
+`useSidebar` reads the state from the nearest `SidebarProvider`, for example to build your own trigger.
+
+```tsx
+"use client"
+
+import { useSidebar } from "@/components/ui/sidebar"
+
+export function CustomTrigger() {
+  const { toggleSidebar } = useSidebar()
+
+  return <button onClick={toggleSidebar}>Toggle sidebar</button>
+}
+```
+
+### Remember the state
+
+`SidebarProvider` writes the open state to a `sidebar_state` cookie, kept for 7 days, each time it changes. It never reads it back. To restore it on the next visit, read the cookie on the server and pass it as `defaultOpen`:
+
+```tsx
+// app/layout.tsx
+import { cookies } from "next/headers"
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies()
+  const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false"
+
+  return (
+    <SidebarProvider defaultOpen={defaultOpen}>
+      {/* ... */}
+    </SidebarProvider>
+  )
+}
+```
+
+### Width
+
+Set `--sidebar-width` and `--sidebar-width-icon` in the `style` of `SidebarProvider`. They default to `16rem` and `3rem`.
+
+```tsx
+<SidebarProvider
+  style={
+    {
+      "--sidebar-width": "20rem",
+      "--sidebar-width-icon": "4rem",
+    } as React.CSSProperties
+  }
+>
+```
+
+The mobile sheet is `18rem` wide. Change `SIDEBAR_WIDTH_MOBILE` at the top of `sidebar.tsx` to resize it.
+
+### Keyboard shortcut
+
+`⌘B` on macOS and `Ctrl+B` elsewhere toggle the sidebar. The shortcut is ignored while focus is in a text field, so those keys keep their usual meaning there. Change the key with `SIDEBAR_KEYBOARD_SHORTCUT` at the top of `sidebar.tsx`.
+
+### Theming
+
+The sidebar has its own color tokens, so it can differ from the page. `npx shadcn add` adds them to your CSS. For a manual install, add these too:
+
+```css
+:root {
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+```
+
+## API Reference
+
+### SidebarProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | `true` |
+| `open` | `boolean` | – |
+| `onOpenChange` | `(open: boolean) => void` | – |
+
+All other `<div>` props are passed through.
+
+### Sidebar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"left" \| "right"` | `"left"` |
+| `variant` | `"sidebar" \| "floating" \| "inset"` | `"sidebar"` |
+| `collapsible` | `"offcanvas" \| "icon" \| "none"` | `"offcanvas"` |
+| `className` | `string` | – |
+
+On desktop, `className` and other `<div>` props go to the fixed container. The mobile sheet doesn't use them.
+
+`side` follows the reading direction: `"left"` is the start edge. Inside Base UI's `DirectionProvider` with `direction="rtl"` and a `dir="rtl"` container, a `"left"` sidebar, its rail and its mobile sheet sit on the right, and collapsed-icon tooltips open to the left. The mobile sheet reads the direction from `DirectionProvider`, because it renders outside your container.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-state="expanded" \| "collapsed"` | Always on desktop |
+| `data-collapsible="offcanvas" \| "icon"` | Collapsed on desktop, with the `collapsible` value. Empty while expanded |
+| `data-variant`, `data-side` | Always on desktop, with the prop values |
+| `data-mobile="true"` | The sidebar is the mobile sheet |
+
+The outer element has the `group` class, so children can use `group-data-[collapsible=icon]:` and the like.
+
+### useSidebar
+
+| Property | Type |
+| --- | --- |
+| `state` | `"expanded" \| "collapsed"` |
+| `open` | `boolean` |
+| `setOpen` | `(open: boolean) => void` |
+| `openMobile` | `boolean` |
+| `setOpenMobile` | `(open: boolean) => void` |
+| `isMobile` | `boolean` |
+| `toggleSidebar` | `() => void` |
+
+`toggleSidebar` opens or closes the sheet on mobile and the sidebar on desktop. It throws outside a `SidebarProvider`.
+
+### SidebarTrigger
+
+A ghost, icon-sized [Button](/docs/components/button) that calls `toggleSidebar`. Your `onClick` runs first. It takes all Button props.
+
+### SidebarRail
+
+A thin button along the sidebar's edge that toggles it on click. It takes all `<button>` props.
+
+### SidebarMenuButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `isActive` | `boolean` | `false` |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |
+| `tooltip` | `string \| TooltipContent props` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+
+Renders a `<button>`. For navigation, pass `render={<a href="/inbox" />}` or a Next.js `<Link>`, so it stays a link.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-active` | `isActive` is `true` |
+| `data-size` | Always, with the `size` value |
+
+### SidebarMenuSubButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `isActive` | `boolean` | `false` |
+| `size` | `"sm" \| "md"` | `"md"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+
+Renders an `<a>`, with the same `data-active` and `data-size` attributes as `SidebarMenuButton`.
+
+### SidebarMenuAction
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showOnHover` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+
+Renders a `<button>`.
+
+### SidebarMenuSkeleton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showIcon` | `boolean` | `false` |
+
+### SidebarGroupLabel and SidebarGroupAction
+
+Both take `render`. The label renders a `<div>` and the action a `<button>`.
+
+### Other parts
+
+`SidebarHeader`, `SidebarFooter`, `SidebarContent`, `SidebarGroup`, `SidebarGroupContent` and `SidebarMenuBadge` render a `<div>`. `SidebarMenu` and `SidebarMenuSub` render a `<ul>`, `SidebarMenuItem` and `SidebarMenuSubItem` an `<li>`. `SidebarInset` renders a `<main>`, `SidebarInput` an [Input](/docs/components/input) and `SidebarSeparator` a [Separator](/docs/components/separator). Each passes through its element's props.
+
+## Accessibility
+
+- `SidebarTrigger` is a button named "Toggle Sidebar" by its `sr-only` text.
+- `SidebarRail` is named "Toggle Sidebar" too, but it's out of the tab order (`tabIndex={-1}`). Keyboard users toggle with the trigger or the shortcut.
+- On mobile the sidebar is a dialog named "Sidebar". Focus moves into it when it opens, `Esc` closes it, and focus goes back to the trigger.
+- `SidebarMenu` and `SidebarMenuSub` are lists, so screen readers announce how many items they hold.
+- `Sidebar` renders plain `<div>`s, not a landmark. Wrap your navigation in a `<nav aria-label="…">` if it should be one.
+- `isActive` only styles the item. Add `aria-current="page"` to the link for the current page, as the sub-menu example does.
+- A collapsed icon button keeps its text in the DOM, so its name doesn't change. The tooltip only shows that text; it adds no `aria-describedby`.
+- Give icon-only `SidebarGroupAction`s and `SidebarMenuAction`s `sr-only` text.
+- Use one `SidebarInset` per page, because it renders `<main>`.

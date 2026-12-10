@@ -1,0 +1,28 @@
+{
+  "name": "design",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tbdh-design/www dev",
+    "build": "pnpm registry:build && pnpm --filter @tbdh-design/www build",
+    "start": "pnpm --filter @tbdh-design/www start",
+    "registry:build": "node scripts/build-registry.mjs",
+    "lint": "eslint",
+    "lint:classes": "node scripts/check-classes.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "eslint": "^10",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5"
+  }
+}

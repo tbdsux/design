@@ -1,0 +1,169 @@
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+```
+
+```tsx
+const items = [
+  { label: "Light", value: "light" },
+  { label: "Dark", value: "dark" },
+  { label: "System", value: "system" },
+]
+
+<Select items={items}>
+  <SelectTrigger className="w-48">
+    <SelectValue placeholder="Theme" />
+  </SelectTrigger>
+  <SelectContent>
+    {items.map((item) => (
+      <SelectItem key={item.value} value={item.value}>
+        {item.label}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
+Select is built on the [Base UI Select](https://base-ui.com/react/components/select). Pass `items` to `Select` so `SelectValue` shows the selected item's label. Without it, `SelectValue` shows the raw value.
+
+## Examples
+
+### Groups
+
+Wrap related items in `SelectGroup` and name each group with `SelectLabel`. A long list scrolls, with arrows at the top and bottom.
+
+<ComponentPreview name="select-groups" />
+
+### Disabled items
+
+Set `disabled` on a `SelectItem` to show it without letting anyone pick it. Typeahead skips it.
+
+<ComponentPreview name="select-disabled-items" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to own the state. The value is `null` when nothing is selected.
+
+<ComponentPreview name="select-controlled" />
+
+### Invalid
+
+Set `aria-invalid` on `SelectTrigger` to show the error style. Point `aria-describedby` at the error message so screen readers read it too.
+
+<ComponentPreview name="select-invalid" />
+
+### Size
+
+`SelectTrigger` comes in `xs`, `sm`, `default` and `lg`, the same heights as [Button](/docs/components/button).
+
+<ComponentPreview name="select-size" />
+
+### Align item with trigger
+
+By default the popup opens over the trigger, with the selected item lined up on the trigger's text. Set `alignItemWithTrigger={false}` on `SelectContent` to open it below the trigger, like a dropdown menu. The alignment only applies to mouse input, and Base UI turns it off when there isn't enough space.
+
+<ComponentPreview name="select-align-item" />
+
+## API Reference
+
+### Select
+
+The root. It renders no element of its own.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `{ label, value }[] \| Record<string, ReactNode>` | – |
+| `value` | `Value \| null` | – |
+| `defaultValue` | `Value \| null` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | – |
+| `modal` | `boolean` | `true` |
+| `itemToStringLabel` | `(value) => string` | – |
+| `isItemEqualToValue` | `(itemValue, value) => boolean` | `Object.is` |
+
+### SelectTrigger
+
+Renders a `<button>` with the chevron icon after its children.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "default" \| "lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### SelectValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `placeholder` | `ReactNode` | – |
+| `children` | `ReactNode \| (value) => ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+### SelectContent
+
+The popup. It wraps Base UI's `Portal`, `Positioner`, `Popup` and `List`, and adds the scroll arrows.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset` | `number \| OffsetFunction` | `4` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `alignOffset` | `number \| OffsetFunction` | `0` |
+| `alignItemWithTrigger` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### SelectItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | `null` |
+| `disabled` | `boolean` | `false` |
+| `label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`label` sets the text that typeahead matches. It defaults to the item's text content.
+
+### SelectGroup
+
+Groups items. Takes `className` and the props of a `<div>`.
+
+### SelectLabel
+
+The heading of a `SelectGroup`. Takes `className` and the props of a `<div>`.
+
+### SelectSeparator
+
+A line between items or groups. Takes `className` and the props of a `<div>`.
+
+### SelectScrollUpButton
+
+`SelectContent` renders this for you. It shows when the list can scroll up. Takes `className`.
+
+### SelectScrollDownButton
+
+`SelectContent` renders this for you. It shows when the list can scroll down. Takes `className`.
+
+See the [Base UI Select API](https://base-ui.com/react/components/select#api-reference) for the full reference.
+
+## Accessibility
+
+- The trigger has `role="combobox"` and `aria-haspopup="listbox"`. The list has `role="listbox"` and each item has `role="option"`.
+- Arrow keys move through the items and Escape closes the popup.
+- Typeahead: with the popup closed, typing selects the matching item, like a native `<select>`. With the popup open, typing moves the highlight. Both skip disabled items.
+- Give the trigger a name. Use `aria-label`, or a `<Label htmlFor>` that matches the trigger's `id`.

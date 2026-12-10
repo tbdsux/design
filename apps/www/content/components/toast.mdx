@@ -1,0 +1,127 @@
+## Usage
+
+Add `<Toaster />` once, in your root layout. Every `Toaster` listens to the same `toast` manager, so a second one shows each toast twice.
+
+```tsx
+import { Toaster } from "@/components/ui/toast"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
+
+Then call `toast.add()` from any client code.
+
+```tsx
+import { toast } from "@/components/ui/toast"
+```
+
+```tsx
+toast.add({
+  title: "Event created",
+  description: "Sunday, December 3 at 9:00 AM",
+})
+```
+
+Toast is built on the [Base UI Toast](https://base-ui.com/react/components/toast). `Toaster` renders each toast from the parts below (`Toast`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction` and `ToastClose`), so you can change the layout in `ToastList` or build your own list with `useToastManager`. For the [Sonner](/docs/components/sonner) library's one-call API with positions, use Sonner instead.
+
+## Examples
+
+### Types
+
+Set `type` to show a status icon. The built-in list has icons for `"success"`, `"info"`, `"warning"`, `"error"` and `"loading"`. Each status icon takes the matching color token, and `"error"` uses `destructive`. The error toast here uses `priority: "high"`, so screen readers announce it right away.
+
+<ComponentPreview name="toast-types" />
+
+### Action
+
+Pass button props with `actionProps` to show an action button. `toast.add` returns the toast's id, which you can pass to `toast.close`.
+
+```tsx
+const id = toast.add({
+  title: "Event created",
+  actionProps: {
+    children: "Undo",
+    onClick() {
+      toast.close(id)
+    },
+  },
+})
+```
+
+### Promise
+
+`toast.promise` shows one toast that moves from loading to success or error as the promise settles.
+
+<ComponentPreview name="toast-promise" />
+
+## API Reference
+
+### Toaster
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `timeout` | `number` | `5000` |
+| `limit` | `number` | `3` |
+| `toastManager` | `ToastManager` | The exported `toast` |
+| `children` | `ReactNode` | – |
+
+`timeout` is in milliseconds; `0` keeps toasts open until closed. Past `limit`, older toasts get `data-limited` and are hidden. Wrap your app in `Toaster` (pass it `children`) to call `useToastManager()` from components inside it.
+
+### toast
+
+`toast` is a manager made with `createToastManager()`. `toast.add(options)` returns the new toast's id. `toast.update(id, options)` changes a toast, `toast.close(id)` closes one, and `toast.close()` closes them all. `toast.promise(promise, { loading, success, error })` updates one toast as the promise settles.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `title` | `ReactNode` | – |
+| `description` | `ReactNode` | – |
+| `type` | `string` | – |
+| `timeout` | `number` | The `Toaster`'s `timeout` |
+| `priority` | `"low" \| "high"` | `"low"` |
+| `actionProps` | `ComponentProps<"button">` | – |
+| `id` | `string` | Generated |
+| `onClose` | `() => void` | – |
+| `onRemove` | `() => void` | – |
+| `data` | `object` | – |
+
+Adding a toast with an existing `id` updates it in place and restarts its timer.
+
+### Toast
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `toast` | `ToastObject` | – |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right" \| Array` | `["down", "right"]` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+`ToastAction` and `ToastClose` render our [Button](/docs/components/button) through `render`; pass your own `render` to change it. See the [Base UI Toast API](https://base-ui.com/react/components/toast#api-reference) for every part.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="toast"` | Always, for styling from a parent |
+| `data-type` | The toast has a `type` |
+| `data-expanded` | The stack is expanded by hover or focus |
+| `data-limited` | The toast is past the `Toaster`'s `limit` |
+| `data-swiping` | The toast is being swiped |
+| `data-swipe-direction` | The toast is being swiped, or was swiped away, in that direction |
+| `data-starting-style` | The toast is animating in |
+| `data-ending-style` | The toast is animating out |
+
+## Accessibility
+
+- The viewport is a `role="region"` landmark labelled `"Notifications"`, with `aria-live="polite"`, so screen readers announce new toasts without moving focus.
+- Press F6 to move focus to the toasts, then Tab through them. Shift+Tab from the viewport returns focus to where it was.
+- Each toast is a non-modal `role="dialog"` labelled by its title and described by its description. With `priority: "high"` it becomes an `alertdialog` and is announced at once through a hidden `role="alert"` region.
+- Escape closes the focused toast. Toasts can also be swiped away, down or right by default.
+- Timers pause while the pointer is over the toasts, while they have keyboard focus, and while the window is in the background.
+- The close button is labelled `"Close toast"`. It is hidden from screen readers until the stack expands or it gets focus. The action button's name comes from `actionProps.children`.
+- Toasts close after `timeout`. Don't put anything users must act on only in a toast; give important actions another way in.

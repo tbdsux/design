@@ -1,0 +1,63 @@
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>B</Kbd>
+</KbdGroup>
+```
+
+`Kbd` renders a `<kbd>` for a single key. `KbdGroup` also renders a `<kbd>` and lines up the keys inside it, which is how HTML marks up a key combination.
+
+## Examples
+
+### Group
+
+Wrap keys in `KbdGroup` to keep a shortcut together inside running text.
+
+<ComponentPreview name="kbd-group" />
+
+### Button
+
+Mark the key with `data-icon="inline-end"` so the button trims its padding on that side, as it does for an icon.
+
+<ComponentPreview name="kbd-button" />
+
+### Input group
+
+Put keys in an `InputGroupAddon` to show the shortcut that focuses a search field.
+
+<ComponentPreview name="kbd-input-group" />
+
+## API Reference
+
+### Kbd
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<kbd>` props are passed through.
+
+### KbdGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<kbd>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="kbd"` | Always, on `Kbd` |
+| `data-slot="kbd-group"` | Always, on `KbdGroup` |
+
+## Accessibility
+
+- `Kbd` and `KbdGroup` render native `<kbd>` elements with no role, so screen readers read the key labels as plain text.
+- Keys can't take focus or be selected (`pointer-events-none`, `select-none`). They label a shortcut; they don't trigger it.
+- Symbols such as ⌘ and ⏎ are read however the screen reader pronounces them. Where the shortcut matters, spell the key out (`Ctrl`) or name it in nearby text.

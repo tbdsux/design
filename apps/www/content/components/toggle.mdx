@@ -1,0 +1,77 @@
+## Usage
+
+```tsx
+import { Toggle } from "@/components/ui/toggle"
+```
+
+```tsx
+<Toggle>Toggle</Toggle>
+```
+
+Toggle is built on the [Base UI Toggle](https://base-ui.com/react/components/toggle). It renders a native `<button>` with `aria-pressed`, and passes through the button's props.
+
+## Examples
+
+### Outline
+
+Set `variant="outline"` for a bordered toggle.
+
+<ComponentPreview name="toggle-outline" />
+
+### With text
+
+<ComponentPreview name="toggle-text" />
+
+### Icon
+
+Icon-only toggles need an `aria-label`, because there's no visible text for screen readers to announce. Name the thing it turns on, like "Underline", not the action.
+
+<ComponentPreview name="toggle-icon" />
+
+### Size
+
+Toggles come in `xs`, `sm`, `default` and `lg`, the same heights as [Button](/docs/components/button).
+
+<ComponentPreview name="toggle-size" />
+
+### Controlled
+
+Pass `pressed` and `onPressedChange` to own the state. Use `defaultPressed` instead when you only need the starting value. Keep the label the same in both states: screen readers already announce whether it's pressed.
+
+<ComponentPreview name="toggle-controlled" />
+
+### Disabled
+
+<ComponentPreview name="toggle-disabled" />
+
+## API Reference
+
+### Toggle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"xs" \| "sm" \| "default" \| "lg"` | `"default"` |
+| `pressed` | `boolean` | – |
+| `defaultPressed` | `boolean` | `false` |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void` | – |
+| `value` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+`value` identifies the toggle inside a [Toggle Group](/docs/components/toggle-group). `toggleVariants` is exported too, for styling other elements like a toggle. See the [Base UI Toggle API](https://base-ui.com/react/components/toggle#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="toggle"` | Always, for styling from a parent |
+| `data-pressed` | The toggle is pressed |
+| `data-disabled` | The toggle is disabled |
+
+## Accessibility
+
+- Renders a native `<button>` with `aria-pressed`, so screen readers announce it as a toggle button and whether it's pressed. Enter and Space toggle it.
+- Give icon-only toggles an `aria-label`.
+- A disabled toggle gets the native `disabled` attribute and leaves the tab order.
+- Focus shows a visible ring (`focus-visible:ring-3`) that follows your `--ring` token.

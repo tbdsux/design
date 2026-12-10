@@ -1,0 +1,64 @@
+## Usage
+
+```tsx
+import {
+  Dropzone,
+  DropzoneDescription,
+  DropzoneIcon,
+  DropzoneTitle,
+} from "@/components/ui/dropzone"
+```
+
+```tsx
+<Dropzone accept="image/*" multiple onFiles={(files) => upload(files)}>
+  <DropzoneIcon>
+    <UploadIcon />
+  </DropzoneIcon>
+  <DropzoneTitle>Drop files here or click to browse</DropzoneTitle>
+  <DropzoneDescription>PNG, JPEG or WebP</DropzoneDescription>
+</Dropzone>
+```
+
+A dropzone takes files dropped onto it, or opens the file picker when clicked. It is a `<label>` around a hidden file input, so the keyboard and screen readers work with the input itself.
+
+`onFiles` gets the files that match `accept` and, second, the ones that don't. The file picker already filters by `accept`, but dropped files skip that filter, so the dropzone checks them. The dropzone doesn't keep the files: store them yourself, as the example below does.
+
+## Examples
+
+### With attachments
+
+List the files with [Attachment](/docs/components/attachment), and say which ones were turned away.
+
+<ComponentPreview name="dropzone-attachments" />
+
+## API Reference
+
+### Dropzone
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onFiles` | `(files: File[], rejected: File[]) => void` | – |
+| `accept` | `string` | – |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`accept` takes the same list as the file input's attribute: extensions such as `.pdf`, types such as `image/png`, or groups such as `image/*`. Without `multiple`, only the first dropped file is kept.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-dragging` | Files are being dragged over the dropzone |
+| `data-disabled` | The dropzone is disabled |
+
+### DropzoneIcon, DropzoneTitle and DropzoneDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+## Accessibility
+
+- The text inside the dropzone names the file input, so screen readers read the title and description when it's focused.
+- Tab reaches the input, and Enter or Space opens the file picker. Dragging is only for the pointer, so the picker is always there too.
+- Announce turned-away files with `role="alert"`, and say why, as the example does.
+- Checking `accept` is for people, not for safety: check the files again on your server.

@@ -1,0 +1,41 @@
+## Usage
+
+```tsx
+import { TagsInput } from "@/components/ui/tags-input"
+```
+
+```tsx
+<TagsInput defaultValue={["design"]} placeholder="Add a tag" aria-label="Tags" />
+```
+
+Tags Input turns what people type into tags. Enter or a comma adds a tag, so pasting "a, b, c" adds three. Backspace in an empty input removes the last tag, and each tag has a button to remove it. Blank and repeated tags are skipped.
+
+## Examples
+
+### With Field
+
+Pass `id` and `aria-describedby` to put it in a [Field](/docs/components/field). With `name`, each tag is sent with the form as its own value, so read them with `formData.getAll("recipients")`.
+
+<ComponentPreview name="tags-input-field" />
+
+## API Reference
+
+### TagsInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string[]` | – |
+| `defaultValue` | `string[]` | `[]` |
+| `onValueChange` | `(value: string[]) => void` | – |
+| `name` | `string` | – |
+| `placeholder` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`className` styles the box. Every other prop, such as `id`, `aria-label` or `aria-invalid`, goes on the text input. The placeholder shows only while there are no tags.
+
+## Accessibility
+
+- Give the input a name with a label or `aria-label`. Each tag's remove button is named "Remove" and the tag, such as "Remove design".
+- Text still in the input when it loses focus is added as a tag, so nothing typed is lost.
+- Set `aria-invalid` to show the error style, and link the message with `aria-describedby`.

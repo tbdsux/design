@@ -1,0 +1,112 @@
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+```
+
+```tsx
+<Accordion defaultValue={["item-1"]}>
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Is it accessible?</AccordionTrigger>
+    <AccordionContent>
+      Yes. It adheres to the WAI-ARIA design pattern.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+Accordion is built on the [Base UI Accordion](https://base-ui.com/react/components/accordion). `defaultValue` and `value` are arrays of the `value`s of the open items, even when only one item can be open.
+
+## Examples
+
+### Multiple
+
+By default, opening an item closes the one that was open. Set `multiple` to let several stay open.
+
+<ComponentPreview name="accordion-multiple" />
+
+### Disabled
+
+Set `disabled` on an `AccordionItem` to stop it from opening. Set it on `Accordion` to disable every item.
+
+<ComponentPreview name="accordion-disabled" />
+
+### Borders
+
+Add `border` to the `Accordion`, and `border-b last:border-b-0` with some padding to each `AccordionItem`.
+
+<ComponentPreview name="accordion-borders" />
+
+### Card
+
+<ComponentPreview name="accordion-card" />
+
+## API Reference
+
+### Accordion
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any[]` | – |
+| `defaultValue` | `any[]` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `keepMounted` | `boolean` | `false` |
+| `hiddenUntilFound` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### AccordionItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `disabled` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `className` | `string \| (state) => string` | – |
+
+Set `value` to open the item from `defaultValue` or `value`. Without one, Base UI generates an ID.
+
+### AccordionTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+The trigger is wrapped in an `<h3>`. It shows a chevron that points up while its item is open.
+
+### AccordionContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `hiddenUntilFound` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`className` goes on an inner `<div>` that holds the content, not on the panel itself.
+
+A closed panel is removed from the DOM. Set `keepMounted` to keep it, or `hiddenUntilFound` to keep it hidden with `hidden="until-found"`, so the browser's find-in-page can reach the text and open the panel. Both can also be set on `Accordion` for every item.
+
+See the [Base UI Accordion API](https://base-ui.com/react/components/accordion#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-open` | On the item and its content while open |
+| `data-closed` | On the item while closed |
+| `data-panel-open` | On the trigger while its content is open |
+| `data-disabled` | On the item and trigger when disabled |
+| `data-index` | On the item, trigger and content: the item's position, from `0` |
+
+## Accessibility
+
+- Each trigger is a native `<button>` inside an `<h3>`, with `aria-expanded`. While its panel is open, `aria-controls` points at it.
+- Each open panel has `role="region"` and is labelled by its trigger.
+- Tab moves between triggers, and Enter or Space opens or closes the focused one. The arrow keys don't move focus between triggers, following the current WAI-ARIA guidance.
+- A disabled trigger gets the native `disabled` attribute, so Tab skips it.

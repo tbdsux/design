@@ -1,0 +1,95 @@
+## Usage
+
+```tsx
+import {
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardMedia,
+} from "@/components/ui/card"
+import {
+  StatCard,
+  StatCardChange,
+  StatCardSparkline,
+  StatCardValue,
+} from "@/components/ui/stat-card"
+```
+
+```tsx
+<StatCard>
+  <CardHeader>
+    <CardDescription>Revenue</CardDescription>
+    <StatCardValue value={41200} format={{ style: "currency", currency: "USD" }} />
+    <CardAction>
+      <StatCardChange value={0.24} />
+    </CardAction>
+  </CardHeader>
+  <CardMedia>
+    <StatCardSparkline data={[12, 18, 15, 22, 19, 27]} />
+  </CardMedia>
+</StatCard>
+```
+
+Stat Card adds the parts a metric needs to [Card](/docs/components/card) and lays them out with Card's own parts: `CardDescription` is the label, `CardAction` puts the change badge in the top corner, and `CardMedia` runs the sparkline to the card edges. The value animates with [NumberFlow](https://number-flow.barvian.me), the badge is a [Badge](/docs/components/badge), and the sparkline is a [Chart](/docs/components/chart).
+
+## Examples
+
+### Grid
+
+A row of small cards for a dashboard. `size="sm"` comes from Card. A change of `0` shows a neutral badge with no arrow.
+
+<ComponentPreview name="stat-card-grid" />
+
+### Live value
+
+Change `value` and each digit rolls to its new place. The sparkline and badge follow the same data.
+
+<ComponentPreview name="stat-card-live" />
+
+## API Reference
+
+### StatCard
+
+A [Card](/docs/components/card) with `data-slot="stat-card"`. Takes the same props, including `size`.
+
+### StatCardValue
+
+The metric, rendered by NumberFlow inside a `<div>`. Takes NumberFlow's props.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | – |
+| `format` | `Intl.NumberFormatOptions` | – |
+| `locales` | `Intl.LocalesArgument` | the runtime's |
+| `prefix` | `string` | – |
+| `suffix` | `string` | – |
+| `animated` | `boolean` | `true` |
+
+On a server-rendered page, pass `locales`. Without it, the server formats with its own locale and the browser with the reader's, and React reports a hydration mismatch when they differ.
+
+### StatCardChange
+
+A [Badge](/docs/components/badge) that shows a change as a percent, with a trend arrow and color.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | – |
+| `format` | `Intl.NumberFormatOptions` | percent, one decimal, with sign |
+| `locales` | `Intl.LocalesArgument` | the runtime's |
+
+`value` is a fraction: `0.24` shows **+24%**. `data-trend` is `"up"`, `"down"` or `"flat"`. Up uses the `success` tone, down `destructive` and flat is neutral. When a rise is bad news, such as churn, pass your own `tone`.
+
+### StatCardSparkline
+
+A [ChartContainer](/docs/components/chart) with one area and no axes. Takes the props of `ChartContainer` except `config` and `children`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `number[]` | – |
+| `color` | `string` | `"var(--chart-2)"` |
+
+## Accessibility
+
+- The value and change are text, so screen readers read them as written: "$41,200", "+24%". The arrow icon is hidden from them, and the sign carries the direction, not the color alone.
+- The sparkline is hidden from screen readers unless you give it an `aria-label`. Then it is an image with that name. Describe the trend in the label, as the first example does.
+- NumberFlow skips the animation when the reader has turned on reduced motion.

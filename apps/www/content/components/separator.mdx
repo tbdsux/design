@@ -1,0 +1,53 @@
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+```
+
+```tsx
+<Separator />
+<Separator orientation="vertical" />
+```
+
+Separator is built on the [Base UI Separator](https://base-ui.com/react/components/separator). It renders a `<div>` that's 1px tall, or 1px wide when vertical.
+
+## Examples
+
+### Menu
+
+A vertical separator stretches to the height of its flex row, so you don't need to set one.
+
+<ComponentPreview name="separator-menu" />
+
+### List
+
+<ComponentPreview name="separator-list" />
+
+### With label
+
+Give two separators `flex-1` to split the space around a short label.
+
+<ComponentPreview name="separator-label" />
+
+## API Reference
+
+### Separator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+All other `<div>` props are passed through. See the [Base UI Separator API](https://base-ui.com/react/components/separator#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="separator"` | Always, for styling from a parent |
+| `data-orientation` | Always, set to `"horizontal"` or `"vertical"`. Style it with the `data-horizontal:` and `data-vertical:` variants |
+
+## Accessibility
+
+- Renders `role="separator"` with `aria-orientation`, so it is exposed to assistive technology as a separator, not just a line.
+- There's no `decorative` prop. If the line is only visual, add `aria-hidden` to hide it from screen readers.
+- The separator can't take focus and has no keyboard behavior.

@@ -1,0 +1,75 @@
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+<Input type="email" placeholder="Email" />
+```
+
+Input is built on the [Base UI Input](https://base-ui.com/react/components/input). It renders a native `<input>` and passes through all of its props, so `type`, `value` and `onChange` work as usual. For icons, text or buttons inside the field, use [Input Group](/docs/components/input-group).
+
+## Examples
+
+### With description
+
+Link helper text with `aria-describedby`, so screen readers read it after the label.
+
+<ComponentPreview name="input-with-description" />
+
+### Invalid
+
+Set `aria-invalid` to show the error style. Link the error message with `aria-describedby`.
+
+<ComponentPreview name="input-invalid" />
+
+### File
+
+`type="file"` works too. The browser's file button loses its border and background, so it blends into the field.
+
+<ComponentPreview name="input-file" />
+
+### Required
+
+`required` makes the browser block form submission while the field is empty. Hide the visual asterisk from screen readers with `aria-hidden`, since they already announce the field as required.
+
+<ComponentPreview name="input-required" />
+
+### With button
+
+Place the input and a button in a flex row. Both are 32px tall at the default size, so they line up.
+
+<ComponentPreview name="input-with-button" />
+
+### Sizes
+
+Set `size` to `sm`, `default` or `lg`. Each is as tall as the [Button](/docs/components/button) of the same size, so a row of them lines up.
+
+<ComponentPreview name="input-sizes" />
+
+## API Reference
+
+### Input
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `type` | `string` | – |
+| `value` | `string \| number \| readonly string[]` | – |
+| `defaultValue` | `string \| number \| readonly string[]` | – |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | – |
+| `placeholder` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `aria-invalid` | `boolean` | – |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+| `className` | `string` | – |
+
+`size` replaces the native `size` attribute, which sets a width in characters. Set the width with a class such as `w-48` instead. All other `<input>` props are passed through. See the [Base UI Input API](https://base-ui.com/react/components/input#api-reference) for the full reference.
+
+## Accessibility
+
+- Renders a native `<input>`, so keyboard, autofill and form behavior come from the browser.
+- Give every input a label. Use `<Label htmlFor>` with a matching `id`, or `aria-label` when there's no visible label.
+- Base UI adds a generated `id` when you don't pass one. Pass your own `id` so a `<Label>` can point at it.
+- A disabled input uses the native `disabled` attribute, so it leaves the tab order and isn't submitted with the form.

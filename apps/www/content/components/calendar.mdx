@@ -1,0 +1,108 @@
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+```
+
+```tsx
+const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border"
+/>
+```
+
+Calendar is built on [React DayPicker](https://daypicker.dev). It passes all DayPicker props through and styles every part with our tokens. `mode` sets what people can pick: `"single"`, `"multiple"` or `"range"`. For a date field with a popover, use [Date Picker](/docs/components/date-picker).
+
+## Examples
+
+### Range
+
+With `mode="range"`, `selected` is a `DateRange`: `{ from, to }`. `to` is `undefined` until the second click.
+
+<ComponentPreview name="calendar-range" />
+
+### Multiple months
+
+`numberOfMonths` shows months side by side. They stack on small screens. `pagedNavigation` makes the arrows move by all the shown months at once.
+
+<ComponentPreview name="calendar-multiple-months" />
+
+### Disabled dates
+
+Pass one or more matchers to `disabled`. This example blocks past dates and weekends. A matcher can be a `Date`, a `{ from, to }` range, `{ before }`, `{ after }`, `{ dayOfWeek }` or a function.
+
+<ComponentPreview name="calendar-disabled-dates" />
+
+### Month and year dropdowns
+
+Set `captionLayout="dropdown"` to swap the caption for month and year dropdowns, built on our [Select](/docs/components/select). That's quicker for dates far from today, like a date of birth. Set `startMonth` and `endMonth` to bound the years. Use `"dropdown-months"` or `"dropdown-years"` for only one of them.
+
+<ComponentPreview name="calendar-dropdown" />
+
+### Week numbers
+
+`showWeekNumber` adds a column of week numbers. `ISOWeek` starts weeks on Monday and numbers them by ISO 8601.
+
+<ComponentPreview name="calendar-week-numbers" />
+
+## API Reference
+
+### Calendar
+
+Our props, plus DayPicker's.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `buttonVariant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"ghost"` |
+| `showOutsideDays` | `boolean` | `true` |
+| `captionLayout` | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"` | `"label"` |
+| `mode` | `"single" \| "multiple" \| "range"` | – |
+| `selected` | `Date \| Date[] \| DateRange` | – |
+| `onSelect` | `(selected, triggerDate, modifiers, event) => void` | – |
+| `required` | `boolean` | `false` |
+| `min` | `number` | – |
+| `max` | `number` | – |
+| `defaultMonth` | `Date` | The current month |
+| `month` | `Date` | – |
+| `onMonthChange` | `(month: Date) => void` | – |
+| `numberOfMonths` | `number` | `1` |
+| `pagedNavigation` | `boolean` | `false` |
+| `startMonth` | `Date` | – |
+| `endMonth` | `Date` | – |
+| `disabled` | `Matcher \| Matcher[]` | – |
+| `hidden` | `Matcher \| Matcher[]` | – |
+| `excludeDisabled` | `boolean` | `false` |
+| `showWeekNumber` | `boolean` | `false` |
+| `ISOWeek` | `boolean` | `false` |
+| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | From `locale` |
+| `fixedWeeks` | `boolean` | `false` |
+| `locale` | `Partial<DayPickerLocale>` | `enUS` |
+| `timeZone` | `string` | – |
+| `classNames` | `Partial<ClassNames>` | – |
+| `components` | `Partial<CustomComponents>` | – |
+| `className` | `string` | – |
+
+`buttonVariant` sets the style of the previous and next month buttons. `min` and `max` limit how many days a `"multiple"` or `"range"` selection can hold. `excludeDisabled` resets a range that would include a disabled day. `classNames` and `components` merge with ours, so you can replace one part and keep the rest.
+
+### CalendarDayButton
+
+The button inside each day cell. Calendar uses it by default. Use it as a starting point when you pass your own `DayButton` to `components`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `day` | `CalendarDay` | – |
+| `modifiers` | `Modifiers` | – |
+| `className` | `string` | – |
+
+See the [React DayPicker API](https://daypicker.dev/api/interfaces/PropsBase) for the full reference.
+
+## Accessibility
+
+- Each month is a `role="grid"`, and each day is a button with a full date as its `aria-label`. Only one day is in the tab order at a time.
+- Arrow keys move by day and week. Page Up and Page Down move by month, and with Shift by year. Home and End go to the start and end of the week.
+- The month caption is a polite live region, so screen readers announce the new month when you navigate.
+- The previous and next buttons have `aria-label`s, and the dropdowns are native `<select>` elements with their own labels.

@@ -1,0 +1,86 @@
+## Usage
+
+```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+```
+
+```tsx
+<HoverCard>
+  <HoverCardTrigger href="https://github.com/vercel/next.js">
+    @nextjs
+  </HoverCardTrigger>
+  <HoverCardContent>
+    The React Framework, created and maintained by @vercel.
+  </HoverCardContent>
+</HoverCard>
+```
+
+Hover Card is built on the [Base UI Preview Card](https://base-ui.com/react/components/preview-card). `HoverCardTrigger` renders an `<a>`, so give it an `href`: it's a link to the page the card previews. `HoverCardContent` renders the portal, the positioner and the popup.
+
+The card opens `600ms` after the link is hovered or focused, and closes `300ms` after the pointer leaves. Use `delay` and `closeDelay` on the trigger to change them.
+
+```tsx
+<HoverCardTrigger href="/profile" delay={100} closeDelay={200}>
+  @ada
+</HoverCardTrigger>
+```
+
+## Examples
+
+### Side
+
+Use `side` and `align` on `HoverCardContent` to place the card.
+
+<ComponentPreview name="hover-card-side" />
+
+## API Reference
+
+### HoverCard
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+
+### HoverCardTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | – |
+| `delay` | `number` | `600` |
+| `closeDelay` | `number` | `300` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+All other `<a>` props are passed through.
+
+### HoverCardContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number \| (data) => number` | `4` |
+| `alignOffset` | `number \| (data) => number` | `4` |
+| `className` | `string \| (state) => string` | – |
+
+The card is `16rem` wide. Pass a width class such as `w-80` to change it.
+
+See the [Base UI Preview Card API](https://base-ui.com/react/components/preview-card#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-popup-open` | On the trigger while its card is open |
+| `data-side` / `data-align` | On the content, matching where it was placed |
+
+## Accessibility
+
+- The trigger is a real link, so it stays in the tab order and Enter follows it.
+- The card also opens when the link gets keyboard focus, and Escape closes it. Focus stays on the link.
+- Tab moves on from the link without entering the card, and nothing links the card to the trigger for screen readers. Only show a preview of what the link's page already has, and don't put links or buttons in the card that the user can't reach another way.

@@ -1,0 +1,43 @@
+import { IconPlaceholder } from "@/components/icon-placeholder"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/registry/default/ui/alert"
+
+export default function AlertDemo() {
+  return (
+    <div className="grid w-full max-w-md items-start gap-4">
+      <Alert>
+        <IconPlaceholder
+          lucide="CheckCircle2Icon"
+          tabler="IconCircleCheck"
+          hugeicons="CheckmarkCircle02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          aria-hidden="true"
+        />
+        <AlertTitle>Payment successful</AlertTitle>
+        <AlertDescription>
+          Your payment of $29.99 has been processed. A receipt has been sent to
+          your email address.
+        </AlertDescription>
+      </Alert>
+      <Alert>
+        <IconPlaceholder
+          lucide="InfoIcon"
+          tabler="IconInfoCircle"
+          hugeicons="InformationCircleIcon"
+          phosphor="InfoIcon"
+          remixicon="RiInformationLine"
+          aria-hidden="true"
+        />
+        <AlertTitle>New feature available</AlertTitle>
+        <AlertDescription>
+          We&apos;ve added dark mode support. You can enable it in your account
+          settings.
+        </AlertDescription>
+      </Alert>
+    </div>
+  )
+}

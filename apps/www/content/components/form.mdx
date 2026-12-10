@@ -1,0 +1,109 @@
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Form } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+<Form onFormSubmit={(values) => save(values)}>
+  <Field name="email">
+    <FieldLabel>Email</FieldLabel>
+    <Input type="email" required />
+    <FieldError />
+  </Field>
+  <Button type="submit">Save</Button>
+</Form>
+```
+
+Form is built on the [Base UI Form](https://base-ui.com/react/components/form) and renders a `<form>`. When it's submitted, it checks every [Field](/docs/components/field) inside it. If one fails, it shows the field's error and moves focus to it instead of submitting.
+
+`onFormSubmit` gets the values as an object keyed by each field's `name`, like `{ email: "ada@example.com" }`, and stops the browser's own submit for you. Leave it out to submit the form natively, to its `action`.
+
+### Server errors
+
+Pass errors that come back from the server to `errors`, keyed by field name. Each one shows in that field's `FieldError` and is cleared as soon as the person changes the field. The demo at the top of this page does this: any code but WELCOME comes back expired.
+
+```tsx
+const [errors, setErrors] = useState<Record<string, string>>({})
+
+<Form
+  errors={errors}
+  onFormSubmit={async (values) => setErrors(await redeem(values))}
+>
+```
+
+## Examples
+
+### Server functions
+
+With a Next.js server function, pass it to `action` through `useActionState`, and pass the errors it returns to `errors`. The form submits natively, so it works before the page has loaded its JavaScript.
+
+```tsx
+"use client"
+
+import { useActionState } from "react"
+
+import { subscribe } from "./actions"
+
+export function SubscribeForm() {
+  const [state, formAction, pending] = useActionState(subscribe, {})
+
+  return (
+    <Form action={formAction} errors={state.errors}>
+      <Field name="email">
+        <FieldLabel>Email</FieldLabel>
+        <Input type="email" required />
+        <FieldError />
+      </Field>
+      <Button type="submit" disabled={pending}>
+        Subscribe
+      </Button>
+    </Form>
+  )
+}
+```
+
+### Validation mode
+
+Fields are checked on submit by default, and again on every change after a failed submit. Set `validationMode="onBlur"` to check each field when focus leaves it, or `"onChange"` to check it as the person types. A `validationMode` on a single `Field` wins over the form's.
+
+```tsx
+<Form validationMode="onBlur" onFormSubmit={save}>
+```
+
+### Form libraries
+
+Form also works with form libraries. Use the library's submit handler with `onSubmit` instead of `onFormSubmit`, and let the library do the validation. Each of these is a profile form validated with a schema:
+
+- [React Hook Form](/docs/components/form/form-react-hook-form), with Zod
+- [TanStack Form](/docs/components/form/form-tanstack), with Zod
+- [Conform](/docs/components/form/form-conform), with Zod
+- [Formisch](/docs/components/form/form-formisch), with Valibot
+
+See [Field](/docs/components/field#form-libraries) for how to pass the library's state to each field.
+
+## API Reference
+
+### Form
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onFormSubmit` | `(values: Record<string, unknown>, eventDetails) => void` | – |
+| `errors` | `Record<string, string \| string[]>` | – |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` |
+| `actionsRef` | `RefObject<{ validate: (fieldName?: string) => void }>` | – |
+| `action` | `string \| (formData: FormData) => void` | – |
+| `className` | `string \| (state) => string` | – |
+
+All other `<form>` props are passed through. Call `actionsRef.current.validate()` to check every field from code, or pass a field's `name` to check just that one.
+
+See the [Base UI Form API](https://base-ui.com/react/components/form#api-reference) for the full reference.
+
+## Accessibility
+
+- Renders a native `<form>`, so pressing Enter in a text input submits it.
+- The browser's own error bubbles are turned off. Errors show in each field's `FieldError` instead, which screen readers announce, and the invalid control gets `aria-invalid`.
+- When a submit fails, focus moves to the first invalid field, so keyboard and screen reader users land on the problem.

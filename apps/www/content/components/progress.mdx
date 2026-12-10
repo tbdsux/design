@@ -1,0 +1,91 @@
+## Usage
+
+```tsx
+import {
+  Progress,
+  ProgressLabel,
+  ProgressValue,
+} from "@/components/ui/progress"
+```
+
+```tsx
+<Progress value={56}>
+  <ProgressLabel>Upload progress</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
+Progress is built on the [Base UI Progress](https://base-ui.com/react/components/progress). `Progress` renders the track and the indicator for you. Children such as `ProgressLabel` and `ProgressValue` sit in a row above the bar.
+
+## Examples
+
+### Label
+
+`ProgressLabel` names the bar for screen readers. `ProgressValue` shows the formatted value, a percentage by default.
+
+<ComponentPreview name="progress-label" />
+
+### Indeterminate
+
+Pass `value={null}` when you can't tell how far along the task is. A short bar slides across the track until you pass a number.
+
+<ComponentPreview name="progress-indeterminate" />
+
+## API Reference
+
+### Progress
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number \| null` | – |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `format` | `Intl.NumberFormatOptions` | – |
+| `locale` | `Intl.LocalesArgument` | – |
+| `getAriaValueText` | `(formattedValue, value) => string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`value` is required. Without `format`, the value is shown as a percentage of the range.
+
+### ProgressLabel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<span>`.
+
+### ProgressValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `(formattedValue, value) => ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<span>` with the formatted value. Pass a function as `children` to render your own text.
+
+### ProgressTrack and ProgressIndicator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+`Progress` already renders both, so you only need them to build your own layout on the Base UI parts.
+
+See the [Base UI Progress API](https://base-ui.com/react/components/progress#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-progressing` | The value is set and below `max` |
+| `data-complete` | The value has reached `max` |
+| `data-indeterminate` | `value` is `null` |
+
+These are set on every part, so you can style the bar by state, for example `data-complete:bg-green-600` on the indicator.
+
+## Accessibility
+
+- The root has `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. `aria-valuetext` reads the formatted value, such as "56%".
+- When `value` is `null`, `aria-valuenow` is left off and `aria-valuetext` reads "indeterminate progress".
+- `ProgressLabel` sets the bar's `aria-labelledby`. Without a visible label, give `Progress` an `aria-label`, as the demo at the top of this page does.
+- Pass `getAriaValueText` when a percentage isn't the clearest reading, such as "3 of 8 files".

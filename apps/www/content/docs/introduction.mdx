@@ -1,0 +1,39 @@
+This is the component library for tbdh.dev projects: React components built on [Base UI](https://base-ui.com) and styled with [Tailwind CSS](https://tailwindcss.com) v4. It's published as a [shadcn registry](https://ui.shadcn.com/docs/registry), not as an npm package.
+
+## How it works
+
+When you add a component, the shadcn CLI copies its source into your project, usually `components/ui/<name>.tsx`. It also installs the npm packages the component needs and any other components of ours it depends on.
+
+The code is then yours. Read it, change a class or a variant, or delete what you don't use. Nothing in your project imports from this library at runtime, so there's no package version to keep in step with.
+
+## What's included
+
+- **Components.** Buttons, inputs, menus, dialogs, tables, charts and more. Each has a page with a live demo and the install command, and most also have examples and an API reference.
+- **Forms.** One profile form built four ways: with React Hook Form, TanStack Form, Conform and Formisch. Find them under Form in the sidebar and pick the form library you already use.
+
+Browse them all in the sidebar.
+
+## Built on
+
+- **[Base UI](https://base-ui.com)** handles behavior and accessibility: focus management, keyboard navigation, ARIA attributes, and positioning for popovers and menus.
+- **[Tailwind CSS](https://tailwindcss.com) v4** handles the styling. Colors, radius and fonts come from CSS variables, so you can retheme everything from one file. See [Styling](/docs/styling).
+- **[class-variance-authority](https://cva.style)** defines variants such as a button's `variant` and `size`.
+- **[cn](https://www.npmjs.com/package/cn)** merges class names, so a class you pass wins over the component's default.
+- **Icons** come from the library your `components.json` names as `iconLibrary`: [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Hugeicons](https://hugeicons.com), [Phosphor](https://phosphoricons.com) or [Remix Icon](https://remixicon.com). The CLI rewrites each icon for it when you add a component. Pick one in the sidebar to preview it here.
+
+## Conventions
+
+- **Compose with `render`.** To render a component as another element, pass the `render` prop. For example, `<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>` renders the dialog's trigger as our Button.
+- **Flat exports.** Every part is its own named export, such as `AccordionItem` and `CardTitle`. There's no `Accordion.Item`.
+- **`tone` for status.** Badge, Alert and Banner take `tone="info" | "success" | "warning" | "destructive"`. Buttons and menu items use `variant="destructive"`.
+- **One registry.** Components that build on others, like Alert Dialog on Button, install this registry's version of them.
+
+## Credits
+
+This library learns from and builds on the work of these projects:
+
+- **[shadcn/ui](https://ui.shadcn.com)** for the registry, the CLI and the copy-the-source model, and the components many of ours started from.
+- **[coss ui](https://coss.com/ui)** for its components built on Base UI.
+- **[Dice UI](https://diceui.com)** for its accessible components in the shadcn style.
+
+Ready to install? Go to [Get started](/docs/get-started).

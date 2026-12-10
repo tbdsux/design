@@ -1,0 +1,68 @@
+## Usage
+
+```tsx
+import { Tour, TourTrigger, type TourStep } from "@/components/ui/tour"
+```
+
+```tsx
+const steps: TourStep[] = [
+  { target: "#search", title: "Search", description: "Find anything here." },
+  { target: newRef, title: "Create", description: "Start a project." },
+]
+
+<Tour steps={steps}>
+  <TourTrigger render={<Button />}>Start the tour</TourTrigger>
+</Tour>
+```
+
+Tour is a [Popover](/docs/components/popover) that moves from element to element. Each step points at its `target`, which is a CSS selector or a ref, and scrolls it into view. The popup shows the step count, the title and description, and buttons to skip, go back and go on. On the last step, Next becomes Finish.
+
+Closing the tour any way, with Skip, Finish, Escape or a click outside, takes it back to the first step, so the next run starts over.
+
+## Examples
+
+### Controlled
+
+Pass `open` and `onOpenChange` to start the tour from your own code, such as on a first visit or from a link. Pass `step` and `onStepChange` to know which step is showing. These steps find their elements by `id`.
+
+<ComponentPreview name="tour-controlled" />
+
+## API Reference
+
+### Tour
+
+The root of a [Popover](/docs/components/popover). Takes its props, such as `open`, `defaultOpen`, `onOpenChange` and `modal`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `steps` | `TourStep[]` | – |
+| `step` | `number` | – |
+| `defaultStep` | `number` | `0` |
+| `onStepChange` | `(step: number) => void` | – |
+| `className` | `string` | – |
+
+`className` goes on the popup. Steps count from `0`.
+
+### TourStep
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `target` | `string \| RefObject<Element \| null>` | – |
+| `title` | `ReactNode` | – |
+| `description` | `ReactNode` | – |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+
+A string `target` goes to `document.querySelector` when the step opens, so the element must be on the page by then. The popup flips to the other side when there's no room.
+
+### TourTrigger
+
+A [PopoverTrigger](/docs/components/popover) that opens the tour. Takes its props, including `render`.
+
+## Accessibility
+
+- The popup is a dialog named by the step title and described by its description.
+- When the tour opens, focus goes to Next, so Enter moves it on. Focus stays on Next as the steps change, and the step count, title and description are a live region, so screen readers read each new step.
+- Previous stays focusable on the first step and reads as disabled, so going back to the start never drops focus.
+- Escape closes the tour, and focus returns to the trigger or to whatever had it before.
+- Scrolling to each step is instant when the reader has turned on reduced motion.

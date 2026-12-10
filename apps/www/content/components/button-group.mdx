@@ -1,0 +1,102 @@
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
+```
+
+```tsx
+<ButtonGroup aria-label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+</ButtonGroup>
+```
+
+ButtonGroup is a `<div role="group">` that joins its children: it removes the inner borders and rounds only the outer corners. It works with our buttons, inputs, select triggers and dropdown triggers. `ButtonGroupSeparator` is our [Separator](/docs/components/separator), and `ButtonGroupText` uses Base UI's [`useRender`](https://base-ui.com/react/utils/use-render).
+
+## Examples
+
+### Orientation
+
+Set `orientation="vertical"` to stack the buttons. The group then joins them top to bottom.
+
+<ComponentPreview name="button-group-orientation" />
+
+### Size
+
+Set `size` on each `Button`. The group doesn't set a size itself.
+
+<ComponentPreview name="button-group-size" />
+
+### Nested
+
+Nest groups to put a gap between sets of joined buttons.
+
+<ComponentPreview name="button-group-nested" />
+
+### Separator
+
+`outline` buttons already have borders. For `default` and `secondary` buttons, add `ButtonGroupSeparator` to show where one ends and the next begins.
+
+<ComponentPreview name="button-group-split" />
+
+### Links
+
+The group joins only children that have a `data-slot` attribute. For navigation, use real links styled with `buttonVariants` and add `data-slot="button"`, so they stay links and still join.
+
+<ComponentPreview name="button-group-link" />
+
+### With text
+
+`ButtonGroupText` shows a fixed prefix or suffix next to an input. Label the input itself, since the prefix isn't its label.
+
+<ComponentPreview name="button-group-text" />
+
+### Dropdown menu
+
+Use a `DropdownMenuTrigger` with `render={<Button />}` as the last item to make a split button.
+
+<ComponentPreview name="button-group-dropdown" />
+
+### Select
+
+Nest a group with a `Select` and an `Input` next to a group with the submit button.
+
+<ComponentPreview name="button-group-select" />
+
+## API Reference
+
+### ButtonGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `aria-label` | `string` | – |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+### ButtonGroupSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+| `className` | `string \| (state) => string` | – |
+
+Takes all [Separator](/docs/components/separator) props.
+
+### ButtonGroupText
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. See the [Base UI `useRender` docs](https://base-ui.com/react/utils/use-render) for how `render` merges props.
+
+## Accessibility
+
+- ButtonGroup renders `role="group"`. Give it an `aria-label` or `aria-labelledby` so screen readers announce what the buttons are for.
+- Each button stays its own tab stop. The group adds no arrow-key navigation.
+- A focused child is raised above its neighbors, so its focus ring isn't hidden under the next button.
+- Icon-only buttons and inputs without visible labels need an `aria-label`.

@@ -1,0 +1,93 @@
+## Usage
+
+```tsx
+import { Radio as RadioPrimitive } from "@base-ui/react/radio"
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
+
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+```
+
+```tsx
+<SegmentedControl
+  aria-label="Billing period"
+  render={<RadioGroupPrimitive defaultValue="monthly" />}
+>
+  <SegmentedControlItem render={<RadioPrimitive.Root value="monthly" />}>
+    Monthly
+  </SegmentedControlItem>
+  <SegmentedControlItem render={<RadioPrimitive.Root value="yearly" />}>
+    Yearly
+  </SegmentedControlItem>
+</SegmentedControl>
+```
+
+Segmented Control only draws the surface, the items and the sliding pill. The element you pass to `render` decides what it is and how it behaves: a [Base UI Radio Group](https://base-ui.com/react/components/radio) to pick one value, links in a `<nav>` to switch pages, or a [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) when the selection can be cleared. Put `value`, `defaultValue`, `onValueChange` and `href` on those elements, not on `SegmentedControl`.
+
+Use the Base UI primitives rather than this library's `RadioGroup` and `RadioGroupItem`, which would draw a radio circle inside each item.
+
+## Examples
+
+### Sizes
+
+Set `size` on `SegmentedControl` to `"sm"`, `"default"` or `"lg"`. It sits next to a [Button](/docs/components/button) of the same size: the outer text has the same padding as the button's, and the surface is 2px taller.
+
+<ComponentPreview name="segmented-control-sizes" />
+
+### Navigation
+
+Render the root as a `<nav>` and each item as a link. Set `aria-current="page"` on the link for the current page.
+
+<ComponentPreview name="segmented-control-navigation" />
+
+The pill only slides between pages when the control stays mounted, for example in a shared layout. Otherwise each page renders a new control with the pill already in place.
+
+### Toggle Group
+
+Render a Toggle Group when the user should be able to turn the selected item off. Clicking the pressed item clears the selection and hides the pill.
+
+<ComponentPreview name="segmented-control-toggle-group" />
+
+### Icons
+
+Mark the icon with `data-icon="inline-start"` or `data-icon="inline-end"`. The item then trims its padding on that side.
+
+<ComponentPreview name="segmented-control-icons" />
+
+## API Reference
+
+### SegmentedControl
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+Renders a `<div>` by default and adds the pill after its children.
+
+### SegmentedControlItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg"` | from `SegmentedControl` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+Renders a `<button type="button">` by default.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-indicator` | On the root, once the pill is placed on an active item |
+| `data-size` | On the root and items: `"sm"`, `"default"` or `"lg"` |
+
+An item is active when it has `data-checked` (a radio), `data-pressed` (a toggle) or `aria-current="page"` (a link). The pill slides to the active item over 200ms, and jumps there without sliding when the user prefers reduced motion. It's hidden when no item is active. Before the page hydrates, or without JavaScript, the active item paints its own pill.
+
+## Accessibility
+
+- Give the root an `aria-label`, or point `aria-labelledby` at a visible label, so screen readers announce what the options are for.
+- As a Radio Group, the root has `role="radiogroup"` and each item has `role="radio"`. Tab moves focus into the group and the arrow keys change the selection.
+- As a Toggle Group, each item is a button with `aria-pressed`, and Tab, the arrow keys, Enter and Space work as in [Toggle Group](/docs/components/toggle-group).
+- As navigation, the links are ordinary links in a `<nav>` landmark, and `aria-current="page"` tells screen readers which page is open.

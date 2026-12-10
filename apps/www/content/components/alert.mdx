@@ -1,0 +1,87 @@
+## Usage
+
+```tsx
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+```
+
+```tsx
+<Alert>
+  <InfoIcon />
+  <AlertTitle>Heads up!</AlertTitle>
+  <AlertDescription>
+    You can add components and dependencies to your app using the CLI.
+  </AlertDescription>
+  <AlertAction>
+    <Button size="xs">Enable</Button>
+  </AlertAction>
+</Alert>
+```
+
+Alert is a styled `<div>` with no Base UI part. Put an icon first and the title and description line up beside it.
+
+## Examples
+
+### Tones
+
+Set `tone` to `info`, `success`, `warning` or `destructive`. The title, icon and description take the tone's color. Use `destructive` for errors and failed actions.
+
+<ComponentPreview name="alert-tones" />
+
+### Action
+
+`AlertAction` pins a button or link to the top-right corner. The alert adds right padding so the text doesn't run under it.
+
+<ComponentPreview name="alert-action" />
+
+### Custom colors
+
+For a color the tones don't cover, pass your own color classes to `Alert`, such as `bg-amber-50 dark:bg-amber-950`. The description keeps its muted color unless you override it too, so check its contrast in both themes.
+
+<ComponentPreview name="alert-colors" />
+
+## API Reference
+
+### Alert
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `tone` | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` |
+| `role` | `string` | `"alert"` |
+| `className` | `string` | – |
+
+### AlertTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### AlertDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### AlertAction
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Every part renders a `<div>` and passes all other `<div>` props through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="alert"` | Always, for styling from a parent |
+| `data-tone` | Always, set to the current tone |
+
+## Accessibility
+
+- Alert has `role="alert"`. Screen readers announce an alert as soon as it is added to the page, and interrupt what they were reading to do it. Use it for messages that need attention now, such as an error after a form submits.
+- For a confirmation or other news that can wait, pass `role="status"` so screen readers announce it at the next pause.
+- Give the icon `aria-hidden="true"` so the title and description carry the message. Don't rely on the icon or the color alone.
+- `AlertTitle` is a `<div>`, not a heading. Put a heading inside it if the alert should appear in the page outline.

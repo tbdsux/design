@@ -1,0 +1,48 @@
+## Usage
+
+```tsx
+import { QRCode } from "@/components/ui/qr-code"
+```
+
+```tsx
+<QRCode value="https://example.com" />
+```
+
+QR Code renders an `<svg>` with [qrcode.react](https://github.com/zpao/qrcode.react). It has no state, so it renders in a Server Component and ships no JavaScript of its own there. The SVG stays sharp at any size and prints well.
+
+## Examples
+
+### Colors
+
+The dark modules are `currentColor` and the light ones are the SVG's background, so set them with `text-*` and `bg-*` classes. The default is black on white with rounded corners. Keep the contrast high and the modules darker than the background: many scanners fail on light-on-dark or low-contrast codes.
+
+<ComponentPreview name="qr-code-colors" />
+
+### Logo
+
+`logo` puts an image in the middle and clears the modules under it. With a logo, the error correction goes up to `"H"`, which can rebuild up to 30% of the code, so it still scans. Keep the logo near the default size, about a fifth of the code. Test the code with a phone before you print it.
+
+<ComponentPreview name="qr-code-logo" />
+
+## API Reference
+
+### QRCode
+
+Takes the props of an `<svg>`. `size` sets its `width` and `height`; a size class such as `size-40` overrides it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `size` | `number` | `160` |
+| `level` | `"L" \| "M" \| "Q" \| "H"` | `"M"`, or `"H"` with a logo |
+| `logo` | `string` | – |
+| `logoSize` | `number` | 22% of `size` |
+| `marginSize` | `number` | `2` |
+| `title` | `string` | – |
+
+`level` is the error correction: a higher level survives more damage but makes a denser code. `marginSize` is the quiet zone around the code, in modules. See the [qrcode.react docs](https://github.com/zpao/qrcode.react#available-props) for the rest.
+
+## Accessibility
+
+- The SVG is `role="img"` and named "QR code for" plus its `value`. Pass `aria-label` to say what the code is for instead, such as "QR code to join the Wi-Fi network".
+- Not everyone can scan a code. Show the link or text next to it as well, as the logo example does.

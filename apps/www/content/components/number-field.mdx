@@ -1,0 +1,121 @@
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from "@/components/ui/number-field"
+```
+
+```tsx
+<NumberField id="quantity" defaultValue={3} min={0}>
+  <Label htmlFor="quantity">Quantity</Label>
+  <NumberFieldGroup>
+    <NumberFieldDecrement />
+    <NumberFieldInput />
+    <NumberFieldIncrement />
+  </NumberFieldGroup>
+</NumberField>
+```
+
+Number Field is built on the [Base UI Number Field](https://base-ui.com/react/components/number-field). The `id` on `NumberField` goes to the input, so a label can point at it with `htmlFor`. `NumberFieldDecrement` and `NumberFieldIncrement` show a minus and a plus icon unless you pass your own children.
+
+## Examples
+
+### Scrub area
+
+Wrap the label in `NumberFieldScrubArea` to let people drag left and right on it to change the value. The pointer is locked while dragging and a cursor follows the drag.
+
+<ComponentPreview name="number-field-scrub" />
+
+### Format
+
+Pass `format` to show the value as currency, a percentage or a unit. It takes the same options as `Intl.NumberFormat`. The value stays a plain number: `0.15` shows as "15%".
+
+<ComponentPreview name="number-field-format" />
+
+### With Field
+
+Use [Field](/docs/components/field) for a description and an error message. Put `aria-invalid` and `aria-describedby` on `NumberFieldInput`, which is the element screen readers focus. `allowOutOfRange` lets people type a value past `max`, so you can show an error instead of silently changing it.
+
+<ComponentPreview name="number-field-field" />
+
+## API Reference
+
+### NumberField
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number \| null` | – |
+| `defaultValue` | `number` | – |
+| `onValueChange` | `(value: number \| null, eventDetails) => void` | – |
+| `onValueCommitted` | `(value: number \| null, eventDetails) => void` | – |
+| `min` | `number` | – |
+| `max` | `number` | – |
+| `step` | `number \| "any"` | `1` |
+| `smallStep` | `number` | `0.1` |
+| `largeStep` | `number` | `10` |
+| `snapOnStep` | `boolean` | `false` |
+| `allowOutOfRange` | `boolean` | `false` |
+| `allowWheelScrub` | `boolean` | `false` |
+| `format` | `Intl.NumberFormatOptions` | – |
+| `locale` | `Intl.LocalesArgument` | – |
+| `name` | `string` | – |
+| `id` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+`onValueChange` runs on every keystroke and button press. `onValueCommitted` runs once the person is done: on blur after typing, or when they let go of a button or the scrub area.
+
+### NumberFieldGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+| `className` | `string \| (state) => string` | – |
+
+The bordered box around the input and the buttons. Each `size` is as tall as the [Button](/docs/components/button) of the same size. It shows the focus ring and turns red when the input has `aria-invalid`.
+
+### NumberFieldInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<input>`. Pass `aria-invalid`, `aria-describedby` and `placeholder` here.
+
+### NumberFieldDecrement and NumberFieldIncrement
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | Minus or plus icon |
+| `className` | `string \| (state) => string` | – |
+
+### NumberFieldScrubArea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `pixelSensitivity` | `number` | `2` |
+| `teleportDistance` | `number` | – |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Number Field API](https://base-ui.com/react/components/number-field#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-disabled` | The field is disabled |
+| `data-readonly` | The field is read-only |
+| `data-scrubbing` | Someone is dragging the scrub area |
+
+## Accessibility
+
+- The input is a text input that screen readers announce as a "Number field". Its `inputMode` is set for numbers, so phones show a number keyboard. Give it a name with a label, as the examples do, or with `aria-label`.
+- Up and Down Arrow step by `step`. Hold Shift to step by `largeStep`, or Alt to step by `smallStep`. Home and End jump to `min` and `max` when they're set.
+- The buttons are named "Increase" and "Decrease" and are left out of the Tab order, since the arrow keys do the same thing.

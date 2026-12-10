@@ -1,0 +1,86 @@
+## Usage
+
+```tsx
+import { useHighlightedCode } from "@/hooks/use-highlighted-code"
+```
+
+```tsx
+const lines = useHighlightedCode(code, "tsx")
+
+<CodeBlock>
+  <CodeBlockContent>
+    {lines.map((line, index) => (
+      <CodeBlockLine key={index}>{line}</CodeBlockLine>
+    ))}
+  </CodeBlockContent>
+</CodeBlock>
+```
+
+`useHighlightedCode` highlights code with [Shiki](https://shiki.style) and returns one React node per line, ready to put in the `CodeBlockLine`s of a [Code Block](/docs/components/code-block). It's a client hook, so call it from a component with `"use client"`. Installing Code Block installs it too, or add it on its own with `npx shadcn add @tbdh-design/use-highlighted-code`. It writes `hooks/use-highlighted-code.ts` and `lib/highlighter.tsx`.
+
+Until the language has loaded, the hook returns the plain lines, so the code shows straight away and the colors follow. A language that isn't listed in `lib/highlighter.tsx` stays plain.
+
+While the code streams in, the hook keeps the lines it has already highlighted and only tokenizes new complete lines, continuing from the grammar state of the last one. The line still being written is tokenized on every render. If the code changes in any other way than growing at the end, it highlights from the start again.
+
+### Languages
+
+`lib/highlighter.tsx` lists `bash`, `css`, `diff`, `html`, `javascript`, `json`, `jsx`, `markdown`, `python`, `sql`, `tsx`, `typescript` and `yaml`, plus `ansi` for terminal color codes. The aliases `js`, `ts`, `py`, `sh`, `shell`, `shellscript`, `zsh`, `md` and `yml` work too, and names aren't case-sensitive. Each language loads the first time it's used. Add more to the `languages` object:
+
+```tsx
+const languages = {
+  // ...
+  go: () => import("shiki/langs/go.mjs"),
+}
+```
+
+Shiki runs on its JavaScript regex engine with the `github-light` and `github-dark` themes. Each token gets both colors as the CSS variables `--shiki-light` and `--shiki-dark`, and shows the dark one under your `dark:` variant.
+
+## API Reference
+
+### useHighlightedCode
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `value` | `string` | The code. One trailing newline is dropped. |
+| `language` | `string` | A language or alias from `lib/highlighter.tsx`. |
+
+Returns `ReactNode[]`, one entry per line. Each entry is a plain string until the language has loaded, or for a language that isn't listed, and the highlighted tokens after that.
+
+### highlightCode
+
+```tsx
+import { highlightCode } from "@/lib/highlighter"
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `code` | `string` | The code. Unlike the hook, a trailing newline isn't dropped. |
+| `language` | `string` | A language or alias from `lib/highlighter.tsx`. |
+
+Returns `Promise<ReactNode[] | null>`: one node per line, or `null` for a language that isn't listed. It highlights the whole code at once and uses no React hooks, so you can await it in a Server Component:
+
+```tsx
+export async function Snippet({ code }: { code: string }) {
+  const lines = (await highlightCode(code, "tsx")) ?? code.split("\n")
+
+  return (
+    <CodeBlock>
+      <CodeBlockContent>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index}>{line}</CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+}
+```
+
+### loadHighlighter
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `language` | `string` | A language or alias from `lib/highlighter.tsx`. |
+
+Returns a promise of `{ highlight }`, or `null` for a language that isn't listed. It loads the language into a shared Shiki instance the first time. The hook and `highlightCode` are built on it.
+
+`highlight(code: string, state?: GrammarState)` returns `{ lines: ReactNode[]; state: GrammarState | undefined }`. Pass the returned `state` to the next call to carry on tokenizing where the last one stopped. `GrammarState` is exported from `shiki/core`.

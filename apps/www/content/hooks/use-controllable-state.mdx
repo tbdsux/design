@@ -1,0 +1,43 @@
+## Usage
+
+```tsx
+import { useControllableState } from "@/hooks/use-controllable-state"
+```
+
+```tsx
+function Counter({ value, defaultValue = 0, onValueChange }: CounterProps) {
+  const [count, setCount] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  })
+
+  return <Button onClick={() => setCount(count + 1)}>{count}</Button>
+}
+```
+
+<ComponentPreview name="use-controllable-state-demo" />
+
+`useControllableState` lets a component you build work like a native input. Without `value`, it keeps its own state, starting from `defaultValue`. With `value`, the parent owns the state: the component shows `value` and asks for changes through `onChange`.
+
+Either way, `setValue` calls `onChange` with the new value, unless it is the same as the current one.
+
+### Switching modes
+
+Decide once whether a component is controlled. If `value` goes from a value to `undefined`, the component falls back to the state it last held on its own, which is usually stale. Use `null` for "nothing selected" in a controlled component, never `undefined`.
+
+## API Reference
+
+### useControllableState
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `value` | `T` | – |
+| `defaultValue` | `T` | – |
+| `onChange` | `(value: T) => void` | – |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `[value, setValue]` | `[T, (value: T) => void]` | The current value, and a function to change it |
+
+`setValue` takes the new value, not a function of the old one, so two calls in the same event both start from the same value. Read the current value from the first item, and call `setValue` once per event.

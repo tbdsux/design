@@ -1,0 +1,93 @@
+## Usage
+
+```tsx
+import {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogClose,
+  ResponsiveDialogContent,
+  ResponsiveDialogDescription,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+  ResponsiveDialogTrigger,
+} from "@/components/ui/responsive-dialog"
+```
+
+```tsx
+<ResponsiveDialog>
+  <ResponsiveDialogTrigger render={<Button variant="outline" />}>
+    Open
+  </ResponsiveDialogTrigger>
+  <ResponsiveDialogContent>
+    <ResponsiveDialogHeader>
+      <ResponsiveDialogTitle>Edit profile</ResponsiveDialogTitle>
+      <ResponsiveDialogDescription>Change your public name.</ResponsiveDialogDescription>
+    </ResponsiveDialogHeader>
+    <ResponsiveDialogBody>…</ResponsiveDialogBody>
+    <ResponsiveDialogFooter>
+      <ResponsiveDialogClose render={<Button variant="outline" />}>Cancel</ResponsiveDialogClose>
+      <ResponsiveDialogClose render={<Button />}>Save</ResponsiveDialogClose>
+    </ResponsiveDialogFooter>
+  </ResponsiveDialogContent>
+</ResponsiveDialog>
+```
+
+Responsive Dialog renders [Dialog](/docs/components/dialog) from 768px up and a bottom [Drawer](/docs/components/drawer) with a swipe handle below that. The width comes from [useIsMobile](/docs/hooks/use-mobile), and every part switches with it, so you write the content once. Resize the window to see the demo switch.
+
+Put the content between the header and footer in `ResponsiveDialogBody`. The drawer doesn't pad its content the way the dialog does, so the body adds padding in the drawer and scrolls when the drawer reaches its maximum height.
+
+The server can't measure the screen, so the first render is always the dialog. A dialog that starts open shows as a dialog for a moment on phones before it becomes a drawer. Content isn't kept when the screen crosses 768px while it's open: an uncontrolled dialog closes, and a controlled one stays open but loses what was typed.
+
+## API Reference
+
+### ResponsiveDialog
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean \| "trap-focus"` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+In the drawer, `eventDetails.reason` can also be `"swipe"`.
+
+### ResponsiveDialogTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Detached triggers with `handle` aren't supported, because a handle belongs to either a dialog or a drawer.
+
+### ResponsiveDialogContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+`showCloseButton` only applies to the dialog. The drawer closes by swipe, a tap on the overlay, Escape, or a `ResponsiveDialogClose`.
+
+### ResponsiveDialogHeader, ResponsiveDialogBody, ResponsiveDialogFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Each renders a `<div>` and passes through all of its props. The footer stacks its buttons with the last one on top on phones, and puts them in a row, aligned to the end, from 768px up.
+
+### ResponsiveDialogTitle, ResponsiveDialogDescription, ResponsiveDialogClose
+
+These take the same props as [DialogTitle, DialogDescription and DialogClose](/docs/components/dialog).
+
+## Accessibility
+
+Each mode keeps the accessibility of the component it renders. See [Dialog](/docs/components/dialog). Always include a `ResponsiveDialogTitle`, and keep a `ResponsiveDialogClose` in the content, since the drawer has no corner close button.

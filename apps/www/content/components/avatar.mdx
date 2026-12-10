@@ -1,0 +1,106 @@
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
+```
+
+Avatar is built on the [Base UI Avatar](https://base-ui.com/react/components/avatar). The image renders only once it has loaded. Until then, or if it fails, the fallback shows instead.
+
+## Examples
+
+### Size
+
+Set `size` to `sm`, `default` or `lg`. The badge scales with it, and the fallback text gets smaller at `sm`.
+
+<ComponentPreview name="avatar-size" />
+
+### Badge
+
+`AvatarBadge` puts a dot at the bottom right, for status. Change its color with `className`. On `default` and `lg` avatars it can hold an icon; on `sm` the icon is hidden.
+
+The badge is only a colored dot, so put the status in `sr-only` text inside it.
+
+<ComponentPreview name="avatar-badge" />
+
+### Group
+
+`AvatarGroup` overlaps its avatars and rings each one in the background color. `AvatarGroupCount` matches the size of the avatars in the group.
+
+<ComponentPreview name="avatar-group" />
+
+### Dropdown
+
+An avatar isn't interactive on its own. To open a menu from it, put it inside a trigger and give the trigger an `aria-label`.
+
+<ComponentPreview name="avatar-dropdown" />
+
+## API Reference
+
+### Avatar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+### AvatarImage
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `src` | `string` | – |
+| `alt` | `string` | – |
+| `onLoadingStatusChange` | `(status: "idle" \| "loading" \| "loaded" \| "error") => void` | – |
+| `keepMounted` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+By default the image is preloaded and only mounted once it loads. Set `keepMounted` to load it in place instead, for `loading="lazy"` or `next/image` passed through `render`.
+
+### AvatarFallback
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `delay` | `number` | `0` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+`delay` is in milliseconds. Use it to avoid a flash of initials when the image loads quickly.
+
+### AvatarBadge
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<span>` props are passed through.
+
+### AvatarGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+### AvatarGroupCount
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. See the [Base UI Avatar API](https://base-ui.com/react/components/avatar#api-reference) for the full reference of `Avatar`, `AvatarImage` and `AvatarFallback`.
+
+## Accessibility
+
+- `AvatarImage` renders an `<img>`. Give it an `alt` that names the person.
+- When the image hasn't loaded, screen readers read the fallback's text, such as the initials.
+- `AvatarBadge` has no text of its own. Add `sr-only` text inside it if the status matters.
+- The avatar is a plain `<span>` and can't take focus. Wrap it in a button or link to make it interactive.

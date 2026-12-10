@@ -1,0 +1,236 @@
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+```
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Profile</ContextMenuItem>
+    <ContextMenuItem>Billing</ContextMenuItem>
+    <ContextMenuItem>Team</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+Context Menu is built on the [Base UI Context Menu](https://base-ui.com/react/components/context-menu). `ContextMenuTrigger` renders a `<div>`: the area that opens the menu on right click, or on a long press on touch screens. The menu opens at the pointer. `ContextMenuContent` renders the portal, the positioner and the popup.
+
+The items, checkboxes, radio items, labels and submenus work like the ones in [Dropdown Menu](/docs/components/dropdown-menu). Put `ContextMenuLabel` inside a `ContextMenuGroup` or `ContextMenuRadioGroup`. Base UI throws an error for a label outside a group.
+
+## Examples
+
+### Submenu
+
+Wrap a `ContextMenuSubTrigger` and a `ContextMenuSubContent` in `ContextMenuSub`. The submenu opens on hover, click, or the right arrow key. Its trigger stays highlighted while it's open.
+
+<ComponentPreview name="context-menu-submenu" />
+
+### Shortcuts
+
+`ContextMenuShortcut` shows a key hint at the end of the item. It's only a label: handle the key press yourself.
+
+<ComponentPreview name="context-menu-shortcuts" />
+
+### Groups
+
+Group related items with `ContextMenuGroup`, give each group a `ContextMenuLabel`, and separate them with `ContextMenuSeparator`.
+
+<ComponentPreview name="context-menu-groups" />
+
+### Icons
+
+Put an icon before the text. Icons are sized to `size-4` unless you give them a size class.
+
+<ComponentPreview name="context-menu-icons" />
+
+### Checkboxes
+
+Use `ContextMenuCheckboxItem` for options the user turns on and off. Control it with `checked` and `onCheckedChange`, or use `defaultChecked`. The menu stays open when you toggle an item.
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+### Radio group
+
+Use `ContextMenuRadioGroup` with `ContextMenuRadioItem` when only one option can be picked. Control it with `value` and `onValueChange` on the group.
+
+<ComponentPreview name="context-menu-radio-group" />
+
+### Destructive
+
+Use `variant="destructive"` for an item that deletes data. Separate it from the other items.
+
+<ComponentPreview name="context-menu-destructive" />
+
+### Side
+
+The menu opens to the right of the pointer. Use `side` and `align` on `ContextMenuContent` to place it elsewhere.
+
+<ComponentPreview name="context-menu-side" />
+
+## API Reference
+
+### ContextMenu
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `loopFocus` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+
+### ContextMenuTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<div>` and passes through all of its props.
+
+### ContextMenuContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"right"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number \| (data) => number` | `0` |
+| `alignOffset` | `number \| (data) => number` | `4` |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuLabel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | – |
+| `onClick` | `(event) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`inset` adds left padding so text lines up with items that have an icon. `label` sets the text used for typeahead when the item's content isn't plain text.
+
+### ContextMenuCheckboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked, eventDetails) => void` | – |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuRadioGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+
+### ContextMenuRadioItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | required |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### ContextMenuShortcut
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<span>` and passes through all of its props.
+
+### ContextMenuSub
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `closeParentOnEsc` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+### ContextMenuSubTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | `true` |
+| `delay` | `number` | `100` |
+| `closeDelay` | `number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+Adds a chevron after its children.
+
+### ContextMenuSubContent
+
+Takes the same props as `ContextMenuContent`, with a different default:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `alignOffset` | `number \| (data) => number` | `-3` |
+
+### ContextMenuPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+`ContextMenuContent` already renders a portal. Use `ContextMenuPortal` only when you build your own content part.
+
+See the [Base UI Context Menu API](https://base-ui.com/react/components/context-menu#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-popup-open` | On the trigger or sub trigger while its menu is open |
+| `data-highlighted` | On the item under the pointer or keyboard focus |
+| `data-disabled` | On a disabled item or sub trigger |
+| `data-checked` / `data-unchecked` | On checkbox and radio items, matching their state |
+
+## Accessibility
+
+- The popup has `role="menu"`. Items get `role="menuitem"`, `"menuitemcheckbox"` or `"menuitemradio"`, so screen readers announce their type and checked state. A sub trigger has `aria-haspopup="menu"`.
+- When the menu opens, focus moves into it. The up and down arrow keys move between items, the right arrow key opens a submenu and the left arrow key closes it.
+- Escape closes the menu and returns focus to the element that had it before the menu opened.
+- Base UI has no keyboard shortcut for opening the menu. It opens on the browser's `contextmenu` event, which some platforms fire from the keyboard (for example with the Menu key) on the focused element, and the trigger isn't focusable by default. Make every action in the menu reachable another way too, such as a toolbar button or a [Dropdown Menu](/docs/components/dropdown-menu).

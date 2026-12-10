@@ -1,0 +1,61 @@
+## Usage
+
+```tsx
+import { InstallSnippet } from "@/components/ui/install-snippet"
+```
+
+```tsx
+<InstallSnippet packages="motion" />
+```
+
+Install Snippet writes one command for each package manager, puts them in [Tabs](/docs/components/tabs) inside a [Code Block](/docs/components/code-block), and copies the command on the open tab. The command follows a `$` prompt, like a terminal; the prompt isn't selected or copied. `packages` is everything after the command, so it can hold several packages and flags.
+
+| Package manager | `command="install"` | `command="run"` |
+| --- | --- | --- |
+| npm | `npm install` | `npx` |
+| pnpm | `pnpm add` | `pnpm dlx` |
+| yarn | `yarn add` | `yarn dlx` |
+| bun | `bun add` | `bunx --bun` |
+
+## Examples
+
+### Run a package
+
+`command="run"` runs a package's binary without installing it, such as the shadcn CLI.
+
+<ComponentPreview name="install-snippet-run" />
+
+### Any tool
+
+Pass `commands` instead of `packages` for tools other than these four, such as pip, uv, Homebrew, Cargo or deno. Each key is a tab and each value is its full command. The first tab opens by default.
+
+<ComponentPreview name="install-snippet-commands" />
+
+### Synced
+
+Pass `packageManager` and `onPackageManagerChange` to share the choice. Here both snippets follow one state, so picking pnpm in one switches the other. Save the value, for example in `localStorage`, to remember it on the next visit.
+
+<ComponentPreview name="install-snippet-synced" />
+
+## API Reference
+
+### InstallSnippet
+
+A [Code Block](/docs/components/code-block) with `data-slot="install-snippet"`. Takes the props of `CodeBlock`, except `children`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `packages` | `string` | – |
+| `command` | `"install" \| "run"` | `"install"` |
+| `commands` | `Record<string, string>` | – |
+| `packageManager` | `"npm" \| "pnpm" \| "yarn" \| "bun"` | – |
+| `defaultPackageManager` | `"npm" \| "pnpm" \| "yarn" \| "bun"` | `"npm"` |
+| `onPackageManagerChange` | `(packageManager) => void` | – |
+
+Pass either `packages` or `commands`. With `commands`, `packageManager`, `defaultPackageManager` and `onPackageManagerChange` take its keys, and `defaultPackageManager` defaults to the first key. The `PackageManager` type is exported too.
+
+## Accessibility
+
+- The package managers are a tab list named "Package manager". The arrow keys move between tabs, and Tab moves on to the copy button and the command.
+- The copy button is named "Copy" and changes to "Copied" after a copy, which a live region also announces.
+- Long commands wrap rather than scroll, so the command never needs a scroll position of its own.

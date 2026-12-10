@@ -1,0 +1,63 @@
+## Usage
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+```
+
+```tsx
+<Spinner />
+```
+
+Spinner is a loader icon from your icon library with a spin animation, `role="status"` and `aria-label="Loading"`. To use another icon, swap it in `spinner.tsx`.
+
+## Examples
+
+### Size
+
+Change the size with a `size-*` class. The default is `size-4`.
+
+<ComponentPreview name="spinner-size" />
+
+### Button
+
+Mark the spinner with `data-icon="inline-start"` or `data-icon="inline-end"` so the button trims its padding on that side. Add `aria-hidden` when the button has its own text, so its name stays "Processing" rather than "Loading Processing".
+
+<ComponentPreview name="spinner-button" />
+
+### Badge
+
+Badges take the same `data-icon` attribute. Add `aria-hidden` here too when the badge has text.
+
+<ComponentPreview name="spinner-badge" />
+
+### Input group
+
+On its own, the spinner announces "Loading". Next to text that already says what is happening, add `aria-hidden`.
+
+<ComponentPreview name="spinner-input-group" />
+
+### Empty
+
+<ComponentPreview name="spinner-empty" />
+
+## API Reference
+
+### Spinner
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` | `"Loading"` |
+| `role` | `string` | `"status"` |
+| `className` | `string` | – |
+
+Renders an `<svg>` and passes through all of its props.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="spinner"` | Always, for styling from a parent |
+
+## Accessibility
+
+- The spinner has `role="status"` and `aria-label="Loading"`. Change the label to say what is loading, such as `aria-label="Loading comments"`.
+- Inside a button, badge or other element with its own text, add `aria-hidden`. Otherwise the label joins that text and the button is announced as "Loading Processing".
+- The spin animation keeps running when the user asks for reduced motion. Add `motion-reduce:animate-none` if you want it to stop.

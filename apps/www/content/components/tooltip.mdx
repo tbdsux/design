@@ -1,0 +1,104 @@
+## Usage
+
+```tsx
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+```
+
+```tsx
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
+  <TooltipContent>Add to library</TooltipContent>
+</Tooltip>
+```
+
+Tooltip is built on the [Base UI Tooltip](https://base-ui.com/react/components/tooltip). `TooltipContent` renders the portal, the positioner, the popup and an arrow. The trigger renders a `<button>`; use `render` to put the tooltip on one of your own buttons.
+
+A tooltip opens when the trigger is hovered or focused, after a `600ms` delay on hover. Keep its text short, and don't put anything in it the user has to read or click.
+
+## Examples
+
+### Side
+
+Use `side` on `TooltipContent` to place the tooltip, and `align` to line it up along that side.
+
+<ComponentPreview name="tooltip-side" />
+
+### Provider
+
+Wrap a group of tooltips, or your whole app, in `TooltipProvider`. Our provider sets the hover delay to `0`. Set `delay` on the provider or on a trigger to change it. With a longer delay, once one tooltip is open, the others in the provider open instantly as the pointer moves across them.
+
+These buttons only show an icon, so each one has an `aria-label` that matches its tooltip.
+
+<ComponentPreview name="tooltip-provider" />
+
+### Disabled button
+
+A disabled button can't be focused, and our Button turns off pointer events on it, so its tooltip never opens. Add `focusableWhenDisabled` to the button: it then stays focusable and hoverable, and is marked with `aria-disabled` instead.
+
+<ComponentPreview name="tooltip-disabled" />
+
+## API Reference
+
+### TooltipProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `delay` | `number` | `0` |
+| `closeDelay` | `number` | – |
+| `timeout` | `number` | `400` |
+
+`timeout` is how long, in milliseconds, after one tooltip closes that the next one still opens instantly.
+
+### Tooltip
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `disableHoverablePopup` | `boolean` | `false` |
+| `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` |
+
+### TooltipTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `delay` | `number` | `600` |
+| `closeDelay` | `number` | `0` |
+| `closeOnClick` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+`disabled` stops the tooltip from opening. It doesn't disable the trigger element.
+
+### TooltipContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"top"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number \| (data) => number` | `4` |
+| `alignOffset` | `number \| (data) => number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Tooltip API](https://base-ui.com/react/components/tooltip#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-popup-open` | On the trigger while its tooltip is open |
+| `data-side` / `data-align` | On the content, matching where it was placed |
+| `data-instant` | On the content when it opened or closed without a transition: `"focus"`, `"delay"` or `"dismiss"` |
+
+## Accessibility
+
+- The tooltip opens when its trigger gets keyboard focus, and Escape closes it. Focus stays on the trigger.
+- The tooltip isn't linked to its trigger: Base UI adds no `aria-describedby` and no `role="tooltip"`, so screen readers don't read it. Give the trigger its own accessible name, such as an `aria-label` that matches the tooltip on an icon-only button.
+- Hovering opens it only for a mouse pointer, so touch users may never see it. Don't put information there that the user needs.
+- The arrow is `aria-hidden`.

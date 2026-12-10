@@ -1,0 +1,77 @@
+## Usage
+
+```tsx
+import { Meter, MeterLabel, MeterValue } from "@/components/ui/meter"
+```
+
+```tsx
+<Meter value={24}>
+  <MeterLabel>Storage used</MeterLabel>
+  <MeterValue />
+</Meter>
+```
+
+Meter is built on the [Base UI Meter](https://base-ui.com/react/components/meter). Use it for a measurement within a known range, such as disk space or a password's strength. For a task that is moving toward done, use [Progress](/docs/components/progress) instead.
+
+`Meter` renders the track and the indicator for you. Children such as `MeterLabel` and `MeterValue` sit in a row above the bar.
+
+## Examples
+
+### Custom value
+
+Pass a function as the child of `MeterValue` to show your own text. Pass the same text to `getAriaValueText`, so screen readers read "12.4 of 16 GB" rather than a percentage.
+
+<ComponentPreview name="meter-value" />
+
+### Threshold
+
+Change the indicator's color from `Meter`'s `className` when the value passes a limit.
+
+<ComponentPreview name="meter-threshold" />
+
+## API Reference
+
+### Meter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | – |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `format` | `Intl.NumberFormatOptions` | – |
+| `locale` | `Intl.LocalesArgument` | – |
+| `getAriaValueText` | `(formattedValue, value) => string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`value` is required. Without `format`, the value is shown as a percentage of the range.
+
+### MeterLabel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<span>`.
+
+### MeterValue
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `(formattedValue, value) => ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+### MeterTrack and MeterIndicator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+`Meter` already renders both, so you only need them to build your own layout on the Base UI parts.
+
+See the [Base UI Meter API](https://base-ui.com/react/components/meter#api-reference) for the full reference.
+
+## Accessibility
+
+- The root has `role="meter"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. `aria-valuetext` reads the formatted value, such as "24%".
+- `MeterLabel` sets the meter's `aria-labelledby`. Without a visible label, give `Meter` an `aria-label`.
+- Color alone doesn't tell everyone the value is high. Keep `MeterValue` or the label visible when you change the color at a threshold.

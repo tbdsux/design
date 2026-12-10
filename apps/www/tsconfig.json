@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    // Registry source lives in packages/ui but keeps its @/ imports, which the shadcn CLI
+    // rewrites for consumers, so those paths point there.
+    "paths": {
+      "@/registry/*": ["../../packages/ui/registry/*"],
+      "@/components/icon-placeholder": [
+        "../../packages/ui/components/icon-placeholder"
+      ],
+      "@/components/shimmering-text": [
+        "../../packages/ui/components/shimmering-text"
+      ],
+      "@/components/charts/*": ["../../packages/ui/components/charts/*"],
+      "@/components/evilcharts/*": [
+        "../../packages/ui/components/evilcharts/*"
+      ],
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}

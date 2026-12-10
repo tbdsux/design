@@ -1,0 +1,49 @@
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+Label renders a native `<label>` and passes through all of its props. It has no Base UI part.
+
+## Examples
+
+### With checkbox
+
+Wrap a control in the label to link them without an `id`. The label lays out its children in a row with a small gap.
+
+<ComponentPreview name="label-checkbox" />
+
+### Disabled
+
+A label dims on its own next to a disabled Checkbox or Switch: when it comes after the control (`<Checkbox id="x" disabled />` then `<Label htmlFor="x">`), or when it wraps the control. For any other layout, set `data-disabled="true"` on a parent with the `group` class. The label then dims and ignores pointer events. Disable the control itself as well.
+
+<ComponentPreview name="label-disabled" />
+
+### Optional
+
+Put extra text in a `<span>` inside the label. Screen readers read it as part of the label.
+
+<ComponentPreview name="label-optional" />
+
+## API Reference
+
+### Label
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `htmlFor` | `string` | – |
+| `className` | `string` | – |
+
+All other `<label>` props are passed through. See the [MDN `<label>` reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) for the full list.
+
+## Accessibility
+
+- Renders a native `<label>`. Clicking it focuses its control, or toggles it for checkboxes.
+- Link every label to its control: set `htmlFor` to the control's `id`, or wrap the control.
+- Keep the label text visible. A `placeholder` is not a label and disappears when the user types.

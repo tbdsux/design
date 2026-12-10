@@ -1,0 +1,89 @@
+## Usage
+
+```tsx
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
+```
+
+```tsx
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+<ChartContainer config={chartConfig} className="w-full">
+  <AreaChart data={chartData} aria-label="Desktop visitors by month">
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} />
+    <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+    <Area
+      dataKey="desktop"
+      type="natural"
+      fill="var(--color-desktop)"
+      fillOpacity={0.4}
+      stroke="var(--color-desktop)"
+    />
+  </AreaChart>
+</ChartContainer>
+```
+
+This block is the registry's [Chart](/docs/components/chart) component with a [Recharts](https://recharts.github.io) area chart inside it. Recharts draws the chart as SVG from React components: [`AreaChart`](https://recharts.github.io/en-US/api/AreaChart) holds the data, and [`Area`](https://recharts.github.io/en-US/api/Area), [`XAxis`](https://recharts.github.io/en-US/api/XAxis) and [`CartesianGrid`](https://recharts.github.io/en-US/api/CartesianGrid) each draw one part of it. `ChartContainer` sizes the chart and turns the config into `--color-<key>` variables, and `ChartTooltipContent` draws the tooltip.
+
+Each row of `chartData` is one point on the x axis, and each config key is one series: `{ month: "January", desktop: 186 }`. Pick this block when you want the most common React chart library and the Chart component's shared tooltip, legend and colors.
+
+### Curves
+
+`type` on `Area` sets how the line joins the points: `"natural"` as here, `"monotone"`, `"linear"`, `"step"` and others. See the [`Area` type prop](https://recharts.github.io/en-US/api/Area#type).
+
+### More series
+
+Add a key to the config and an `Area` for it. Give every `Area` the same `stackId` to stack them, or leave it out to draw them over each other.
+
+```tsx
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+<Area dataKey="mobile" stackId="a" fill="var(--color-mobile)" stroke="var(--color-mobile)" />
+<Area dataKey="desktop" stackId="a" fill="var(--color-desktop)" stroke="var(--color-desktop)" />
+```
+
+### Other chart types
+
+The same `ChartContainer` and config work with every Recharts chart: [`BarChart`](https://recharts.github.io/en-US/api/BarChart), [`LineChart`](https://recharts.github.io/en-US/api/LineChart), [`PieChart`](https://recharts.github.io/en-US/api/PieChart), [`RadarChart`](https://recharts.github.io/en-US/api/RadarChart) and [`RadialBarChart`](https://recharts.github.io/en-US/api/RadialBarChart). The [Chart](/docs/components/chart#examples) page has an example of each.
+
+## API Reference
+
+The block's own parts are documented on [Chart](/docs/components/chart#api-reference): `ChartContainer`, `ChartConfig`, `ChartTooltip` and `ChartTooltipContent`. The props used most from Recharts:
+
+### Area
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | – |
+| `type` | `"natural" \| "monotone" \| "linear" \| "step" \| …` | `"linear"` |
+| `fill` | `string` | – |
+| `fillOpacity` | `number` | `0.6` |
+| `stroke` | `string` | – |
+| `stackId` | `string \| number` | – |
+
+See the [Recharts API](https://recharts.github.io/en-US/api) for every component and prop.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [Recharts](https://recharts.github.io) ([GitHub](https://github.com/recharts/recharts)) | Draws the chart as SVG |
+| [Chart](/docs/components/chart) | Sizing, colors from a config, tooltip and legend |
+
+## Accessibility
+
+- Recharts' accessibility layer is on by default in Recharts 3. The chart can be reached with Tab, and Left and Right Arrow move the tooltip between months.
+- `ChartTooltipContent` announces the values as the tooltip moves. See [Chart](/docs/components/chart#accessibility) for the rest.
+- Pass `aria-label` to `AreaChart` to name the chart.

@@ -1,0 +1,58 @@
+## Usage
+
+```tsx
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+```
+
+```tsx
+<ScrollArea className="h-72 w-48 rounded-md border p-4">
+  Your scrollable content here.
+</ScrollArea>
+```
+
+ScrollArea is built on the [Base UI Scroll Area](https://base-ui.com/react/components/scroll-area). It hides the native scrollbars and draws its own on top of the content, so they look the same in every browser and theme. Give it a fixed height or width; the content scrolls inside it. It includes a vertical `ScrollBar`, which only renders when the content overflows.
+
+## Examples
+
+### Horizontal
+
+Add `<ScrollBar orientation="horizontal" />` as a child to scroll sideways. Keep the content on one line with `w-max` or `whitespace-nowrap`, or it wraps to fit instead of overflowing.
+
+<ComponentPreview name="scroll-area-horizontal" />
+
+## API Reference
+
+### ScrollArea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `overflowEdgeThreshold` | `number \| { xStart?, xEnd?, yStart?, yEnd? }` | `0` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+All other `<div>` props are passed through to the root. `children` render inside the scrolling viewport. See the [Base UI Scroll Area API](https://base-ui.com/react/components/scroll-area#api-reference) for the full reference.
+
+### ScrollBar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` |
+| `keepMounted` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+All other `<div>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="scroll-area"` | Always, on the root. The viewport, scrollbar and thumb use `scroll-area-viewport`, `scroll-area-scrollbar` and `scroll-area-thumb` |
+| `data-has-overflow-x`, `data-has-overflow-y` | The content is wider or taller than the viewport. Set on the root and the scrollbars |
+| `data-overflow-y-start`, `data-overflow-y-end` | There's more content to scroll to above or below. The `x` versions do the same sideways. Use them for fade edges |
+| `data-scrolling` | The user is scrolling |
+| `data-hovering` | The pointer is over the scroll area. Set on the scrollbars |
+| `data-orientation` | Always on `ScrollBar`, set to `"vertical"` or `"horizontal"` |
+
+## Accessibility
+
+- The viewport is a native scroll container, so wheel, touch and trackpad scrolling work as usual.
+- When the content overflows, the viewport gets `tabIndex={0}`, so keyboard users can Tab to it and scroll with the arrow keys. It shows a focus ring while focused. Without overflow it's left out of the tab order.
+- The custom scrollbars are `aria-hidden`. They're for pointer users; screen readers and keyboards use the viewport itself.

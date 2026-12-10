@@ -1,0 +1,137 @@
+## Usage
+
+```tsx
+import { Area, AreaChart } from "@/components/charts/area-chart"
+import { Grid } from "@/components/charts/grid"
+import { ChartTooltip } from "@/components/charts/tooltip"
+import { XAxis } from "@/components/charts/x-axis"
+```
+
+```tsx
+const chartData = [
+  { date: new Date(2024, 0, 1), desktop: 186 },
+  { date: new Date(2024, 1, 1), desktop: 305 },
+]
+
+<AreaChart data={chartData} className="w-full">
+  <Grid horizontal />
+  <Area dataKey="desktop" fill="var(--chart-2)" />
+  <XAxis />
+  <ChartTooltip
+    rows={(point) => [
+      { color: "var(--chart-2)", label: "Desktop", value: point.desktop as number },
+    ]}
+  />
+</AreaChart>
+```
+
+This block uses the area chart from [Bklit UI](https://bklit.com/docs), a registry of animated charts drawn with [d3-scale](https://d3js.org/d3-scale) and [d3-shape](https://d3js.org/d3-shape) and animated with [Motion](https://motion.dev). It doesn't use the registry's [Chart](/docs/components/chart) component or Recharts. Installing the block adds Bklit's `@bklit/area-chart` from its own registry, and the source lands in `components/charts/`, where you can change it like any other file.
+
+You build the chart from parts, the way you would with Recharts: `AreaChart` holds the data and draws the SVG, and `Grid`, `Area`, `XAxis` and `ChartTooltip` each add one layer. The area draws itself in from left to right when it mounts, and the tooltip follows the pointer with a crosshair and a date pill on the x axis.
+
+### Data
+
+Bklit's charts are time series. Every row needs a `Date` under `date`, or under the key you pass to `xDataKey`, and a number for each series. The x axis formats the dates for you.
+
+### Colors
+
+Colors are CSS values, so pass theme tokens such as `var(--chart-2)`. The grid, axis labels and crosshair read their own variables, which installing the block adds to your theme:
+
+| Variable | Used for |
+| --- | --- |
+| `--chart-line-primary` | `Area`'s default color |
+| `--chart-grid` | Grid lines |
+| `--chart-label` | Axis labels |
+| `--chart-crosshair` | The tooltip's crosshair |
+
+### More series
+
+Add an `Area` per series and a row for each in the tooltip. Set `stacked` on `AreaChart` to stack them, first child at the bottom. With `stackOffset="expand"` every column fills the whole height, for a percent chart.
+
+```tsx
+<AreaChart data={chartData} stacked>
+  <Area dataKey="mobile" fill="var(--chart-1)" />
+  <Area dataKey="desktop" fill="var(--chart-2)" />
+</AreaChart>
+```
+
+### Loading
+
+Set `status="loading"` to show a skeleton line and a shimmer while the data loads, with `loadingLabel` for the text in the middle. When it changes to `"ready"`, the area animates in.
+
+## API Reference
+
+### AreaChart
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Record<string, unknown>[]` | – |
+| `xDataKey` | `string` | `"date"` |
+| `aspectRatio` | `string` | `"2 / 1"` |
+| `margin` | `{ top, right, bottom, left }` | `40` on each side |
+| `stacked` | `boolean` | `false` |
+| `stackOffset` | `"none" \| "expand"` | `"none"` |
+| `status` | `"loading" \| "ready"` | `"ready"` |
+| `loadingLabel` | `string` | – |
+| `animationDuration` | `number` | `1100` |
+| `className` | `string` | – |
+
+### Area
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | – |
+| `fill` | `string` | `var(--chart-line-primary)` |
+| `fillOpacity` | `number` | `0.4` |
+| `stroke` | `string` | Same as `fill` |
+| `strokeWidth` | `number` | `2` |
+| `curve` | `CurveFactory` from d3-shape | `curveMonotoneX` |
+| `showLine` | `boolean` | `true` |
+| `showMarkers` | `boolean` | `false` |
+| `animate` | `boolean` | `true` |
+
+`curve` takes any [d3-shape curve](https://d3js.org/d3-shape/curve), such as `curveLinear` or `curveStep`.
+
+### Grid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `horizontal` | `boolean` | `true` |
+| `vertical` | `boolean` | `false` |
+| `numTicksRows` | `number` | `5` |
+| `strokeDasharray` | `string` | `"4,4"` |
+| `stroke` | `string` | `var(--chart-grid)` |
+
+### XAxis
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `numTicks` | `number` | `5` |
+| `labelClassName` | `string` | – |
+
+### ChartTooltip
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `rows` | `(point) => { color, label, value }[]` | – |
+| `content` | `({ point, index }) => ReactNode` | – |
+| `showDatePill` | `boolean` | `true` |
+| `showCrosshair` | `boolean` | `true` |
+| `showDots` | `boolean` | `true` |
+| `className` | `string` | – |
+
+`rows` lists what the tooltip shows for the hovered point. `content` replaces the whole tooltip box. See the [Bklit area chart docs](https://bklit.com/docs/components/area-chart) for the other charts and every prop.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [Bklit UI](https://bklit.com/docs) | The chart components, installed from its registry |
+| [d3-scale](https://d3js.org/d3-scale) and [d3-shape](https://d3js.org/d3-shape) | Scales, and the area and line paths |
+| [Motion](https://motion.dev) | The draw-in, tooltip and crosshair animations |
+
+## Accessibility
+
+- The tooltip follows the pointer only. The chart can't be reached with the keyboard, so show the values in text or a table as well.
+- The SVG has no name of its own. Put the chart in a `<figure>` with a `<figcaption>`, or describe it in the text beside it.
+- Animations follow the reduced motion setting: with it on, the chart appears without animating.

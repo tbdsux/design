@@ -1,0 +1,50 @@
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+```
+
+```tsx
+<Skeleton className="h-5 w-24 rounded-full" />
+```
+
+Skeleton is a `<div>` with a muted background and a pulse animation. It has no size of its own: set the width, height and radius with classes to match the content it stands in for.
+
+## Examples
+
+### Card
+
+<ComponentPreview name="skeleton-card" />
+
+### Text
+
+Make the last line shorter so the block reads as a paragraph.
+
+<ComponentPreview name="skeleton-text" />
+
+### Form
+
+<ComponentPreview name="skeleton-form" />
+
+### Table
+
+<ComponentPreview name="skeleton-table" />
+
+## API Reference
+
+### Skeleton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` and passes through all of its props.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="skeleton"` | Always, for styling from a parent |
+
+## Accessibility
+
+- Skeleton is an empty `<div>` with no role, so screen readers skip it. They get no sign that content is loading.
+- Tell them in text instead, for example a visually hidden `<span className="sr-only">Loading profile</span>` next to the skeletons, and set `aria-busy="true"` on the region that is loading.

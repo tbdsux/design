@@ -1,0 +1,125 @@
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+```
+
+```tsx
+<NavigationMenu aria-label="Main">
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Item one</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/one">Link</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+Navigation Menu is built on the [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu). `NavigationMenu` renders the popup that each open `NavigationMenuContent` is shown in, so you don't add one yourself. When you switch between triggers, the popup resizes to the new content and the content slides in from the side of the trigger you moved to.
+
+## Examples
+
+### Link component
+
+Use `render` to keep client-side navigation with your router's link. It still renders an `<a>`. For a top-level link, give it the trigger styles with `navigationMenuTriggerStyle()`.
+
+```tsx
+import Link from "next/link"
+
+<NavigationMenuItem>
+  <NavigationMenuLink
+    render={<Link href="/docs" />}
+    className={navigationMenuTriggerStyle()}
+  >
+    Docs
+  </NavigationMenuLink>
+</NavigationMenuItem>
+```
+
+### Current page
+
+Set `active` on the link to the page the user is on.
+
+```tsx
+<NavigationMenuLink href="/docs" active>
+  Docs
+</NavigationMenuLink>
+```
+
+## API Reference
+
+### NavigationMenu
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | `null` |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `delay` | `number` | `50` |
+| `closeDelay` | `number` | `50` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `className` | `string \| (state) => string` | – |
+
+`value` is the `value` of the open `NavigationMenuItem`, or `null` when the menu is closed. `delay` and `closeDelay` are the wait, in milliseconds, before the popup opens or closes. `align` lines the popup up with the open trigger. If the popup doesn't fit, it moves to stay on screen.
+
+### NavigationMenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `className` | `string \| (state) => string` | – |
+
+### NavigationMenuTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+The trigger classes are exported as `navigationMenuTriggerStyle`, so you can apply them to a link.
+
+### NavigationMenuContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Set `keepMounted` to render the content's links in the server HTML while the menu is closed, so crawlers can find them.
+
+### NavigationMenuLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `active` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Navigation Menu API](https://base-ui.com/react/components/navigation-menu#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-popup-open` | On the trigger whose content is open |
+| `data-disabled` | On a disabled trigger |
+| `data-active` | On a link with `active` |
+| `data-activation-direction` | On the content: the direction from the previous trigger to this one, such as `"right"` |
+
+## Accessibility
+
+- `NavigationMenu` renders a `<nav>`. Give it an `aria-label` when the page has more than one.
+- Each trigger is a `<button>` with `aria-expanded`. While its content is open, `aria-controls` points at it.
+- The left and right arrow keys move between the top-level triggers and links. Enter or Space opens a trigger's content.
+- Tab moves from an open trigger into its content's links. Escape closes the content and returns focus to the trigger.
+- Links render an `<a>`, so they keep native link behaviour, and `active` adds `aria-current="page"`.

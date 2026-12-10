@@ -1,0 +1,176 @@
+## Usage
+
+```tsx
+import { Bar, BarChart } from "recharts"
+
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
+```
+
+```tsx
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+} satisfies ChartConfig
+
+<ChartContainer config={chartConfig} className="min-h-50 w-full">
+  <BarChart data={data} aria-label="Desktop visitors by month">
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+  </BarChart>
+</ChartContainer>
+```
+
+Chart is built on [Recharts](https://recharts.github.io) 3. You build the chart from Recharts components as usual. `ChartContainer` makes it responsive and applies the config, and `ChartTooltipContent` and `ChartLegendContent` replace Recharts' default tooltip and legend with ones that match the rest of the registry.
+
+`ChartContainer` is `aspect-video` by default. Keep a height, `min-h-*` or `aspect-*` class on it, because Recharts needs a size to measure on the first render.
+
+### Config
+
+The config maps each data key to a label and a color. `ChartContainer` turns every color into a `--color-<key>` CSS variable scoped to the chart, so you fill series with `var(--color-desktop)`, and the tooltip and legend show "Desktop" instead of `desktop`.
+
+```tsx
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    icon: MonitorIcon,
+    color: "var(--chart-1)",
+  },
+  mobile: {
+    label: "Mobile",
+    // A color per theme, instead of `color`.
+    theme: { light: "oklch(0.556 0 0)", dark: "oklch(0.708 0 0)" },
+  },
+} satisfies ChartConfig
+```
+
+Colors can be any CSS color or variable. The `--chart-1` to `--chart-5` tokens in your theme are shades of gray in this registry.
+
+## Examples
+
+### Area
+
+<ComponentPreview name="chart-area" />
+
+### Line
+
+<ComponentPreview name="chart-line" />
+
+### Pie
+
+For charts whose rows are the series, such as a pie, put the color in each row with `fill: "var(--color-chrome)"` and set `nameKey` on the `Pie`, so the tooltip finds each row's label in the config.
+
+<ComponentPreview name="chart-pie" />
+
+### Radar
+
+<ComponentPreview name="chart-radar" />
+
+### Radial
+
+<ComponentPreview name="chart-radial" />
+
+### Tooltip
+
+`indicator` sets the mark beside each value: `dot`, `line` or `dashed`. `hideLabel` drops the heading and `hideIndicator` drops the mark. The area chart above uses `line`, and the pie chart uses `hideLabel`.
+
+```tsx
+<ChartTooltip content={<ChartTooltipContent indicator="dashed" />} />
+```
+
+`labelKey` and `nameKey` pick which config entry the heading and the rows read their labels from, when the data key isn't the config key.
+
+### Legend
+
+Add `ChartLegend` with `ChartLegendContent`, as in the demo at the top of the page. It shows each series' config label, and its `icon` if it has one.
+
+```tsx
+<ChartLegend content={<ChartLegendContent />} />
+```
+
+### Chart libraries
+
+Chart uses Recharts, but you can draw charts with another library instead. Each of these blocks draws the same area chart, so you can compare them:
+
+- [Recharts](/docs/components/chart/chart-recharts), with this component
+- [TanStack Charts](/docs/components/chart/chart-tanstack), from one chart definition
+- [Bklit](/docs/components/chart/chart-bklit), animated with d3 and Motion
+- [ECharts](/docs/components/chart/chart-echarts), on a canvas through EvilCharts
+
+## API Reference
+
+### ChartContainer
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `config` | `ChartConfig` | – |
+| `initialDimension` | `{ width: number; height: number }` | `{ width: 320, height: 200 }` |
+| `id` | `string` | – |
+| `className` | `string` | – |
+
+Renders a `<div>` around a Recharts `ResponsiveContainer`. `config` is required. `id` names the chart's scoped styles; a generated one is used when you leave it out. `initialDimension` is the size used before the container has been measured.
+
+### ChartConfig
+
+| Key | Type |
+| --- | --- |
+| `label` | `ReactNode` |
+| `icon` | `ComponentType` |
+| `color` | `string` |
+| `theme` | `{ light: string; dark: string }` |
+
+Each entry takes `color` or `theme`, not both. `theme.dark` applies under the `.dark` class.
+
+### ChartTooltip
+
+Recharts' [`Tooltip`](https://recharts.github.io/en-US/api/Tooltip), re-exported. Pass `content={<ChartTooltipContent />}`.
+
+### ChartTooltipContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `indicator` | `"dot" \| "line" \| "dashed"` | `"dot"` |
+| `hideLabel` | `boolean` | `false` |
+| `hideIndicator` | `boolean` | `false` |
+| `labelKey` | `string` | – |
+| `nameKey` | `string` | – |
+| `labelFormatter` | `(label, payload) => ReactNode` | – |
+| `formatter` | `(value, name, item, index, payload) => ReactNode` | – |
+| `labelClassName` | `string` | – |
+| `color` | `string` | – |
+| `className` | `string` | – |
+
+`color` overrides the indicator color of every row. `formatter` replaces a row's whole content.
+
+### ChartLegend
+
+Recharts' [`Legend`](https://recharts.github.io/en-US/api/Legend), re-exported. Pass `content={<ChartLegendContent />}`.
+
+### ChartLegendContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `nameKey` | `string` | – |
+| `hideIcon` | `boolean` | `false` |
+| `className` | `string` | – |
+
+### ChartStyle
+
+Writes the `--color-<key>` variables for a chart. `ChartContainer` renders it for you, so you only need it to style a chart you lay out yourself.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="chart"` | Always, on `ChartContainer` |
+| `data-chart` | Always, on `ChartContainer`. Holds the id the color variables are scoped to |
+
+## Accessibility
+
+- Recharts turns on its accessibility layer by default. The chart's SVG gets `role="application"` and `tabIndex={0}`, so Tab reaches it, and it shows a focus ring.
+- In charts with an axis, such as bar, line, area and radar charts, Left and Right Arrow move the tooltip between data points once the chart has focus, and Enter shows or hides it. Set `accessibilityLayer={false}` on the chart to turn this off.
+- Pie and radial charts don't respond to the arrow keys, so their tooltip is only reachable with a pointer. Show the values in text as well.
+- `ChartTooltipContent` has `role="status"` and `aria-live="assertive"` while the accessibility layer is on, so screen readers read out the values as the tooltip moves.
+- The SVG has no name of its own. Pass `aria-label` to the Recharts chart to describe it.
+- The default chart colors are shades of gray. Don't rely on color alone to tell series apart: keep the legend or tooltip, which name each series.

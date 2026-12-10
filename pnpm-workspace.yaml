@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+minimumReleaseAgeExclude:
+  - '@hugeicons/core-free-icons@4.5.0'
+  - '@hugeicons/react@1.1.11'
+  - '@tabler/icons-react@3.57.0'

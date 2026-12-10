@@ -1,0 +1,54 @@
+## Usage
+
+```tsx
+import { DirectionProvider } from "@/components/ui/direction"
+```
+
+```tsx
+<html lang="ar" dir="rtl">
+  <body>
+    <DirectionProvider direction="rtl">{children}</DirectionProvider>
+  </body>
+</html>
+```
+
+DirectionProvider is the [Base UI Direction Provider](https://base-ui.com/react/utils/direction-provider). It tells the components inside it which way text runs, so arrow keys and popup placement follow the reading direction. It renders no element and doesn't set `dir`, so it changes no layout on its own.
+
+The `dir` attribute is what flips the layout. Set it on `<html>`, and set the provider to the same value. The components use logical classes such as `ms-2`, `ps-2` and `inset-s-0`, and `rtl:` variants for icons that point a way, so they follow `dir` with no extra props. They don't need `"rtl": true` in `components.json`, so leave it off: the CLI's conversion would also flip parts that must stay physical, such as the border of a sheet opened from the left.
+
+Put `dir` on `<html>` rather than a wrapper. Menus, popovers, tooltips, sheets and toasts render in a portal at the end of `<body>`, outside any wrapper, so they take their direction from `<html>`.
+
+Read the current direction with `useDirection`:
+
+```tsx
+import { useDirection } from "@/components/ui/direction"
+
+const direction = useDirection() // "ltr" | "rtl"
+```
+
+## Examples
+
+### RTL
+
+For one right-to-left section in a left-to-right page, put the provider and an element with `dir="rtl"` around it. Give it `lang` too, so screen readers pick the right voice. Popups opened from inside it still render in the portal, so they stay left-to-right.
+
+<ComponentPreview name="direction-rtl" />
+
+## API Reference
+
+### DirectionProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"ltr" \| "rtl"` | `"ltr"` |
+| `children` | `ReactNode` | – |
+
+### useDirection
+
+Returns `"ltr"` or `"rtl"`: the `direction` of the nearest DirectionProvider, or `"ltr"` when there is none.
+
+## Accessibility
+
+- Browsers and screen readers take reading order from `dir`, not from the provider. Set `dir` and `lang` on `<html>`.
+- Inside a right-to-left provider, the Left and Right arrow keys follow what's on screen. Left moves to the next item in tabs, radio groups, toggle groups, menubars, navigation menus, carousels and calendars, opens a submenu, and raises a slider's value.
+- Icons that point a way, such as breadcrumb separators and pagination arrows, are mirrored with `rtl:rotate-180`.

@@ -1,0 +1,54 @@
+## Usage
+
+```tsx
+import { Masonry } from "@/components/ui/masonry"
+```
+
+```tsx
+<Masonry className="grid-cols-2 gap-3 sm:grid-cols-3">
+  <img src="/a.jpg" alt="" />
+  <img src="/b.jpg" alt="" />
+  <img src="/c.jpg" alt="" />
+</Masonry>
+```
+
+Masonry is a CSS grid, so set the columns and the gap with the usual `grid-cols-*` and `gap-*` classes, breakpoints included. Each direct child is an item. It defaults to three columns and a `gap-4`.
+
+Masonry measures the items and moves each one up under the item above it, so there are no holes between rows. It measures again when the grid or an item changes size, such as when an image loads, and when items are added, removed or reordered.
+
+## Examples
+
+### Column flow
+
+By default the items go in row order: each one fills the shortest column, so they read left to right, like text. Set `flow="column"` to run them down the first column, then the next, like a newspaper. Masonry splits them so the columns end as close to the same height as it can.
+
+<ComponentPreview name="masonry-flow" />
+
+### Right to left
+
+Masonry follows `dir`. In a right-to-left page the first column is on the right, so row order reads right to left, and column flow starts on the right.
+
+<ComponentPreview name="masonry-rtl" />
+
+## API Reference
+
+### Masonry
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `flow` | `"row" \| "column"` | `"row"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+Renders a `<div>` by default. Render a `<ul>` with `<li>` items for a list of cards.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-flow` | Always: `"row"` or `"column"` |
+
+Masonry places each item with an inline `grid-area` and `margin-top`, so a `margin-top` class on an item has no effect. The vertical gap comes from `gap-y-*`. Before the page hydrates, or without JavaScript, the items sit in plain grid rows in their source order.
+
+## Accessibility
+
+- The items stay in source order in the DOM, so Tab and screen readers go through them in the order you wrote them. In row flow that is close to the order they appear on screen; in column flow it's top to bottom, one column at a time.
+- Give every image an `alt` that describes it, or `alt=""` when it's only decoration.

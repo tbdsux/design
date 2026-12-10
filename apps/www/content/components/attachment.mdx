@@ -1,0 +1,127 @@
+## Usage
+
+```tsx
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from "@/components/ui/attachment"
+```
+
+```tsx
+<Attachment>
+  <AttachmentMedia>
+    <FileTextIcon />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>quarterly-report.pdf</AttachmentTitle>
+    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove quarterly-report.pdf">
+      <XIcon />
+    </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+An attachment shows one file in a message or a composer: an icon or image, its name and details, and actions such as remove or download. Wrap several in `AttachmentGroup` to scroll them in a row.
+
+## Examples
+
+### States
+
+`state` shows where the file is in its upload. `idle` draws a dashed border, `uploading` and `processing` animate the title, `error` turns the card destructive, and `done` is the plain card. An image is dimmed in every state but `idle` and `done`.
+
+<ComponentPreview name="attachment-states" />
+
+### Sizes
+
+<ComponentPreview name="attachment-sizes" />
+
+### Image
+
+Use `variant="image"` on `AttachmentMedia` for a thumbnail. With `orientation="vertical"`, the image fills the width of the card and the actions sit over its corner.
+
+<ComponentPreview name="attachment-image" />
+
+### Group
+
+`AttachmentGroup` scrolls horizontally with snap points and fades its edges.
+
+<ComponentPreview name="attachment-group" />
+
+### Trigger
+
+`AttachmentTrigger` is a button that covers the whole card, for opening a preview. The actions sit above it and stay clickable. Pass it to a `DialogTrigger`'s `render`, or render it as a link.
+
+<ComponentPreview name="attachment-trigger" />
+
+## API Reference
+
+### Attachment
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `state` | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"` |
+| `size` | `"default" \| "sm" \| "xs"` | `"default"` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="attachment"` | Always |
+| `data-state` | Always, set to the state |
+| `data-size` | Always, set to the size |
+| `data-orientation` | Always, set to the orientation |
+
+### AttachmentMedia
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"icon" \| "image"` | `"icon"` |
+| `className` | `string` | – |
+
+A `<div>` for an icon, a spinner or an `<img>`. Sets `data-slot="attachment-media"` and `data-variant`.
+
+### AttachmentContent, AttachmentTitle, AttachmentDescription
+
+`AttachmentContent` is a `<div>` around the text. `AttachmentTitle` and `AttachmentDescription` are `<span>`s that truncate to one line. Each sets its own `data-slot`.
+
+### AttachmentActions
+
+A `<div>` for the action buttons, stacked above `AttachmentTrigger`. Sets `data-slot="attachment-actions"`.
+
+### AttachmentAction
+
+A [Button](/docs/components/button) with `variant="ghost"` and `size="icon-xs"` by default. Takes every Button prop. Sets `data-slot="attachment-action"`.
+
+### AttachmentTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | `<button />` |
+| `type` | `string` | `"button"`, or unset with `render` |
+| `className` | `string` | – |
+
+All other props are passed to the rendered element. Sets `data-slot="attachment-trigger"`.
+
+### AttachmentGroup
+
+A `<div>` that lays attachments out in a row that scrolls horizontally. Sets `data-slot="attachment-group"`.
+
+## Accessibility
+
+- `AttachmentAction` is usually icon-only. Give each one an `aria-label` that names the action and the file, like "Remove quarterly-report.pdf".
+- `AttachmentTrigger` has no text of its own, so give it an `aria-label` too, like "Preview quarterly-report.pdf". It renders a `<button type="button">`; for a file URL, render an `<a>` instead.
+- The trigger and the actions are separate tab stops. When the trigger has keyboard focus, the whole card shows the focus ring; each action shows its own.
+- An `AttachmentGroup` is not focusable. Tabbing to an attachment's action or trigger scrolls it into view, so keep at least one interactive part on each attachment in a row that overflows.
+- `error` changes color only. Say what went wrong in `AttachmentDescription`.

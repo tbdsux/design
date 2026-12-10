@@ -1,0 +1,3225 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tbdh-design",
+  "homepage": "https://design.tbdh.dev",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Tinted neutrals, status colors, elevation, motion and density modes. Replaces your current theme tokens.",
+      "cssVars": {
+        "theme": {
+          "radius-xs": "calc(var(--radius) * 0.4)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)",
+          "shadow-2xs": "0 1px var(--shadow-color)",
+          "shadow-xs": "0 1px 2px var(--shadow-color)",
+          "shadow-sm": "0 1px 2px var(--shadow-color), 0 2px 4px var(--shadow-color)",
+          "shadow-md": "0 1px 2px var(--shadow-color), 0 6px 12px -4px var(--shadow-color)",
+          "shadow-lg": "0 2px 4px var(--shadow-color), 0 12px 24px -8px var(--shadow-color)",
+          "shadow-xl": "0 2px 4px var(--shadow-color), 0 24px 48px -12px var(--shadow-color)",
+          "shadow-2xl": "0 4px 8px var(--shadow-color), 0 32px 64px -16px var(--shadow-color)",
+          "ease-in": "cubic-bezier(0.55, 0, 1, 0.45)",
+          "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+          "default-transition-timing-function": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "radius": "0.625rem",
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.16 0.012 260)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0.012 260)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0.012 260)",
+          "primary": "oklch(0.22 0.014 260)",
+          "primary-foreground": "oklch(0.985 0.002 260)",
+          "secondary": "oklch(0.967 0.004 260)",
+          "secondary-foreground": "oklch(0.22 0.014 260)",
+          "muted": "oklch(0.967 0.004 260)",
+          "muted-foreground": "oklch(0.54 0.018 260)",
+          "accent": "oklch(0.967 0.004 260)",
+          "accent-foreground": "oklch(0.22 0.014 260)",
+          "destructive": "oklch(0.54 0.22 27)",
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)",
+          "info": "oklch(0.53 0.18 258)",
+          "border": "oklch(0.92 0.006 260)",
+          "input": "oklch(0.92 0.006 260)",
+          "ring": "oklch(0.7 0.016 260)",
+          "shadow-color": "oklch(0.2 0.03 260 / 0.08)",
+          "chart-1": "oklch(0.87 0 0)",
+          "chart-2": "oklch(0.556 0 0)",
+          "chart-3": "oklch(0.439 0 0)",
+          "chart-4": "oklch(0.371 0 0)",
+          "chart-5": "oklch(0.269 0 0)",
+          "sidebar": "oklch(0.984 0.003 260)",
+          "sidebar-foreground": "oklch(0.16 0.012 260)",
+          "sidebar-primary": "oklch(0.22 0.014 260)",
+          "sidebar-primary-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-accent": "oklch(0.967 0.004 260)",
+          "sidebar-accent-foreground": "oklch(0.22 0.014 260)",
+          "sidebar-border": "oklch(0.92 0.006 260)",
+          "sidebar-ring": "oklch(0.7 0.016 260)"
+        },
+        "dark": {
+          "background": "oklch(0.15 0.008 260)",
+          "foreground": "oklch(0.985 0.002 260)",
+          "card": "oklch(0.2 0.01 260)",
+          "card-foreground": "oklch(0.985 0.002 260)",
+          "popover": "oklch(0.2 0.01 260)",
+          "popover-foreground": "oklch(0.985 0.002 260)",
+          "primary": "oklch(0.92 0.006 260)",
+          "primary-foreground": "oklch(0.22 0.014 260)",
+          "secondary": "oklch(0.27 0.012 260)",
+          "secondary-foreground": "oklch(0.985 0.002 260)",
+          "muted": "oklch(0.27 0.012 260)",
+          "muted-foreground": "oklch(0.71 0.016 260)",
+          "accent": "oklch(0.27 0.012 260)",
+          "accent-foreground": "oklch(0.985 0.002 260)",
+          "destructive": "oklch(0.704 0.191 22.216)",
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)",
+          "info": "oklch(0.72 0.14 255)",
+          "border": "oklch(1 0 0 / 10%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.56 0.016 260)",
+          "shadow-color": "oklch(0 0 0 / 0.35)",
+          "chart-1": "oklch(0.87 0 0)",
+          "chart-2": "oklch(0.556 0 0)",
+          "chart-3": "oklch(0.439 0 0)",
+          "chart-4": "oklch(0.371 0 0)",
+          "chart-5": "oklch(0.269 0 0)",
+          "sidebar": "oklch(0.2 0.01 260)",
+          "sidebar-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-primary": "oklch(0.488 0.243 264.376)",
+          "sidebar-primary-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-accent": "oklch(0.27 0.012 260)",
+          "sidebar-accent-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-border": "oklch(1 0 0 / 10%)",
+          "sidebar-ring": "oklch(0.56 0.016 260)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          "[data-density=compact]": {
+            "--spacing": "0.21875rem"
+          },
+          "[data-density=default]": {
+            "--spacing": "0.25rem"
+          },
+          "[data-density=comfortable]": {
+            "--spacing": "0.28125rem"
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Displays a button or a component that looks like a button.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image that represents a user, with a fallback for when it fails to load.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Displays a small status label.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)",
+          "info": "oklch(0.53 0.18 258)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)",
+          "info": "oklch(0.72 0.14 255)"
+        }
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows the path to the current page as a list of links.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Groups related content with a header, body and footer.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control that toggles between checked and unchecked.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-xs": "calc(var(--radius) * 0.4)"
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window overlaid on the page that blocks the content behind it.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field for user input.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "An accessible label for a form control.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visually or semantically separates content.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A control that toggles a setting on or off.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between panels of content, one shown at a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Adds icons, text, buttons and other addons to an input or textarea.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/input",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A searchable menu of commands, inline or in a dialog.",
+      "dependencies": [
+        "cmdk",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/dialog",
+        "@tbdh-design/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input with a filterable list of suggestions.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking a single date or a range of dates.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/select"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Shows rich content in a floating panel anchored to a trigger.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A button that opens a calendar in a popover to pick a date, plus a time field and a combined date and time picker.",
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/calendar",
+        "@tbdh-design/input-group",
+        "@tbdh-design/popover",
+        "@tbdh-design/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Displays a list of options for the user to pick from, triggered by a button.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "responsive-dialog",
+      "type": "registry:ui",
+      "title": "Responsive Dialog",
+      "description": "A dialog on tablets and larger screens that becomes a drawer on phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/dialog",
+        "@tbdh-design/drawer",
+        "@tbdh-design/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/responsive-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu of actions or options, opened from a button.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Groups related buttons and inputs into a single connected control.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Shows an empty state with an icon, message and actions.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Combines a label, control, help text and error message into an accessible form field.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/label",
+        "@tbdh-design/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Collects field values, runs their validation on submit and shows errors returned by a server.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-tanstack",
+      "type": "registry:block",
+      "title": "TanStack Form",
+      "description": "A profile form built with TanStack Form and validated with Zod.",
+      "dependencies": [
+        "@tanstack/react-form",
+        "zod"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/input",
+        "@tbdh-design/select",
+        "@tbdh-design/switch",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/form-tanstack/components/form-tanstack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-react-hook-form",
+      "type": "registry:block",
+      "title": "React Hook Form",
+      "description": "A profile form built with React Hook Form and validated with Zod.",
+      "dependencies": [
+        "@hookform/resolvers",
+        "react-hook-form",
+        "zod"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/select",
+        "@tbdh-design/switch",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/form-react-hook-form/components/form-react-hook-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-conform",
+      "type": "registry:block",
+      "title": "Conform",
+      "description": "A profile form built with Conform and validated with Zod.",
+      "dependencies": [
+        "@conform-to/react",
+        "@conform-to/zod",
+        "zod"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/input",
+        "@tbdh-design/select",
+        "@tbdh-design/switch",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/form-conform/components/form-conform.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-formisch",
+      "type": "registry:block",
+      "title": "Formisch",
+      "description": "A profile form built with Formisch and validated with Valibot.",
+      "dependencies": [
+        "@formisch/react",
+        "valibot"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/input",
+        "@tbdh-design/select",
+        "@tbdh-design/switch",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/form-formisch/components/form-formisch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-recharts",
+      "type": "registry:block",
+      "title": "Recharts",
+      "description": "An area chart built with Recharts and the chart component.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chart-recharts/components/chart-recharts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-bklit",
+      "type": "registry:block",
+      "title": "Bklit",
+      "description": "An area chart built with Bklit, a d3 and Motion chart registry.",
+      "registryDependencies": [
+        "@bklit/area-chart"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chart-bklit/components/chart-bklit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-echarts",
+      "type": "registry:block",
+      "title": "ECharts",
+      "description": "An area chart built with Apache ECharts through the EvilCharts registry.",
+      "registryDependencies": [
+        "@evilcharts/echarts-area-chart"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chart-echarts/components/chart-echarts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-tanstack",
+      "type": "registry:block",
+      "title": "TanStack Charts",
+      "description": "An area chart built with TanStack Charts.",
+      "dependencies": [
+        "@tanstack/charts"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chart-tanstack/components/chart-tanstack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login",
+      "description": "A login card with email and password, validation, and a login-link fallback.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/login-01/components/login-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-01",
+      "type": "registry:block",
+      "title": "Team members",
+      "description": "A team list with an invite form and a role picker for each member.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/input",
+        "@tbdh-design/item",
+        "@tbdh-design/select"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/team-01/components/team-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notifications-01",
+      "type": "registry:block",
+      "title": "Notification settings",
+      "description": "Email switches and a push-notification choice that save with a toast.",
+      "categories": [
+        "Settings"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/radio-group",
+        "@tbdh-design/sonner",
+        "@tbdh-design/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/notifications-01/components/notifications-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "signup-01",
+      "type": "registry:block",
+      "title": "Sign up",
+      "description": "A sign-up card with name, email, password rules and a terms checkbox.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/signup-01/components/signup-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-01",
+      "type": "registry:block",
+      "title": "Dashboard stats",
+      "description": "A row of KPI cards with animated values, change badges and sparklines.",
+      "categories": [
+        "Dashboard"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/card",
+        "@tbdh-design/stat-card"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/stats-01/components/stats-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "orders-01",
+      "type": "registry:block",
+      "title": "Recent orders",
+      "description": "An orders table with status tabs, toned status badges and row actions.",
+      "categories": [
+        "Dashboard"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/table",
+        "@tbdh-design/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/orders-01/components/orders-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-01",
+      "type": "registry:block",
+      "title": "Activity feed",
+      "description": "A timeline of what the team did, with avatars and relative times.",
+      "categories": [
+        "Dashboard"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/card",
+        "@tbdh-design/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/activity-01/components/activity-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-01",
+      "type": "registry:block",
+      "title": "AI chat",
+      "description": "An assistant chat with suggestions, a scrolling message list and a prompt input that streams and stops.",
+      "categories": [
+        "AI"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/bubble",
+        "@tbdh-design/button",
+        "@tbdh-design/empty",
+        "@tbdh-design/input-group",
+        "@tbdh-design/message",
+        "@tbdh-design/message-scroller",
+        "@tbdh-design/prompt-input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chat-01/components/chat-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-01",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Three plan cards with a monthly and yearly switch and a highlighted plan.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/pricing-01/components/pricing-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "billing-01",
+      "type": "registry:block",
+      "title": "Billing and usage",
+      "description": "The current plan, usage meters against plan limits, and downloadable invoices.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/item",
+        "@tbdh-design/meter",
+        "@tbdh-design/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/billing-01/components/billing-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "upload-01",
+      "type": "registry:block",
+      "title": "File upload",
+      "description": "A dropzone that lists files with upload progress and a size limit.",
+      "categories": [
+        "Forms"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/attachment",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dropzone",
+        "@tbdh-design/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/upload-01/components/upload-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-01",
+      "type": "registry:block",
+      "title": "Book a time",
+      "description": "A calendar and time slots for booking a meeting, with past days and weekends disabled.",
+      "categories": [
+        "Forms"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/calendar",
+        "@tbdh-design/card",
+        "@tbdh-design/sonner",
+        "@tbdh-design/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/booking-01/components/booking-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "delete-account-01",
+      "type": "registry:block",
+      "title": "Delete workspace",
+      "description": "A danger-zone card whose dialog asks you to type the name before deleting.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/alert-dialog",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/delete-account-01/components/delete-account-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-01",
+      "type": "registry:block",
+      "title": "Onboarding",
+      "description": "A three-step workspace setup with a stepper: name and URL, team invites, then a done screen.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/empty",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/input-group",
+        "@tbdh-design/stepper",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/onboarding-01/components/onboarding-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-01",
+      "type": "registry:block",
+      "title": "Feedback",
+      "description": "A feedback form with a star rating, a topic picker and a message with a character count.",
+      "categories": [
+        "Forms"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/rating",
+        "@tbdh-design/sonner",
+        "@tbdh-design/textarea",
+        "@tbdh-design/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/feedback-01/components/feedback-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "command-01",
+      "type": "registry:block",
+      "title": "Command menu",
+      "description": "A search button that opens a ⌘K command palette with grouped pages, actions and shortcuts.",
+      "categories": [
+        "Overlays"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/command",
+        "@tbdh-design/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/command-01/components/command-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "profile-01",
+      "type": "registry:block",
+      "title": "Profile settings",
+      "description": "A profile form with a photo picker, name, username with a URL prefix, and a bio.",
+      "categories": [
+        "Settings"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/input-group",
+        "@tbdh-design/sonner",
+        "@tbdh-design/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/profile-01/components/profile-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "api-keys-01",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "A list of masked API keys, a dialog that creates one and shows it once to copy, and revoke.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/alert",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dialog",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/input-group",
+        "@tbdh-design/item",
+        "@tbdh-design/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/api-keys-01/components/api-keys-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "share-01",
+      "type": "registry:block",
+      "title": "Share",
+      "description": "A share popover to invite people by email, set each person's access, and copy the link.",
+      "categories": [
+        "Overlays"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/button",
+        "@tbdh-design/input",
+        "@tbdh-design/item",
+        "@tbdh-design/popover",
+        "@tbdh-design/select",
+        "@tbdh-design/separator",
+        "@tbdh-design/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/share-01/components/share-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inbox-01",
+      "type": "registry:block",
+      "title": "Notification inbox",
+      "description": "A bell with an unread count that opens a notification list with tabs and mark all as read.",
+      "categories": [
+        "Overlays"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/empty",
+        "@tbdh-design/popover",
+        "@tbdh-design/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/inbox-01/components/inbox-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kanban-01",
+      "type": "registry:block",
+      "title": "Task board",
+      "description": "A drag-and-drop board of task cards with labels and assignees.",
+      "categories": [
+        "Dashboard"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/badge",
+        "@tbdh-design/kanban",
+        "@tbdh-design/sortable"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/kanban-01/components/kanban-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-01",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Frequently asked questions in an accordion, with a contact link beside them.",
+      "categories": [
+        "Marketing"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/accordion",
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/faq-01/components/faq-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard shell",
+      "description": "An app layout with a collapsible sidebar, workspace switcher, user menu and breadcrumb header.",
+      "categories": [
+        "Sidebars"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/breadcrumb",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/separator",
+        "@tbdh-design/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dashboard-01/components/dashboard-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Docs sidebar",
+      "description": "A documentation sidebar with a version switcher, a search that filters the links, and grouped pages.",
+      "categories": [
+        "Sidebars"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/breadcrumb",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/separator",
+        "@tbdh-design/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-01/components/sidebar-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "title": "Nested navigation sidebar",
+      "description": "A sidebar with collapsible sections and sub-pages that collapses to icons.",
+      "categories": [
+        "Sidebars"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/collapsible",
+        "@tbdh-design/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-02/components/sidebar-02.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "title": "File tree sidebar",
+      "description": "An explorer sidebar with a file tree that opens files beside it, like a code editor.",
+      "categories": [
+        "Sidebars"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/breadcrumb",
+        "@tbdh-design/sidebar",
+        "@tbdh-design/tree-view"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-03/components/sidebar-03.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "title": "Floating sidebar",
+      "description": "A floating sidebar with quick links, projects with a menu each, and an upgrade card.",
+      "categories": [
+        "Sidebars"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-04/components/sidebar-04.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "title": "Mail sidebar",
+      "description": "Mail folders in the sidebar beside a message list and a reading pane, with an unread filter.",
+      "categories": [
+        "Sidebars"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/button",
+        "@tbdh-design/label",
+        "@tbdh-design/sidebar",
+        "@tbdh-design/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-05/components/sidebar-05.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "title": "Details sidebar",
+      "description": "A right-hand sidebar of properties, labels and activity beside the page, like an issue view.",
+      "categories": [
+        "Sidebars"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/badge",
+        "@tbdh-design/label",
+        "@tbdh-design/select",
+        "@tbdh-design/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sidebar-06/components/sidebar-06.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password-01",
+      "type": "registry:block",
+      "title": "Forgot password",
+      "description": "An email form that sends a reset link, then confirms which address to check, with resend and a way back to log in.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/forgot-password-01/components/forgot-password-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reset-password-01",
+      "type": "registry:block",
+      "title": "Reset password",
+      "description": "A new password and its confirmation with a show/hide toggle, a requirements list that ticks off as you type, and a match check.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/reset-password-01/components/reset-password-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-01",
+      "type": "registry:block",
+      "title": "Two-factor verification",
+      "description": "A 6-digit code entry with a trust-this-device option and a switch to a recovery code.",
+      "categories": [
+        "Authentication"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/otp-field"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/two-factor-01/components/two-factor-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-01",
+      "type": "registry:block",
+      "title": "Not found",
+      "description": "A 404 page with ways home and back, and links to the docs, status page and support.",
+      "categories": [
+        "Errors"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/item"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/not-found-01/components/not-found-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "error-01",
+      "type": "registry:block",
+      "title": "Server error",
+      "description": "A 500 page with a retry button, a status page link, and an error ID to copy for support.",
+      "categories": [
+        "Errors"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/error-01/components/error-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "security-01",
+      "type": "registry:block",
+      "title": "Security settings",
+      "description": "A change-password form, two-factor setup with a QR code, code check and recovery codes to copy, and active sessions you can sign out of.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dialog",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/item",
+        "@tbdh-design/otp-field",
+        "@tbdh-design/qr-code",
+        "@tbdh-design/switch",
+        "@tbdh-design/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/security-01/components/security-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "audit-log-01",
+      "type": "registry:block",
+      "title": "Audit log",
+      "description": "A paginated table of security and admin events with search, an event-type filter and an empty state.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/empty",
+        "@tbdh-design/input-group",
+        "@tbdh-design/pagination",
+        "@tbdh-design/relative-time",
+        "@tbdh-design/select",
+        "@tbdh-design/table"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/audit-log-01/components/audit-log-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-01",
+      "type": "registry:block",
+      "title": "Integrations",
+      "description": "A searchable grid of integrations with category tabs, connect switches and a configure action for connected ones.",
+      "categories": [
+        "Settings"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/empty",
+        "@tbdh-design/input-group",
+        "@tbdh-design/item",
+        "@tbdh-design/switch",
+        "@tbdh-design/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/integrations-01/components/integrations-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkout-01",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "A checkout form with contact, shipping address, shipping methods and card fields, beside an order summary whose totals follow the chosen shipping.",
+      "categories": [
+        "Commerce"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/input-group",
+        "@tbdh-design/radio-group",
+        "@tbdh-design/select",
+        "@tbdh-design/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/checkout-01/components/checkout-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "invoice-01",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "An invoice with a status badge, addresses, line items and totals, and actions to download, send, mark as paid or void it.",
+      "categories": [
+        "Commerce"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/table"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/invoice-01/components/invoice-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-manager-01",
+      "type": "registry:block",
+      "title": "File manager",
+      "description": "A file browser with a breadcrumb path, search, list and grid views, bulk selection and a storage meter.",
+      "categories": [
+        "Dashboard"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/breadcrumb",
+        "@tbdh-design/button",
+        "@tbdh-design/card",
+        "@tbdh-design/checkbox",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/input-group",
+        "@tbdh-design/meter",
+        "@tbdh-design/segmented-control",
+        "@tbdh-design/table"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/file-manager-01/components/file-manager-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-01",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "A headline with an announcement pill, two calls to action, social proof and a product frame below.",
+      "categories": [
+        "Marketing"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/avatar",
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/hero-01/components/hero-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-01",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "A heading over a grid of six features, each with an icon, a title and a line of text.",
+      "categories": [
+        "Marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/features-01/components/features-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-01",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "A tinted band with a heading and an inline email signup that confirms with a toast.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/cta-01/components/cta-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-01",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "A site footer with a brand, four link columns, a newsletter signup, a status line and social links.",
+      "categories": [
+        "Marketing"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/field",
+        "@tbdh-design/form",
+        "@tbdh-design/input",
+        "@tbdh-design/separator",
+        "@tbdh-design/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/footer-01/components/footer-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog-01",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "Releases on a timeline, each with a version, date and changes tagged new, improved or fixed.",
+      "categories": [
+        "Marketing"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/button",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/changelog-01/components/changelog-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Displays a callout for user attention.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)",
+          "info": "oklch(0.53 0.18 258)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)",
+          "info": "oklch(0.72 0.14 255)"
+        }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far a task has got, as a progress bar.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-progress-indeterminate": "progress-indeterminate 1.5s ease-in-out infinite"
+        }
+      },
+      "css": {
+        "@keyframes progress-indeterminate": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(300%)"
+          }
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder shown while content is loading.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "An indicator that shows a loading state.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label that appears when an element is hovered or focused.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Shows a preview of the content behind a link when it is hovered or focused.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions that opens on right click or long press.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus, like the one at the top of a desktop app.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A panel that expands and collapses when its trigger is pressed.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of headings that each expand to reveal a section of content.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links to the pages of a list, with previous and next links.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A menu of links for navigating a website, with panels that open from the top-level items.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be selected at a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a value, or a range of values, by dragging a thumb along a track.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that can be on or off.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of toggle buttons where one or more can be on.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A row of options with a pill that slides to the selected one.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A styled native select element.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "An input for one-time passwords, split into one slot per character.",
+      "dependencies": [
+        "cn",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "An input for one-time passwords, with one native input per character.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Shows a key or key combination from the keyboard.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Keeps content at a set width-to-height ratio.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "masonry",
+      "type": "registry:ui",
+      "title": "Masonry",
+      "description": "Stacks items of different heights into columns without gaps, in row or column order.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/masonry.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table for rows of data, with a header, footer and caption.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrollable region with custom scrollbars that match the theme.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels that users can resize by dragging or with the keyboard.",
+      "dependencies": [
+        "cn",
+        "react-resizable-panels"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row of content with media, a title, a description and actions.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Toast notifications from the Sonner library. Call toast() from anywhere for typed, promise and positioned toasts with no markup to compose.",
+      "dependencies": [
+        "next-themes",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toast notifications built on Base UI Toast, from composable parts you can restyle or rearrange, with F6 to reach them from the keyboard.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)",
+          "info": "oklch(0.53 0.18 258)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)",
+          "info": "oklch(0.72 0.14 255)"
+        }
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A slideshow of content that moves with buttons, swipes or arrow keys.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "embla-carousel-react"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts charts that take their colors, labels and tooltips from a shared config.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Tells the components inside it whether text runs left-to-right or right-to-left, so keyboard navigation and popup placement follow it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Sortable, filterable and paginated tables built on TanStack Table and our Table.",
+      "dependencies": [
+        "@base-ui/react",
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/select",
+        "@tbdh-design/table"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "A hook that tells you whether the viewport is narrower than 768px, and updates when it crosses that width.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A composable app sidebar that collapses to icons or off-canvas on desktop and opens as a sheet on mobile.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/input",
+        "@tbdh-design/separator",
+        "@tbdh-design/sheet",
+        "@tbdh-design/skeleton",
+        "@tbdh-design/tooltip",
+        "@tbdh-design/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)"
+        },
+        "light": {
+          "sidebar": "oklch(0.984 0.003 260)",
+          "sidebar-foreground": "oklch(0.16 0.012 260)",
+          "sidebar-primary": "oklch(0.22 0.014 260)",
+          "sidebar-primary-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-accent": "oklch(0.967 0.004 260)",
+          "sidebar-accent-foreground": "oklch(0.22 0.014 260)",
+          "sidebar-border": "oklch(0.92 0.006 260)",
+          "sidebar-ring": "oklch(0.7 0.016 260)"
+        },
+        "dark": {
+          "sidebar": "oklch(0.2 0.01 260)",
+          "sidebar-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-primary": "oklch(0.488 0.243 264.376)",
+          "sidebar-primary-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-accent": "oklch(0.27 0.012 260)",
+          "sidebar-accent-foreground": "oklch(0.985 0.002 260)",
+          "sidebar-border": "oklch(1 0 0 / 10%)",
+          "sidebar-ring": "oklch(0.56 0.016 260)"
+        }
+      }
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "title": "useHighlightedCode",
+      "description": "Highlights code with Shiki line by line, and keeps up with code that is still streaming in.",
+      "dependencies": [
+        "shiki"
+      ],
+      "files": [
+        {
+          "path": "registry/default/hooks/use-highlighted-code.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/default/lib/highlighter.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Frames a piece of conversation, such as a chat message, in a bubble.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A short inline note in a conversation, such as a status, a date separator or a system event.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Shows a file or image attached to a message, with its upload state and actions.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Lays out one chat message: avatar, header, content and footer, aligned to its sender.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A scroll container for chat that follows new messages and keeps the reader's place.",
+      "dependencies": [
+        "@shadcn/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Displays code with a header, copy button, line numbers and line highlights.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/use-highlighted-code",
+        "@tbdh-design/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Shows the steps an agent took, such as tool calls and reasoning, as lines that can expand.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Asks a series of questions one at a time, with choices, free-text answers and keyboard shortcuts.",
+      "dependencies": [
+        "@shadcn/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-xs": "calc(var(--radius) * 0.4)"
+        }
+      }
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A numeric input with buttons to step the value up and down, and a label you can drag to change it.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Shows a measurement within a known range, such as disk space used, as a bar.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons and controls that the arrow keys move between, as one stop in the Tab order.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input",
+        "@tbdh-design/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text input that suggests values as you type, while still accepting your own text.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "Keeps a set of checkboxes' values in one array, with an optional box that checks them all.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shimmering-text",
+      "type": "registry:ui",
+      "title": "Shimmering Text",
+      "description": "Sweeps a highlight across a line of text, to show that work is in progress.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/shimmering-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "The box for typing a message to an assistant, with Enter to send and a button that stops a reply.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input-group",
+        "@tbdh-design/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "A numbered link to a source in an answer, with a preview of the source on hover.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/hover-card"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/citation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A row of stars for picking or showing a score, built as a radio group.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "description": "A text input that turns each entry into a removable tag.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "An area to drop files onto or click to pick them, which checks them against accept.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows the steps of a process, which are done and which one is current.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A list of dated events, joined by a line, that can mark progress.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "A list of nested items that expand and collapse, such as files and folders.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "A set of color swatches to choose from, with an optional custom color.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input-group",
+        "@tbdh-design/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "A card for one metric: a label, an animated value, a change badge and an optional sparkline.",
+      "dependencies": [
+        "@number-flow/react",
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/badge",
+        "@tbdh-design/card",
+        "@tbdh-design/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A full-width bar for an announcement, with an optional icon, action and dismiss button.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)",
+          "info": "oklch(0.53 0.18 258)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)",
+          "info": "oklch(0.72 0.14 255)"
+        }
+      }
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "A small colored dot that shows whether someone or something is online, away, busy or offline.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/status-dot.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.51 0.13 155)",
+          "warning": "oklch(0.54 0.14 50)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.15 158)",
+          "warning": "oklch(0.8 0.14 75)"
+        }
+      }
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:ui",
+      "title": "Relative Time",
+      "description": "Shows a date as \"3 minutes ago\" or \"in 2 days\", keeps it current, and shows the full date in a tooltip.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/relative-time.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-xs": "calc(var(--radius) * 0.4)"
+        }
+      }
+    },
+    {
+      "name": "install-snippet",
+      "type": "registry:ui",
+      "title": "Install Snippet",
+      "description": "An install command with a tab for each package manager (npm, pnpm, yarn and bun) and a copy button.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/code-block",
+        "@tbdh-design/tabs",
+        "@tbdh-design/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/install-snippet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Walks people through a page one step at a time, with a popover pointing at each element.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/popover",
+        "@tbdh-design/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:ui",
+      "title": "Sortable",
+      "description": "A list you reorder by dragging with a pointer or moving with the keyboard.",
+      "dependencies": [
+        "@dnd-kit/dom",
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sortable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "A board of columns whose cards you drag, or move with the keyboard, within and between columns.",
+      "dependencies": [
+        "@dnd-kit/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/sortable"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "A phone number field with a searchable country picker that formats the number as you type.",
+      "dependencies": [
+        "libphonenumber-js"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/combobox",
+        "@tbdh-design/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "An SVG QR code for a link or text, with your colors and an optional logo in the middle.",
+      "dependencies": [
+        "cn",
+        "qrcode.react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "useCopyToClipboard",
+      "description": "Copies text to the clipboard and tells you, for two seconds, that it worked.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "A hook that tells you whether a CSS media query matches, and updates when that changes.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "useControllableState",
+      "description": "State that a parent can control with value and onChange, or leave to the component with defaultValue.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}

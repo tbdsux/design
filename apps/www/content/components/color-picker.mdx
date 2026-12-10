@@ -1,0 +1,59 @@
+## Usage
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerInput,
+  ColorPickerSwatch,
+} from "@/components/ui/color-picker"
+```
+
+```tsx
+<ColorPicker defaultValue="#3b82f6" aria-label="Label color">
+  <ColorPickerSwatch value="#ef4444" aria-label="Red" />
+  <ColorPickerSwatch value="#3b82f6" aria-label="Blue" />
+  <ColorPickerInput />
+</ColorPicker>
+```
+
+Color Picker is a set of swatches to pick one color from, built on the [Base UI Radio Group](https://base-ui.com/react/components/radio-group). The value is the color string of the swatch that is picked.
+
+`ColorPickerInput` adds a swatch that opens a popover to pick any color that isn't in the set: a saturation and brightness area, a hue slider and a hex field. It starts from the swatch that is picked, so that color can be tweaked. Once someone picks a color there, the swatch shows it. Its value is always a hex color, such as `#1d4ed8`.
+
+## API Reference
+
+### ColorPicker
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `defaultValue` | `string` | `""` |
+| `onValueChange` | `(value: string) => void` | – |
+| `name` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### ColorPickerSwatch
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `aria-label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`value` is any CSS color, and it also paints the swatch.
+
+### ColorPickerInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` | `"Custom color"` |
+
+Renders a [Popover](/docs/components/popover) trigger. Other props go to its `<button>`.
+
+## Accessibility
+
+- The swatches are radio buttons: Tab reaches the picked one, and the arrow keys move between them. Name the picker with `aria-label` or `aria-labelledby`.
+- A swatch has no text, so give each one an `aria-label` that names its color, such as "Red".
+- The picked swatch has an outline around it, so the choice doesn't depend on telling colors apart.
+- `ColorPickerInput` is a separate Tab stop after the swatches. In its popover, the arrow keys move the saturation and brightness area (left and right for saturation, up and down for brightness; Shift moves 10%), and the hue slider and hex field work as usual.

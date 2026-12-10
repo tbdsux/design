@@ -1,0 +1,495 @@
+Components are styled with Tailwind CSS v4 utility classes. Their colors, shadows, easing and radius come from CSS variables in your global CSS file, so you can retheme every component from one place.
+
+## The theme
+
+`shadcn init` writes a set of default tokens to your CSS file. The theme replaces their values:
+
+- **Tinted neutrals.** The grays lean slightly blue instead of being pure gray.
+- **Status colors.** `success`, `warning` and `info`, next to `destructive`.
+- **Elevation.** A softer, two-layer shadow scale that still shows in dark mode.
+- **Motion.** Easing curves that start fast and settle slowly.
+- **Density.** A `data-density` attribute that makes everything inside it tighter or roomier.
+
+```bash
+npx shadcn@latest add @tbdh-design/theme
+```
+
+The CLI asks before it goes ahead, because it overwrites the values of tokens your CSS file already has. Tokens it doesn't set, such as ones you added yourself, stay as they are.
+
+The theme is optional. Every component also works with shadcn's default tokens. A component that needs a token shadcn doesn't have, such as Status Dot with `success` and `warning`, adds that token when you install it and leaves your other tokens alone.
+
+## Theme tokens
+
+Here is the full global CSS file with the theme installed, `app/globals.css` in Next.js. Light values live in `:root` and dark values in `.dark`:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-xs: calc(var(--radius) * 0.4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Elevation */
+  --shadow-2xs: 0 1px var(--shadow-color);
+  --shadow-xs: 0 1px 2px var(--shadow-color);
+  --shadow-sm: 0 1px 2px var(--shadow-color), 0 2px 4px var(--shadow-color);
+  --shadow-md: 0 1px 2px var(--shadow-color), 0 6px 12px -4px var(--shadow-color);
+  --shadow-lg: 0 2px 4px var(--shadow-color), 0 12px 24px -8px var(--shadow-color);
+  --shadow-xl: 0 2px 4px var(--shadow-color), 0 24px 48px -12px var(--shadow-color);
+  --shadow-2xl: 0 4px 8px var(--shadow-color), 0 32px 64px -16px var(--shadow-color);
+
+  /* Motion */
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.16 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.012 260);
+  --primary: oklch(0.22 0.014 260);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.967 0.004 260);
+  --secondary-foreground: oklch(0.22 0.014 260);
+  --muted: oklch(0.967 0.004 260);
+  --muted-foreground: oklch(0.54 0.018 260);
+  --accent: oklch(0.967 0.004 260);
+  --accent-foreground: oklch(0.22 0.014 260);
+  --destructive: oklch(0.54 0.22 27);
+  --success: oklch(0.51 0.13 155);
+  --warning: oklch(0.54 0.14 50);
+  --info: oklch(0.53 0.18 258);
+  --border: oklch(0.92 0.006 260);
+  --input: oklch(0.92 0.006 260);
+  --ring: oklch(0.7 0.016 260);
+  --shadow-color: oklch(0.2 0.03 260 / 0.08);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.984 0.003 260);
+  --sidebar-foreground: oklch(0.16 0.012 260);
+  --sidebar-primary: oklch(0.22 0.014 260);
+  --sidebar-primary-foreground: oklch(0.985 0.002 260);
+  --sidebar-accent: oklch(0.967 0.004 260);
+  --sidebar-accent-foreground: oklch(0.22 0.014 260);
+  --sidebar-border: oklch(0.92 0.006 260);
+  --sidebar-ring: oklch(0.7 0.016 260);
+}
+
+.dark {
+  --background: oklch(0.15 0.008 260);
+  --foreground: oklch(0.985 0.002 260);
+  --card: oklch(0.2 0.01 260);
+  --card-foreground: oklch(0.985 0.002 260);
+  --popover: oklch(0.2 0.01 260);
+  --popover-foreground: oklch(0.985 0.002 260);
+  --primary: oklch(0.92 0.006 260);
+  --primary-foreground: oklch(0.22 0.014 260);
+  --secondary: oklch(0.27 0.012 260);
+  --secondary-foreground: oklch(0.985 0.002 260);
+  --muted: oklch(0.27 0.012 260);
+  --muted-foreground: oklch(0.71 0.016 260);
+  --accent: oklch(0.27 0.012 260);
+  --accent-foreground: oklch(0.985 0.002 260);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.76 0.15 158);
+  --warning: oklch(0.8 0.14 75);
+  --info: oklch(0.72 0.14 255);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.56 0.016 260);
+  --shadow-color: oklch(0 0 0 / 0.35);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.2 0.01 260);
+  --sidebar-foreground: oklch(0.985 0.002 260);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0.002 260);
+  --sidebar-accent: oklch(0.27 0.012 260);
+  --sidebar-accent-foreground: oklch(0.985 0.002 260);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.56 0.016 260);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Density */
+  [data-density="compact"] {
+    --spacing: 0.21875rem;
+  }
+  [data-density="default"] {
+    --spacing: 0.25rem;
+  }
+  [data-density="comfortable"] {
+    --spacing: 0.28125rem;
+  }
+}
+```
+
+The `@theme inline` block maps each token to Tailwind utilities, so `--primary` becomes `bg-primary`, `text-primary` and `border-primary`.
+
+Some components add tokens of their own when you install them, such as Progress's `animate-progress-indeterminate` and the `--chart-*` tokens of [Bklit charts](/docs/components/chart/chart-bklit). They aren't part of the theme.
+
+Most tokens come in pairs: a background and the `-foreground` color for text on top of it.
+
+<ComponentPreview name="theme-colors" />
+
+| Token | Used for |
+| --- | --- |
+| `background`, `foreground` | The page and its default text. |
+| `card`, `popover` | Surfaces that sit above the page: cards, menus, popovers and dialogs. |
+| `primary` | The main action, such as the default button. |
+| `secondary` | Less prominent actions. |
+| `muted` | Subtle backgrounds and secondary text (`text-muted-foreground`). |
+| `accent` | Hover and highlighted states, such as the active menu item. |
+| `destructive` | Errors, and actions that delete or can't be undone. |
+| `success`, `warning`, `info` | Status: something worked, needs attention, or is worth knowing. See [Status colors](#status-colors). |
+| `border`, `input`, `ring` | Borders, form control borders, and focus rings. |
+| `shadow-color` | The color of every shadow. See [Elevation](#elevation). |
+| `chart-1` to `chart-5` | Chart series colors. |
+| `sidebar-*` | A separate set for sidebars, so they can differ from the page. |
+| `radius` | The base corner radius. See [Radius](#radius). |
+
+## Neutrals
+
+The grays aren't pure gray. Each has a little chroma at hue 260, a cool blue. Hue is the third number in `oklch(L C H)`:
+
+```css
+--muted-foreground: oklch(0.54 0.018 260);
+```
+
+Chroma stays between 0.002 and 0.018, so the tint reads as a temperature rather than a color. Near-whites get the least, so cards and popovers still look white. The page `background` and the light `card` and `popover` are pure white.
+
+To change the temperature, replace ` 260)` with another hue in `:root` and `.dark`. For example, ` 60)` gives warm stone grays. Leave the chroma as it is.
+
+## Status colors
+
+| Token | Use it for |
+| --- | --- |
+| `success` | Something worked or is healthy: deployed, paid, online. |
+| `warning` | Something needs attention but isn't broken: degraded, expiring soon, away. |
+| `info` | Neutral news: tips, scheduled events, what's new. |
+| `destructive` | Errors, failures, and actions that can't be undone. |
+
+Each is one token with no `-foreground` pair, the same as `destructive`. Badge, Alert and Banner use them through their `tone` prop. See [Tone](#tone). On your own elements, use one as text on a tint of itself:
+
+```tsx
+<span className="rounded-md bg-success/10 px-2 py-0.5 text-sm text-success dark:bg-success/20">
+  Deployed
+</span>
+```
+
+<ComponentPreview name="theme-status" />
+
+The values are chosen so that this text has at least 4.5:1 contrast, enough for small text under WCAG AA. That holds on the page background and on the 10% tint (20% in dark mode). `destructive` is set a little darker in light mode so that its badge passes too.
+
+As a solid fill with white text, the status colors only pass in light mode. The dark mode values are light, so white text on them is hard to read. Use the solid color for dots, bars and icons, such as `bg-success` or `text-warning`, and the tinted style for text.
+
+## Tone
+
+Components that show a status take a `tone` prop. Its values are the names of the color tokens:
+
+| Tone | Color |
+| --- | --- |
+| `neutral` | The component's own colors. This is the default. |
+| `info` | `--info` |
+| `success` | `--success` |
+| `warning` | `--warning` |
+| `destructive` | `--destructive` |
+
+```tsx
+<Badge tone="success">Deployed</Badge>
+<Alert tone="warning">...</Alert>
+<Banner tone="destructive">...</Banner>
+```
+
+| Component | How a tone looks |
+| --- | --- |
+| [Badge](/docs/components/badge) | Text in the tone's color on a tint of it. Replaces the variant's colors. |
+| [Alert](/docs/components/alert) | Title, icon and description in the tone's color on the card background. |
+| [Banner](/docs/components/banner) | Text in the tone's color on a tint of it, with a border below. Replaces the variant's colors. |
+| [Stat Card](/docs/components/stat-card) | The change badge uses `success` when the value rises and `destructive` when it falls. |
+
+`variant` and `tone` answer different questions. `variant` sets how much a component stands out, such as `secondary` or `outline`. `tone` sets what it means. Actions keep `variant="destructive"`: on Button, Alert Dialog actions and menu items it marks an action that deletes something, not a status.
+
+Two components name their statuses differently, because the names do more than pick a color:
+
+- [Status Dot](/docs/components/status-dot) keeps `status` (`online`, `away`, `busy`, `offline`), because each value also gives the dot its accessible name. The colors are `success`, `warning`, `destructive` and a muted gray.
+- [Toast](/docs/components/toast) keeps its `type`, because Base UI sets it for you in `toast.promise`. The icons use the matching colors, and `"error"` uses `destructive`.
+
+## Changing colors
+
+Edit the values in `:root` and `.dark`. Most themes start by giving `primary` a brand color. For example, blue:
+
+```css
+:root {
+  --primary: oklch(0.546 0.245 262.881);
+  --primary-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --primary: oklch(0.623 0.214 259.815);
+  --primary-foreground: oklch(0.985 0 0);
+}
+```
+
+Change the background and foreground of a pair together, and check the text still has enough contrast in both modes. `ring` often follows `primary`, so focus rings match.
+
+### Adding a color
+
+Define it in `:root` and `.dark`, then map it in `@theme inline`:
+
+```css
+:root {
+  --brand: oklch(0.55 0.2 300);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.72 0.16 300);
+  --brand-foreground: oklch(0.15 0.008 260);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+}
+```
+
+You can now use `bg-brand` and `text-brand-foreground`.
+
+## Elevation
+
+The theme replaces Tailwind's `shadow-*` scale. Each shadow has two layers: a tight one under the edge and a wide, soft one that lifts the element off the page. Both use `--shadow-color`. It's a faint blue-gray in light mode and a stronger black in dark mode, so menus still stand apart from a dark page.
+
+<ComponentPreview name="theme-elevation" />
+
+| Class | Used by |
+| --- | --- |
+| `shadow-sm` | Small things raised inside their container: the active tab, the Segmented Control pill, the inset Sidebar. |
+| `shadow-md` | Popups: Popover, Select, Combobox, Autocomplete, Hover Card, and the Dropdown, Context and Menubar menus. |
+| `shadow-lg` | Things above a popup or over the page: submenus, Sheet, Toast, and an item being dragged in Sortable. |
+| `shadow-xl` | Chart tooltips. |
+| `shadow-2xs`, `shadow-xs`, `shadow-2xl` | Not used by components. They're there for your own. |
+
+To make every shadow stronger or softer, change the alpha of `--shadow-color`. To color one element's shadow, add a shadow color class as usual: `shadow-lg shadow-primary/20`.
+
+## Motion
+
+| Token | Curve | Use it for |
+| --- | --- | --- |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Things that appear or respond to the pointer. This is the default. |
+| `--ease-in` | `cubic-bezier(0.55, 0, 1, 0.45)` | Things that leave and don't come back. |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Things that move from one place on the screen to another. |
+
+Every `transition-*` class without an `ease-*` class uses the `--ease-out` curve, through `--default-transition-timing-function`. It starts fast and settles slowly, so hovers and toggles respond at once. Use the others with `ease-in` and `ease-in-out`.
+
+Transitions last 150ms, Tailwind's default. Components that need a different length set it with a `duration-*` class.
+
+Popups open and close with `animate-in` and `animate-out` from `tw-animate-css`, as in `animate-in fade-in-0 zoom-in-95`. Those use the CSS `ease` curve unless the element also has an `ease-*` class.
+
+For motion that's only decorative, use Tailwind's `motion-safe:` and `motion-reduce:` variants so people who turn on reduced motion don't see it. Status Dot's pulse is hidden with `motion-reduce:hidden`.
+
+## Radius
+
+`--radius` sets the base corner radius. The other sizes scale from it, so changing `--radius` makes every component rounder or squarer.
+
+| Class | Size |
+| --- | --- |
+| `rounded-xs` | `--radius` × 0.4 |
+| `rounded-sm` | `--radius` × 0.6 |
+| `rounded-md` | `--radius` × 0.8 |
+| `rounded-lg` | `--radius` |
+| `rounded-xl` | `--radius` × 1.4 |
+| `rounded-2xl` | `--radius` × 1.8 |
+| `rounded-3xl` | `--radius` × 2.2 |
+| `rounded-4xl` | `--radius` × 2.6 |
+
+## Size
+
+Controls take a `size` prop with the same names and heights as [Button](/docs/components/button), so a row of different controls lines up:
+
+| Size | Height |
+| --- | --- |
+| `xs` | 24px (`h-6`) |
+| `sm` | 28px (`h-7`) |
+| `default` | 32px (`h-8`) |
+| `lg` | 36px (`h-9`) |
+
+<ComponentPreview name="input-sizes" />
+
+| Component | Sizes |
+| --- | --- |
+| Button, Toggle, Toggle Group, Select (`SelectTrigger`), Native Select | `xs`, `sm`, `default`, `lg` |
+| Input, Input Group, Number Field (`NumberFieldGroup`), Combobox (`ComboboxInput`), Autocomplete (`AutocompleteInput`) | `sm`, `default`, `lg` |
+| Segmented Control | `sm`, `default`, `lg`, each 2px taller than the Button of the same size |
+
+Text fields stop at `sm`. Typed text is hard to read at 12px, and the buttons inside an input group don't fit in a 24px field.
+
+Textarea, Tags Input and Combobox chips grow with their content, so they don't take a size. Phone Input and the date and time pickers don't take one yet.
+
+## Density
+
+Set `data-density` on an element to make everything inside it tighter or roomier. For a whole app, put it on `<html>`:
+
+```tsx
+<html lang="en" data-density="compact">
+```
+
+| Value | Spacing unit | A `default` control |
+| --- | --- | --- |
+| `compact` | 3.5px | 28px tall |
+| `default` | 4px | 32px tall |
+| `comfortable` | 4.5px | 36px tall |
+
+<ComponentPreview name="theme-density" />
+
+Density changes Tailwind's spacing unit, `--spacing`. Every class built on it scales: heights, padding, gaps, margins, and icon sizes like `size-4`. That covers every component and your own layout classes, with nothing to change in the components. Text size, corner radius, border widths and fixed values such as `w-[200px]` stay the same.
+
+Controls still line up at every density, because they all scale by the same amount. An `sm` input next to an `sm` button matches on a compact page too.
+
+To make one part of a page denser, such as a data table, put `data-density` on its wrapper. Set `data-density="default"` on an element inside it to go back.
+
+Menus, popovers, selects, dialogs and toasts render at the end of `<body>`, outside the element you set it on. They only follow the density when it's on `<html>` or `<body>`.
+
+## Dark mode
+
+The dark values apply inside any element with the `dark` class. Put it on `<html>` to switch the whole page.
+
+In Next.js, [next-themes](https://github.com/pacocoursey/next-themes) toggles the class for you and follows the system setting:
+
+```tsx
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+## Customizing a component
+
+For a one-off change, pass `className`. Classes are merged with `cn`, so yours replace any default they conflict with:
+
+```tsx
+<Button className="w-full rounded-full">Continue</Button>
+```
+
+For a change everywhere, edit the component's source in your `ui` folder. Variants are defined with `cva` at the top of the file. To add one, add a key under `variants`:
+
+```tsx
+const buttonVariants = cva("...", {
+  variants: {
+    variant: {
+      default: "bg-primary text-primary-foreground hover:bg-primary/80",
+      // ...
+      success:
+        "bg-success/10 text-success hover:bg-success/20 dark:bg-success/20 dark:hover:bg-success/30",
+    },
+  },
+})
+```
+
+## Styling by state
+
+Base UI sets data attributes for state, such as `data-open` on an open accordion item and `data-checked` on a checked checkbox. Style them with Tailwind's data variants:
+
+```tsx
+<AccordionItem value="shipping" className="data-open:bg-muted">
+  ...
+</AccordionItem>
+```
+
+The variants `data-open`, `data-closed`, `data-checked`, `data-unchecked`, `data-selected`, `data-disabled` and `data-active` come from `shadcn/tailwind.css`, which `shadcn init` imports. See each component's API reference for the attributes it sets.
+
+## Targeting parts
+
+Every part of a component has a `data-slot` attribute, such as `data-slot="card-title"`. Use it to style a part from its parent:
+
+```tsx
+<Card className="**:data-[slot=card-title]:text-lg">...</Card>
+```
+
+## Icons
+
+An `svg` inside a component is sized to fit it, unless you give the icon a `size-*` class.
+
+In Button, Badge, Tabs, Toggle and Toggle Group, mark an icon next to text with `data-icon="inline-start"` or `data-icon="inline-end"`. The component trims its padding on that side so the icon and text look balanced:
+
+```tsx
+<Button>
+  <PlusIcon data-icon="inline-start" />
+  New project
+</Button>
+```

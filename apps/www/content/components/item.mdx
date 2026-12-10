@@ -1,0 +1,143 @@
+## Usage
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item"
+```
+
+```tsx
+<Item variant="outline">
+  <ItemMedia variant="icon">
+    <InboxIcon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Title</ItemTitle>
+    <ItemDescription>Description</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button variant="outline" size="sm">
+      Action
+    </Button>
+  </ItemActions>
+</Item>
+```
+
+Item lays out a row of content: media on the start side, a title and description, and actions on the end side. `Item` renders a `<div>` through Base UI's [`useRender`](https://base-ui.com/react/utils/use-render), so the `render` prop can turn it into a link. The other parts are plain HTML elements.
+
+Use Item to show content. For a form control with a label and description, use [Field](/docs/components/field) instead.
+
+## Examples
+
+### Variant
+
+`default` has no border or background, `outline` adds a border and `muted` adds a muted background.
+
+<ComponentPreview name="item-variant" />
+
+### Size
+
+`default` and `sm` share the same padding; `sm` shrinks image media to 32px and tightens the gap in an `ItemGroup`. `xs` reduces the padding, the gap and the description text.
+
+<ComponentPreview name="item-size" />
+
+### Icon
+
+`ItemMedia` with `variant="icon"` sizes an icon to 16px.
+
+<ComponentPreview name="item-icon" />
+
+### Avatar
+
+Put an `Avatar` in `ItemMedia` with the default variant. Icon-only buttons in `ItemActions` need an `aria-label`.
+
+<ComponentPreview name="item-avatar" />
+
+### Image
+
+`ItemMedia` with `variant="image"` crops an image to a 40px rounded square. When the title already says what the image shows, give it `alt=""` so the link isn't announced with the same words twice.
+
+<ComponentPreview name="item-image" />
+
+### Group
+
+`ItemGroup` stacks items with a gap that follows their size.
+
+<ComponentPreview name="item-group" />
+
+### Header
+
+`ItemHeader` takes the full width of the item, above the media and content.
+
+<ComponentPreview name="item-header" />
+
+### Link
+
+Pass a link to `render` and the item renders as that `<a>`, with a hover background. It stays a real link, so it's announced as one and follows its `href`.
+
+<ComponentPreview name="item-link" />
+
+With Next.js, use `render={<Link href="/dashboard" />}`.
+
+### Dropdown
+
+Use `size="xs"` inside a menu item. It drops its own padding inside `DropdownMenuContent`, so the menu item's padding applies.
+
+<ComponentPreview name="item-dropdown" />
+
+## API Reference
+
+### Item
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "outline" \| "muted"` | `"default"` |
+| `size` | `"default" \| "sm" \| "xs"` | `"default"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. See the [Base UI `useRender` docs](https://base-ui.com/react/utils/use-render) for how `render` merges props.
+
+### ItemMedia
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "icon" \| "image"` | `"default"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. When the item has an `ItemDescription`, the media aligns to the top instead of the center.
+
+### ItemSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `className` | `string \| (state) => string` | – |
+
+Takes the same props as [Separator](/docs/components/separator).
+
+### ItemGroup, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader, ItemFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+`ItemDescription` passes all other `<p>` props through; the rest pass `<div>` props through. `ItemTitle` is clamped to one line and `ItemDescription` to two.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="item"` | Always, on `Item`. The other parts use `item-group`, `item-separator`, `item-media`, `item-content`, `item-title`, `item-description`, `item-actions`, `item-header` and `item-footer` |
+| `data-variant` | Always, on `Item` and `ItemMedia`, set to the `variant` |
+| `data-size` | Always, on `Item`, set to the `size` |
+
+## Accessibility
+
+- `Item` and `ItemGroup` are `<div>`s with no role. If a group is a list, add `role="list"` to `ItemGroup` and `role="listitem"` to each `Item`. Don't add `role="listitem"` to an item rendered as a link, because it replaces the link role.
+- An item rendered with `render={<a />}` is a native link: it's focusable, Enter follows it, and screen readers announce all of its text as the link name.
+- Focus shows a visible ring (`focus-visible:ring-[3px]`) that follows your `--ring` token.
+- Give decorative icons in `ItemMedia` and `ItemActions` `aria-hidden="true"` so screen readers skip them.

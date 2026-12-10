@@ -1,0 +1,57 @@
+## Usage
+
+```tsx
+import { Banner, BannerClose } from "@/components/ui/banner"
+```
+
+```tsx
+<Banner>
+  <SparklesIcon />
+  <p>
+    Version 2.0 is out. <a href="/changelog">Read the changelog</a>
+  </p>
+  <BannerClose />
+</Banner>
+```
+
+Banner is a bar for a message about the whole page or app, such as a launch, a maintenance window or a holiday. Put it at the top of the page, above the header. Lay out the content as a row: an icon first, then text, then an optional button. `BannerClose` sits at the end.
+
+Banner and [Alert](/docs/components/alert) look alike but do different jobs. Alert is a box in the content with a title and description, and it is `role="alert"`, so screen readers read it out at once. Banner runs the width of the page and is a landmark that screen readers find when they browse, without interrupting.
+
+## Examples
+
+### Variants
+
+`variant="secondary"` for a quiet notice. `tone` colors the banner by what it means, such as `tone="destructive"` for an outage, and replaces the variant's colors. Each sets the text color, and links, icons and `BannerClose` take it from there. An outline button needs the same treatment, as here.
+
+<ComponentPreview name="banner-variants" />
+
+### Dismiss
+
+`BannerClose` hides the banner and calls `onDismiss`. Store that to keep the banner closed on the next visit, for example in `localStorage` or a cookie, and don't render it then.
+
+<ComponentPreview name="banner-dismiss" />
+
+## API Reference
+
+### Banner
+
+A `<div role="region">`. Takes the props of a `<div>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary"` | `"default"` |
+| `tone` | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` |
+| `onDismiss` | `() => void` | – |
+| `aria-label` | `string` | `"Announcement"` |
+
+### BannerClose
+
+A ghost icon [Button](/docs/components/button) with an X and `aria-label="Dismiss"`. Takes the props of `Button`. Call `event.preventDefault()` in `onClick` to keep the banner open.
+
+## Accessibility
+
+- Banner is a region landmark named "Announcement". Give it a more specific `aria-label` when the page has more than one, such as "Service status".
+- Banner doesn't announce itself. For a message that must interrupt, use [Alert](/docs/components/alert) or a [Toast](/docs/components/toast).
+- `BannerClose` is a real button named "Dismiss", so it works with Tab, Enter and Space.
+- When the banner closes, the close button goes with it. Browsers keep the focus position, so the next Tab moves to what came after the banner.

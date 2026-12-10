@@ -1,0 +1,140 @@
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Settings</SheetTitle>
+      <SheetDescription>Change how the app looks and behaves.</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose render={<Button />}>Done</SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+Sheet is a dialog styled as a side panel. It's built on the [Base UI Dialog](https://base-ui.com/react/components/dialog), so it takes the same props as Dialog. Set the edge it slides in from with the `side` prop on `SheetContent`, as the demo above shows. For a panel the user can swipe away, use Drawer.
+
+## Examples
+
+### No close button
+
+Set `showCloseButton={false}` to hide the corner button. Keep a `SheetClose` in the footer so there's still a visible way to close.
+
+<ComponentPreview name="sheet-no-close-button" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` when your code needs to close the sheet, for example after a form submits.
+
+<ComponentPreview name="sheet-controlled" />
+
+### Scrollable content
+
+`SheetContent` is a flex column. Give the body `flex-1 overflow-y-auto` so it scrolls while the header and footer stay in place.
+
+<ComponentPreview name="sheet-scrollable-content" />
+
+## API Reference
+
+### Sheet
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean \| "trap-focus"` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### SheetTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### SheetContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
+| `showCloseButton` | `boolean` | `true` |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+### SheetHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` and passes through all of its props.
+
+### SheetFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` pinned to the bottom of the sheet with `mt-auto`.
+
+### SheetTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<h2>`.
+
+### SheetDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<p>`.
+
+### SheetClose
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Dialog API](https://base-ui.com/react/components/dialog#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-side` | On the content, set to the `side` prop. Use it to style one side, e.g. `data-[side=right]:sm:max-w-md` |
+| `data-starting-style` / `data-ending-style` | On the content and overlay while they animate in or out |
+
+## Accessibility
+
+- The panel has `role="dialog"`. `SheetTitle` labels it and `SheetDescription` describes it, so always include a title.
+- The sheet is modal by default: focus stays inside it, the page can't scroll, and the rest of the page ignores the pointer.
+- Opening moves focus to the first focusable element inside. Closing returns focus to the trigger.
+- Escape closes the sheet.

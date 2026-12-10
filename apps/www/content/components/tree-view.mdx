@@ -1,0 +1,59 @@
+## Usage
+
+```tsx
+import { Tree, TreeItem } from "@/components/ui/tree-view"
+```
+
+```tsx
+<Tree aria-label="Files">
+  <TreeItem value="app" label="app">
+    <TreeItem value="page.tsx" label="page.tsx" />
+  </TreeItem>
+  <TreeItem value="package.json" label="package.json" />
+</Tree>
+```
+
+A tree view shows nested items, such as files and folders, that open and close. An item with `TreeItem` children is a branch with a chevron. Clicking an item, or pressing Enter or Space on it, selects it, and opens or closes it if it's a branch.
+
+Each `value` must be unique across the whole tree, since it names the item that is selected. Items in a closed branch stay mounted, so a branch remembers which of its own branches were open.
+
+## Examples
+
+### Controlled
+
+Pass `value` and `onValueChange` to keep the selected item in state.
+
+<ComponentPreview name="tree-view-controlled" />
+
+## API Reference
+
+### Tree
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| null` | – |
+| `defaultValue` | `string \| null` | `null` |
+| `onValueChange` | `(value: string) => void` | – |
+| `className` | `string` | – |
+
+### TreeItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `label` | `ReactNode` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `children` | `TreeItem` elements | – |
+| `className` | `string` | – |
+
+`label` is the row's content. Put an icon before the text, as the demo at the top of this page does: icons are muted unless you give them a color class.
+
+## Accessibility
+
+The tree follows the [ARIA tree view pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
+
+- The tree is one stop in the Tab order: the item focused last, or the first item.
+- Up and Down Arrow move between the items you can see, and Home and End jump to the first and last.
+- Right Arrow opens a closed branch, or moves into an open one. Left Arrow closes an open branch, or moves to the item's parent.
+- Each item has `aria-level`, `aria-selected`, and `aria-expanded` if it's a branch. Name the tree with `aria-label`.
+- Typing a letter to jump to an item isn't supported.

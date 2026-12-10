@@ -1,0 +1,244 @@
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Settings</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Dropdown Menu is built on the [Base UI Menu](https://base-ui.com/react/components/menu). `DropdownMenuContent` renders the portal, the positioner and the popup. The menu is as wide as its trigger, with a minimum of `8rem`. Pass a width class such as `w-48` to change it.
+
+Put `DropdownMenuLabel` inside a `DropdownMenuGroup` or `DropdownMenuRadioGroup`. Base UI throws an error for a label outside a group.
+
+## Examples
+
+### Icons
+
+Put an icon before the text. Icons are sized to `size-4` unless you give them a size class.
+
+<ComponentPreview name="dropdown-menu-icons" />
+
+### Shortcuts
+
+`DropdownMenuShortcut` shows a key hint at the end of the item. It's only a label: handle the key press yourself.
+
+<ComponentPreview name="dropdown-menu-shortcuts" />
+
+### Checkboxes
+
+Use `DropdownMenuCheckboxItem` for options the user turns on and off. Control it with `checked` and `onCheckedChange`, or use `defaultChecked`. The menu stays open when you toggle an item.
+
+<ComponentPreview name="dropdown-menu-checkboxes" />
+
+### Radio group
+
+Use `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` when only one option can be picked. Control it with `value` and `onValueChange` on the group.
+
+<ComponentPreview name="dropdown-menu-radio-group" />
+
+### Submenu
+
+Wrap a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` in `DropdownMenuSub`. The submenu opens on hover, click, or the right arrow key.
+
+<ComponentPreview name="dropdown-menu-submenu" />
+
+### Disabled
+
+Set `disabled` on an item that can't be used right now. It stays in the keyboard order, so the user can still find it.
+
+<ComponentPreview name="dropdown-menu-disabled" />
+
+### Destructive
+
+Use `variant="destructive"` for an item that deletes data. Separate it from the other items.
+
+<ComponentPreview name="dropdown-menu-destructive" />
+
+## API Reference
+
+### DropdownMenu
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean` | `true` |
+| `loopFocus` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+
+### DropdownMenuTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | – |
+| `delay` | `number` | `100` |
+| `closeDelay` | `number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number \| (data) => number` | `4` |
+| `alignOffset` | `number \| (data) => number` | `0` |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuLabel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | – |
+| `onClick` | `(event) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`inset` adds left padding so text lines up with items that have an icon. `label` sets the text used for typeahead when the item's content isn't plain text.
+
+### DropdownMenuCheckboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked, eventDetails) => void` | – |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuRadioGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+
+### DropdownMenuRadioItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | required |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### DropdownMenuShortcut
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<span>` and passes through all of its props.
+
+### DropdownMenuSub
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `closeParentOnEsc` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+### DropdownMenuSubTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | `true` |
+| `delay` | `number` | `100` |
+| `closeDelay` | `number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+Adds a chevron after its children.
+
+### DropdownMenuSubContent
+
+Takes the same props as `DropdownMenuContent`, with different defaults:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"right"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number \| (data) => number` | `0` |
+| `alignOffset` | `number \| (data) => number` | `-3` |
+
+### DropdownMenuPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+`DropdownMenuContent` already renders a portal. Use `DropdownMenuPortal` only when you build your own content part.
+
+See the [Base UI Menu API](https://base-ui.com/react/components/menu#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-highlighted` | On the item under the pointer or keyboard focus |
+| `data-disabled` | On a disabled item |
+| `data-checked` / `data-unchecked` | On checkbox and radio items, matching their state |
+| `data-popup-open` | On the trigger or sub trigger while its menu is open |
+
+## Accessibility
+
+- The popup has `role="menu"`. Items get `role="menuitem"`, `"menuitemcheckbox"` or `"menuitemradio"`, so screen readers announce their type and checked state.
+- The up and down arrow keys move between items and wrap at the ends. Home and End jump to the first and last item, and typing a letter jumps to the next item that starts with it.
+- The right arrow key opens a submenu and the left arrow key closes it.
+- Escape closes the menu. Focus returns to the trigger.

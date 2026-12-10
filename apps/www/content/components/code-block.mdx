@@ -1,0 +1,220 @@
+## Usage
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block"
+```
+
+```tsx
+<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle>Terminal</CodeBlockTitle>
+    <CodeBlockActions>
+      <CodeBlockCopyButton value={output} />
+    </CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent>{output}</CodeBlockContent>
+</CodeBlock>
+```
+
+Code Block is a set of styled elements, with a [Button](/docs/components/button) for copying. `CodeBlockContent` renders a `<pre>` and takes a string, or one `CodeBlockLine` per line when you need line variants or highlighting. It doesn't highlight code itself: see [Syntax highlighting](#syntax-highlighting).
+
+## Examples
+
+### Basic
+
+`CodeBlockContent` on its own shows preformatted text, such as terminal output.
+
+<ComponentPreview name="code-block-basic" />
+
+### Header
+
+`CodeBlockHeader` holds a `CodeBlockTitle` and `CodeBlockActions`. The copy button copies its `value`, not what's on screen, so here it copies only the command.
+
+<ComponentPreview name="code-block-header" />
+
+### Actions
+
+Put your own buttons in `CodeBlockActions` next to the copy button. Use `variant="ghost"` and `size="icon-xs"` to match it, and give each one an `aria-label`. Here one button toggles `wrap` and another downloads the output.
+
+<ComponentPreview name="code-block-actions" />
+
+### Floating actions
+
+Without a header, put `CodeBlockActions` straight inside `CodeBlock`. The actions float in the top corner and show when the block is hovered or has focus inside it. On touch screens they're always visible.
+
+<ComponentPreview name="code-block-floating-actions" />
+
+### Line numbers
+
+`lineNumbers` numbers each line. A string child is split into lines for you.
+
+<ComponentPreview name="code-block-line-numbers" />
+
+### Start line
+
+`startLine` sets the first line number, for an excerpt from the middle of a file.
+
+<ComponentPreview name="code-block-start-line" />
+
+### Highlighted lines
+
+Split the code into `CodeBlockLine`s and set `variant="highlighted"` on the lines you want to call out.
+
+<ComponentPreview name="code-block-highlighted-lines" />
+
+### Diff
+
+`added` and `removed` lines get a tint and a `+` or `−` marker. The marker is drawn with CSS, so strip it from the line's text.
+
+<ComponentPreview name="code-block-diff" />
+
+### Wrap
+
+Long lines scroll sideways by default. `wrap` wraps them instead.
+
+<ComponentPreview name="code-block-wrap" />
+
+### Height
+
+Cap the height with a class on `CodeBlockContent`, such as `max-h-48`, and it scrolls inside the block. `scroll-fade-y` fades the top and bottom edges.
+
+<ComponentPreview name="code-block-height" />
+
+### Size
+
+`size="sm"` uses smaller text and tighter padding. It suits tool output inside a [Trace](/docs/components/trace).
+
+<ComponentPreview name="code-block-size" />
+
+### Destructive
+
+`variant="destructive"` colors the border, title and text for errors and stack traces.
+
+<ComponentPreview name="code-block-destructive" />
+
+### Syntax highlighting
+
+`CodeBlock` doesn't import a highlighter. It lays out whatever you put in each `CodeBlockLine`. `npx shadcn add @tbdh-design/code-block` also installs the [`useHighlightedCode`](/docs/hooks/use-highlighted-code) hook, which writes `hooks/use-highlighted-code.ts` and `lib/highlighter.tsx`. Call it with the code and a language from a client component, and map the lines it returns into `CodeBlockLine`s:
+
+```tsx
+const lines = useHighlightedCode(code, "json")
+
+<CodeBlockContent>
+  {lines.map((line, index) => (
+    <CodeBlockLine key={index}>{line}</CodeBlockLine>
+  ))}
+</CodeBlockContent>
+```
+
+`lib/highlighter.tsx` lists `bash`, `css`, `diff`, `html`, `javascript`, `json`, `jsx`, `markdown`, `python`, `sql`, `tsx`, `typescript` and `yaml`, plus `ansi` for terminal colors. The short names `js`, `ts`, `py`, `sh`, `shell`, `zsh`, `md` and `yml` work too. Add more languages to the `languages` object in that file. A language that isn't listed renders as plain lines, and so does every language until it has loaded.
+
+<ComponentPreview name="code-block-highlighting" />
+
+### Server highlighting
+
+`highlightCode` from `lib/highlighter.tsx` highlights in one pass and uses no hooks, so a Server Component can await it. Shiki then runs on the server and isn't sent to the browser.
+
+<ComponentPreview name="code-block-server" />
+
+### Languages
+
+Each block calls the hook with a different language. `text` isn't in the list, so it renders as plain lines.
+
+<ComponentPreview name="code-block-languages" />
+
+### ANSI
+
+The `ansi` language turns terminal color codes into colors. Strip the codes from the copy button's `value`, as this example does.
+
+<ComponentPreview name="code-block-ansi" />
+
+### Streaming
+
+Pass the code as it arrives. The hook keeps the lines it has already highlighted and only tokenizes new lines and the one still being written. Here the copy button stays disabled until the block is complete.
+
+<ComponentPreview name="code-block-streaming" />
+
+### Chat
+
+A highlighted code block in an assistant reply, between paragraphs of text.
+
+<ComponentPreview name="code-block-chat" />
+
+## API Reference
+
+### CodeBlock
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `size` | `"default" \| "sm"` | `"default"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+### CodeBlockContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `wrap` | `boolean` | `false` |
+| `lineNumbers` | `boolean` | `false` |
+| `startLine` | `number` | `1` |
+| `className` | `string` | – |
+
+Renders a `<pre>` with a `<code>` inside, and scrolls when the code overflows. All other `<pre>` props are passed through. With `lineNumbers`, a string child is split into `CodeBlockLine`s and a trailing newline is dropped. Any other children are rendered as they are, so pass one `CodeBlockLine` per line for the numbers to show.
+
+### CodeBlockLine
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "added" \| "removed" \| "highlighted"` | `"default"` |
+| `className` | `string` | – |
+
+Renders a `<span>`. All other `<span>` props are passed through. An empty line renders a newline, so blank lines are kept when you copy a selection.
+
+### CodeBlockCopyButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"ghost"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon-xs"` |
+| `onClick` | `(event) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | – |
+
+Renders a [Button](/docs/components/button) and takes all of its props. `value` is required: it's the text written to the clipboard. `onClick` runs before the copy. After a successful copy the icon turns into a check for two seconds. If the clipboard write fails, nothing changes.
+
+### CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All pass `<div>` props through. `CodeBlockTitle` is cut to one line and sizes a leading icon. `CodeBlockActions` sits at the end of the header, or floats in the top corner when it's a direct child of `CodeBlock`. `CodeBlockFooter` is a row below the content, laid out like the header.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="code-block"` | Always, on `CodeBlock`. The other parts use `code-block-header`, `code-block-title`, `code-block-actions`, `code-block-copy-button`, `code-block-content`, `code-block-code` (the inner `<code>`), `code-block-line`, `code-block-line-content` and `code-block-footer` |
+| `data-variant` | Always, on `CodeBlock` and `CodeBlockLine`, set to the `variant` |
+| `data-size` | Always, on `CodeBlock`, set to the `size` |
+| `data-wrap` | `wrap` is on, on `CodeBlockContent` |
+| `data-numbered` | `lineNumbers` is on, on `CodeBlockContent` |
+| `data-copied` | For two seconds after a copy, on `CodeBlockCopyButton` |
+| `data-disabled` | The copy button is disabled |
+
+## Accessibility
+
+- `CodeBlockContent` renders a `<pre>` with `tabIndex={0}`, so keyboard users can Tab to it and scroll it. When it has focus, the whole block shows a ring that follows your `--ring` token.
+- The `<pre>` has `dir="ltr"`, so code keeps its direction on right-to-left pages.
+- The copy button's `aria-label` is "Copy", and "Copied" for two seconds after a copy. A visually hidden `aria-live="polite"` region next to it also says "Copied". Passing your own `aria-label` replaces both labels.
+- Floating actions are transparent until the block is hovered or has focus inside it, but they stay in the tab order, and tabbing to them shows them.
+- Line numbers and diff markers are CSS generated content with `user-select: none`, so they're left out when you copy a selection. Line numbers also set empty alternative text (`content: counter(line) / ""`) in browsers that support it.
+- Line variants have no ARIA state: added, removed and highlighted lines differ only by color and the `+` or `−` marker. If a change matters, say so in text as well.

@@ -1,0 +1,79 @@
+## Usage
+
+```tsx
+import { InputGroupAddon } from "@/components/ui/input-group"
+import {
+  PromptInput,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/components/ui/prompt-input"
+```
+
+```tsx
+<PromptInput onSubmit={handleSubmit}>
+  <PromptInputTextarea placeholder="Ask anything" aria-label="Message" />
+  <InputGroupAddon align="block-end">
+    <PromptInputSubmit status={status} onStop={stop} />
+  </InputGroupAddon>
+</PromptInput>
+```
+
+Prompt Input is the box people type a message to an assistant in. It is a `<form>` around an [Input Group](/docs/components/input-group), so put buttons and menus in an `InputGroupAddon`: `align="block-end"` for a row under the text, `align="block-start"` for one above it.
+
+- Enter sends the form and Shift+Enter starts a new line. While an input method editor is picking a word, Enter is left to it.
+- The textarea grows with its text up to `max-h-48`, then scrolls.
+- `PromptInputSubmit` sits at the end of its row. It shows a send arrow, then a spinner and a stop button while `status` is `"submitted"` or `"streaming"`. Those are the statuses the AI SDK's `useChat` returns, so you can pass its `status` and `stop` straight in.
+
+The textarea's `name` is `"message"`, so `new FormData(event.currentTarget).get("message")` reads it in `onSubmit`.
+
+## Examples
+
+### Suggestions
+
+Buttons that fill in a prompt. Control the textarea with `value` and `onChange`, and focus it after a pick so people can edit the text before sending it.
+
+<ComponentPreview name="prompt-input-suggestions" />
+
+### Attachments and model
+
+Put the attached files in a `block-start` addon as [Attachment](/docs/components/attachment) chips, and a [Select](/docs/components/select) for the model next to the attach button. A `name` on the select sends the model with the form.
+
+<ComponentPreview name="prompt-input-attachments" />
+
+## API Reference
+
+### PromptInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onSubmit` | `(event: FormEvent<HTMLFormElement>) => void` | – |
+| `className` | `string` | – |
+
+Renders a `<form>` and takes every `<form>` prop. Call `event.preventDefault()` in `onSubmit` unless you want the browser to submit the form.
+
+### PromptInputTextarea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `name` | `string` | `"message"` |
+| `onKeyDown` | `(event) => void` | – |
+| `className` | `string` | – |
+
+Renders a `<textarea>` and takes every `<textarea>` prop. Call `event.preventDefault()` in your own `onKeyDown` to stop Enter from sending.
+
+### PromptInputSubmit
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `status` | `"ready" \| "submitted" \| "streaming" \| "error"` | `"ready"` |
+| `onStop` | `() => void` | – |
+| `disabled` | `boolean` | `false` |
+| `children` | `ReactNode` | Arrow, spinner or stop icon |
+
+While the status is `"submitted"` or `"streaming"`, the button stops instead of sending: it becomes `type="button"`, calls `onStop` when pressed, and is named "Stop". Otherwise it is a submit button named "Send". It also sets `data-status` for styling.
+
+## Accessibility
+
+- Give the textarea a name with `aria-label` or a label, such as "Message".
+- The send button's name changes between "Send" and "Stop" with `status`. Pass your own `aria-label` to translate it.
+- Enter sends the form even when the send button is disabled or showing Stop. In `onSubmit`, skip empty messages and messages sent while a reply is still streaming, as the demo does.

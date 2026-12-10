@@ -1,0 +1,93 @@
+## Usage
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+```
+
+```tsx
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel>One</ResizablePanel>
+  <ResizableHandle aria-label="Resize One" />
+  <ResizablePanel>Two</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+Resizable wraps [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) v4: `ResizablePanelGroup` is its `Group`, `ResizablePanel` is `Panel` and `ResizableHandle` is `Separator`. Put a handle between each pair of panels. Groups nest, so a panel can hold another group with the other orientation.
+
+The group fills its parent (`width` and `height` are set inline to `100%` and can't be overridden), so size it from the outside or with `min-h-*` and `max-w-*` classes.
+
+## Examples
+
+### Vertical
+
+Set `orientation="vertical"` to stack the panels and drag the handle up and down.
+
+<ComponentPreview name="resizable-vertical" />
+
+### Handle
+
+Add `withHandle` to show a grip on the handle, so it's easier to see that the panels can be resized.
+
+<ComponentPreview name="resizable-handle" />
+
+## API Reference
+
+### ResizablePanelGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `defaultLayout` | `{ [panelId: string]: number }` | – |
+| `onLayoutChange` | `(layout) => void` | – |
+| `onLayoutChanged` | `(layout, meta) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `groupRef` | `Ref<GroupImperativeHandle>` | – |
+| `className` | `string` | – |
+
+`onLayoutChange` runs on every pointer move while resizing; `onLayoutChanged` runs once the pointer is released, which makes it the one to use for saving a layout. All other `<div>` props are passed through.
+
+### ResizablePanel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultSize` | `number \| string` | Shared equally |
+| `minSize` | `number \| string` | `"0%"` |
+| `maxSize` | `number \| string` | `"100%"` |
+| `collapsible` | `boolean` | `false` |
+| `collapsedSize` | `number \| string` | `"0%"` |
+| `onResize` | `(panelSize, id, prevPanelSize) => void` | – |
+| `panelRef` | `Ref<PanelImperativeHandle>` | – |
+| `id` | `string \| number` | – |
+| `className` | `string` | – |
+
+Sizes that are numbers are pixels (`200`). Strings without a unit are percentages (`"50"`), and strings with a unit use it (`"50%"`, `"12rem"`). All other `<div>` props are passed through.
+
+### ResizableHandle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `withHandle` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `disableDoubleClick` | `boolean` | `false` |
+| `className` | `string` | – |
+
+Double-clicking a handle resets its panel to its default size unless `disableDoubleClick` is set. All other `<div>` props are passed through. See the [react-resizable-panels docs](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="resizable-panel-group"` | Always, on the group. Panels and handles use `resizable-panel` and `resizable-handle` |
+| `data-separator` | Always, on the handle. Its value is `"inactive"`, `"hover"`, `"focus"`, `"active"` while dragging, or `"disabled"` |
+| `data-resizing` | On the group, while a handle is being dragged |
+| `aria-orientation` | Always, on the handle. It's the handle's own direction, so `"vertical"` in a horizontal group. Style it with `aria-[orientation=horizontal]:` |
+
+## Accessibility
+
+- Each handle has `role="separator"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` for the size of the panel before it, and `aria-controls` pointing at that panel.
+- Handles have no text, so give each one an `aria-label` that says what it resizes, like `aria-label="Resize sidebar"`.
+- Handles are in the tab order. With a handle focused, the arrow keys along the group's orientation resize the panels. Home and End move it to its minimum and maximum, and Enter collapses or expands a `collapsible` panel.
+- F6 moves focus to the next handle in the group, and Shift+F6 to the previous one.
+- A focused handle shows a ring that follows your `--ring` token.

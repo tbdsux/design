@@ -1,0 +1,183 @@
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>We'll only use it to send receipts.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+Field is built on the [Base UI Field](https://base-ui.com/react/components/field) and [Fieldset](https://base-ui.com/react/components/fieldset). Controls built on Base UI, like [Input](/docs/components/input), [Textarea](/docs/components/textarea), [Checkbox](/docs/components/checkbox), [Switch](/docs/components/switch), [Select](/docs/components/select) and [Number Field](/docs/components/number-field), connect to the `Field` they're in. The label points at the control, the description and error are read with it, and the control takes the field's `name`, so you don't write any ids.
+
+Group fields with `FieldGroup`, which spaces them out. Wrap related fields in a `FieldSet` with a `FieldLegend` to give them a shared title. To collect values and validate on submit, put the fields in a [Form](/docs/components/form).
+
+## Examples
+
+### Validation
+
+A `Field` in a [Form](/docs/components/form) checks its control when the form is submitted. It uses the control's own constraints, like `required`, `minLength` and `type="email"`, and then your `validate` function. Return a message from `validate` to fail, or `null` to pass. The demo at the top of this page does both: submit it to see "admin" rejected.
+
+`FieldError` shows the message when the field is invalid. Without children, it shows the browser's message for the failed constraint. To write your own, pass children and a `match` with the [validity key](https://developer.mozilla.org/en-US/docs/Web/API/ValidityState) it's for:
+
+```tsx
+<Field name="email" validationMode="onBlur">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldError match="valueMissing">Enter your email.</FieldError>
+  <FieldError match="typeMismatch">Enter a full email address.</FieldError>
+</Field>
+```
+
+`validationMode` sets when the field checks itself: `"onSubmit"` (the default), `"onBlur"` or `"onChange"`. After a failed submit, the field checks again on every change, so the error goes away as soon as it's fixed.
+
+### Responsive layout
+
+`orientation="horizontal"` puts the label beside the control. `"responsive"` stacks them, and puts them side by side once the closest `FieldGroup` is at least 28rem wide. Put the label and description in `FieldContent` to keep them together on one side.
+
+<ComponentPreview name="field-responsive" />
+
+### Checkbox group
+
+To give each checkbox in a [Checkbox Group](/docs/components/checkbox-group) its own label and description, wrap each one in `FieldItem`. Put the group in a `FieldSet` so the legend names it. The `Field` around it sends the checked values under one `name`.
+
+<ComponentPreview name="field-checkbox-group" />
+
+### Choice card
+
+Put a horizontal `Field` inside a `FieldLabel` to make the whole card clickable. The card gets a border, and is highlighted while its control is checked. Use `FieldTitle` for the card's heading, since a label can't hold another label.
+
+<ComponentPreview name="radio-group-choice-card" />
+
+### Other controls
+
+Controls that aren't built on Base UI, like [Native Select](/docs/components/native-select), [Tags Input](/docs/components/tags-input) and [Input OTP](/docs/components/input-otp), don't connect to the `Field` on their own. Give the control an `id` and point `FieldLabel` at it with `htmlFor`. Link the description with `aria-describedby`, and set `aria-invalid` on the control to show an error.
+
+<ComponentPreview name="native-select-field" />
+
+### Form libraries
+
+With React Hook Form, TanStack Form or another library, the library decides when a field is invalid. Pass its state to `Field` with `invalid`, `touched` and `dirty`, and its errors to `FieldError` with `errors`:
+
+```tsx
+<Field
+  name={field.name}
+  invalid={fieldState.invalid}
+  touched={fieldState.isTouched}
+  dirty={fieldState.isDirty}
+>
+  <FieldLabel>Name</FieldLabel>
+  <Input {...field} />
+  <FieldError errors={[fieldState.error]} />
+</Field>
+```
+
+`FieldError` takes any objects with a `message`. It drops repeated messages, and shows more than one as a list. See [Form](/docs/components/form#form-libraries) for a full form with each library.
+
+## API Reference
+
+### Field
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` |
+| `name` | `string` | – |
+| `validate` | `(value, formValues) => string \| string[] \| null \| Promise<…>` | – |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` |
+| `validationDebounceTime` | `number` | `0` |
+| `invalid` | `boolean` | – |
+| `touched` | `boolean` | – |
+| `dirty` | `boolean` | – |
+| `disabled` | `boolean` | `false` |
+| `actionsRef` | `RefObject<{ validate: () => void }>` | – |
+| `className` | `string \| (state) => string` | – |
+
+`validationMode` on a `Field` wins over the one on its `Form`. `validationDebounceTime` only applies with `"onChange"`. Set `invalid`, `touched` and `dirty` only when a form library tracks them; otherwise the field tracks them itself.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-orientation` | Always: `"vertical"`, `"horizontal"` or `"responsive"` |
+| `data-invalid` | The field failed validation |
+| `data-valid` | The field passed validation |
+| `data-touched` | The control has been focused and left |
+| `data-dirty` | The value has changed from its initial value |
+| `data-filled` | The control has a value |
+| `data-focused` | The control has focus |
+| `data-disabled` | The field is disabled |
+
+### FieldLabel
+
+The registry's [Label](/docs/components/label), and takes the same props. Inside a `Field`, it's linked to the field's control. Outside one, as in a choice card, link it with `htmlFor` or by wrapping the control.
+
+### FieldDescription
+
+A `<p>` with muted text. Inside a `Field`, the control lists it in `aria-describedby`. Links inside it are underlined.
+
+### FieldError
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `errors` | `Array<{ message?: string } \| undefined>` | – |
+| `match` | `boolean \| keyof ValidityState` | – |
+| `children` | `ReactNode` | The browser's message |
+| `className` | `string` | – |
+
+Inside a `Field`, it shows only while the field is invalid. With `errors`, it shows while any of them has a message. `match={true}` always shows it. Outside a `Field`, it shows whenever it has `errors` or children.
+
+### FieldSet
+
+A `<fieldset>`. Takes `disabled`, which disables every control inside, `render` and `className`.
+
+### FieldLegend
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"legend" \| "label"` | `"legend"` |
+| `className` | `string` | – |
+
+A `<legend>` that names its `FieldSet`. Use `variant="label"` for a smaller title the size of a field label, as on a checkbox or radio group.
+
+### FieldGroup
+
+A `<div>` that stacks fields with space between them. It's also the size container for `orientation="responsive"`.
+
+### FieldContent
+
+A `<div>` that stacks a label and its description, for horizontal fields.
+
+### FieldItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Wraps one checkbox or radio in a group, so the `FieldLabel` and `FieldDescription` inside it belong to that control.
+
+### FieldTitle
+
+A `<div>` styled like a label, for headings that can't be a `<label>`, like the title of a choice card.
+
+### FieldSeparator
+
+A line between fields or sections. Pass children, like "Or", to show text in the middle of it.
+
+See the [Base UI Field API](https://base-ui.com/react/components/field#api-reference) and [Fieldset API](https://base-ui.com/react/components/fieldset#api-reference) for the full reference.
+
+## Accessibility
+
+- Inside a `Field`, the label's `for`, the control's `id` and its `aria-describedby` are set for you. The error joins `aria-describedby` when it shows, and the control gets `aria-invalid`.
+- `FieldError` has `role="alert"`, so screen readers announce it as soon as it appears.
+- `FieldSet` and `FieldLegend` render a `<fieldset>` and a `<legend>`, so screen readers say the group's name when focus moves into it.
+- A disabled `Field` or `FieldSet` disables its controls, so they leave the tab order and aren't sent with the form.

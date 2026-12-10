@@ -1,0 +1,189 @@
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+```
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="outline" />}>
+    Show Dialog
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        from our servers.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+Alert Dialog is built on the [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog). Unlike [Dialog](/docs/components/dialog), a click outside doesn't close it: the user has to answer with one of its buttons or press Escape. `AlertDialogContent` renders the portal, the overlay and the popup for you.
+
+`AlertDialogCancel` and `AlertDialogAction` both close the dialog. Put your handler on the action's `onClick`. To keep the dialog open, for example while a request runs, call `event.preventBaseUIHandler()` in that handler and close it yourself by controlling `open`.
+
+## Examples
+
+### Small
+
+Set `size="sm"` on `AlertDialogContent` for a short question. The text is centered and the two buttons share the footer width.
+
+<ComponentPreview name="alert-dialog-small" />
+
+### Media
+
+Put an icon or image in `AlertDialogMedia` at the top of the header.
+
+<ComponentPreview name="alert-dialog-media" />
+
+### Small with media
+
+<ComponentPreview name="alert-dialog-small-media" />
+
+### Destructive
+
+Pass `variant="destructive"` to `AlertDialogAction` for actions that delete data. Color the media with your own classes to match.
+
+<ComponentPreview name="alert-dialog-destructive" />
+
+## API Reference
+
+### AlertDialog
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+
+### AlertDialogTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### AlertDialogContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"default" \| "sm"` | `"default"` |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+### AlertDialogHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` and passes through all of its props.
+
+### AlertDialogMedia
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>`. Icons inside it are sized to 24px unless they set their own `size-*` class.
+
+### AlertDialogFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>`. At the default size, buttons stack on small screens and sit in a row from the `sm` breakpoint. At `size="sm"`, they always share the width in two columns.
+
+### AlertDialogTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<h2>`.
+
+### AlertDialogDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<p>`.
+
+### AlertDialogAction
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Renders a [Button](/docs/components/button) that closes the dialog when clicked.
+
+### AlertDialogCancel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"outline"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Renders a [Button](/docs/components/button) that closes the dialog when clicked.
+
+### AlertDialogPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+`AlertDialogContent` already renders a portal. Use `AlertDialogPortal` only when you build your own content part.
+
+### AlertDialogOverlay
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+`AlertDialogContent` already renders an overlay.
+
+See the [Base UI Alert Dialog API](https://base-ui.com/react/components/alert-dialog#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-open` / `data-closed` | On the content and overlay, matching the open state |
+| `data-size` | On the content, set to the current `size` |
+
+## Accessibility
+
+- The popup has `role="alertdialog"`. `AlertDialogTitle` sets its `aria-labelledby` and `AlertDialogDescription` sets its `aria-describedby`, so include both.
+- Opening moves focus to the first button inside, which is `AlertDialogCancel` in the examples here, so Enter doesn't confirm by accident. Closing returns focus to the trigger.
+- Tab and Shift+Tab stay inside the dialog, and the rest of the page is hidden from screen readers while it is open.
+- Escape closes the dialog. A click outside does not.

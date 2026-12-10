@@ -1,0 +1,115 @@
+## Usage
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+} from "@/components/ui/toolbar"
+```
+
+```tsx
+<Toolbar aria-label="Editor">
+  <ToolbarButton aria-label="Undo">
+    <Undo2Icon />
+  </ToolbarButton>
+  <ToolbarButton aria-label="Redo">
+    <Redo2Icon />
+  </ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarButton>Share</ToolbarButton>
+</Toolbar>
+```
+
+Toolbar is built on the [Base UI Toolbar](https://base-ui.com/react/components/toolbar). The whole toolbar is one stop in the Tab order, and the arrow keys move between its buttons. `ToolbarButton` looks like a [Toggle](/docs/components/toggle) and takes the same `variant` and `size`.
+
+To put another component in the toolbar, pass it to `ToolbarButton`'s `render` prop, as the demo at the top of this page does with [Toggle Group](/docs/components/toggle-group) items.
+
+## Examples
+
+### Vertical
+
+Set `orientation="vertical"` to stack the buttons. Up and Down Arrow then move between them, and the separators turn horizontal.
+
+<ComponentPreview name="toolbar-vertical" />
+
+### Menu and tooltip
+
+Put a menu trigger inside a toolbar button with `render={<DropdownMenuTrigger />}`. A tooltip goes the other way round: pass the toolbar button to `TooltipTrigger`'s `render` prop.
+
+Disabled toolbar buttons stay focusable, so keyboard users can still reach them and hear why they're disabled.
+
+<ComponentPreview name="toolbar-menu" />
+
+### Input
+
+`ToolbarInput` is an [Input](/docs/components/input) that joins the toolbar's arrow-key navigation. Left and Right Arrow move the caret while there's text to move through, and leave the input at either end.
+
+<ComponentPreview name="toolbar-input" />
+
+## API Reference
+
+### Toolbar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `loopFocus` | `boolean` | `true` |
+| `disabled` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ToolbarButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `focusableWhenDisabled` | `boolean` | `true` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ToolbarGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Groups related buttons so you can disable them together.
+
+### ToolbarLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+### ToolbarInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `disabled` | `boolean` | `false` |
+| `focusableWhenDisabled` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### ToolbarSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+The separator always runs across the toolbar: vertical in a horizontal toolbar, horizontal in a vertical one.
+
+See the [Base UI Toolbar API](https://base-ui.com/react/components/toolbar#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-orientation` | Always: `"horizontal"` or `"vertical"` |
+| `data-disabled` | The toolbar, group or button is disabled |
+
+## Accessibility
+
+- The root has `role="toolbar"`. Name it with `aria-label`, such as "Formatting".
+- Tab moves focus into the toolbar and out of it again. Arrow keys move between its items, and Home and End jump to the first and last.
+- Give icon-only buttons an `aria-label`, as every example on this page does.

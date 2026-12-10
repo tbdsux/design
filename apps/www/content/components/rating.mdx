@@ -1,0 +1,44 @@
+## Usage
+
+```tsx
+import { Rating } from "@/components/ui/rating"
+```
+
+```tsx
+<Rating defaultValue={3} aria-label="Rating" />
+```
+
+Rating is built on the [Base UI Radio Group](https://base-ui.com/react/components/radio-group): each star is a radio button, so the arrow keys change the score and a `name` sends it with a form. Stars up to the score are filled. While the pointer is over the rating, they fill up to the star under it to preview the score.
+
+## Examples
+
+### Read-only
+
+Set `readOnly` to show a score people can't change, such as an average. The stars ignore the pointer, but keyboard users can still reach them and hear the score.
+
+<ComponentPreview name="rating-read-only" />
+
+## API Reference
+
+### Rating
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | – |
+| `defaultValue` | `number` | – |
+| `onValueChange` | `(value: number, eventDetails) => void` | – |
+| `max` | `number` | `5` |
+| `getItemLabel` | `(value: number) => string` | `"1 star"`, `"2 stars"`… |
+| `name` | `string` | – |
+| `readOnly` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Scores are whole numbers. To show a half star, such as 4.5, round the value or use a [Meter](/docs/components/meter).
+
+## Accessibility
+
+- The rating has `role="radiogroup"`. Name it with `aria-label` or `aria-labelledby`, as the demo at the top of this page does.
+- Each star is named "1 star", "2 stars" and so on. Pass `getItemLabel` to translate the names or describe them, such as "Poor" to "Excellent".
+- Tab moves to the checked star, or the first one, and the arrow keys move between stars and pick them.

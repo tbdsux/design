@@ -1,0 +1,84 @@
+## Usage
+
+```tsx
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@/components/ui/native-select"
+```
+
+```tsx
+<NativeSelect aria-label="Fruit">
+  <NativeSelectOption value="">Select a fruit</NativeSelectOption>
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+</NativeSelect>
+```
+
+Native Select is a styled `<select>`, with a chevron drawn over its right edge. The browser draws the list of options, so it matches the user's platform and works well on mobile. Use [Select](/docs/components/select) when you need custom styling or content in the list.
+
+## Examples
+
+### Groups
+
+Use `NativeSelectOptGroup` to sort options under headings.
+
+<ComponentPreview name="native-select-groups" />
+
+### Field
+
+Put it in a `Field` with a `FieldLabel` whose `htmlFor` matches the select's `id`. Link the description with `aria-describedby` so screen readers read it too.
+
+<ComponentPreview name="native-select-field" />
+
+### Size
+
+Native selects come in `xs`, `sm`, `default` and `lg`, the same heights as [Button](/docs/components/button).
+
+<ComponentPreview name="native-select-size" />
+
+### Disabled
+
+<ComponentPreview name="native-select-disabled" />
+
+### Invalid
+
+Set `aria-invalid` on the select to show the error style, and `data-invalid` on its `Field` to color the label. Point `aria-describedby` at the error message.
+
+<ComponentPreview name="native-select-invalid" />
+
+## API Reference
+
+### NativeSelect
+
+Renders a `<select>` inside a wrapper `<div>`, and passes all `<select>` props through.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "default" \| "lg"` | `"default"` |
+| `className` | `string` | – |
+
+`className` goes on the wrapper `<div>`, so width classes like `w-48` size the whole control. `size` replaces the native `size` attribute, so the select always shows as a dropdown.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="native-select-wrapper"` | Always, on the wrapper |
+| `data-slot="native-select"` | Always, on the `<select>` |
+| `data-size` | Always, set to the current size |
+
+### NativeSelectOption
+
+Renders an `<option>`. Takes `value`, `disabled`, `className` and the other `<option>` props.
+
+### NativeSelectOptGroup
+
+Renders an `<optgroup>`. Takes `label`, `disabled`, `className` and the other `<optgroup>` props.
+
+## Accessibility
+
+- It's a native `<select>`, so the browser and screen readers handle the keyboard and announcements.
+- Give it a name: a `<label htmlFor>` that matches its `id`, or `aria-label`.
+- The chevron has `aria-hidden` and `pointer-events-none`, so it's skipped by screen readers and clicks pass through it to the select.
+- Focus shows the same ring as [Input](/docs/components/input) (`focus-visible:ring-3`), following your `--ring` token.

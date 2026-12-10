@@ -1,0 +1,58 @@
+Skills are instructions a coding agent loads when a task needs them. shadcn publishes one for its CLI. With it installed, agents such as Claude Code, Cursor and Codex can find, add and use components from this registry.
+
+## Install the skill
+
+Run this in your project:
+
+```bash
+npx skills add shadcn/ui
+```
+
+The skill turns on in any project that has a `components.json`. If your project doesn't have one yet, follow [Get started](/docs/get-started) first.
+
+## Add the registry
+
+The agent can only use registries listed in your `components.json`. Make sure `@tbdh-design` is there:
+
+```json
+{
+  "registries": {
+    "@tbdh-design": "https://design.tbdh.dev/r/{name}.json"
+  }
+}
+```
+
+## What the agent can do
+
+With the skill and the registry in place, the agent:
+
+- Reads your project setup first: framework, Tailwind version, import aliases and the components you already have.
+- Searches and views `@tbdh-design` items before writing code, so it uses the real props instead of guessing.
+- Adds components with `npx shadcn@latest add @tbdh-design/<name>`, which also installs their dependencies.
+- Edits theme tokens in your global CSS file. See [Styling](/docs/styling).
+
+Ask in plain language and name the registry:
+
+- "Add a dialog from @tbdh-design with a form to rename a project."
+- "Build a settings page with @tbdh-design components: tabs, switches and a save button."
+- "Show me what's in the @tbdh-design registry."
+
+## Keep the agent on our components
+
+The skill also knows shadcn's default components, which share names with ours. Without a hint, an agent may add `button` from shadcn instead of `@tbdh-design/button`, or write Radix code such as `asChild`.
+
+Add a few lines to your agent instructions, such as `AGENTS.md` or `CLAUDE.md`:
+
+```md
+## UI components
+
+- Add UI components from the @tbdh-design registry: `npx shadcn@latest add @tbdh-design/<name>`. Don't add shadcn's defaults.
+- Components are built on Base UI. To render a component as another element, use the `render` prop, not `asChild`.
+- Import each part as a named export, such as `AccordionItem`. There is no `Accordion.Item`.
+- Style with theme tokens (`bg-primary`, `text-muted-foreground`), not raw colors.
+```
+
+## Learn more
+
+- [shadcn skills](https://ui.shadcn.com/docs/skills): what the skill covers.
+- [skills.sh](https://skills.sh): the `skills` CLI and the agents it supports.

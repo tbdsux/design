@@ -1,0 +1,91 @@
+## Usage
+
+```tsx
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "@/components/ui/message"
+```
+
+```tsx
+<Message align="end">
+  <MessageAvatar>
+    <Avatar>
+      <AvatarImage src="https://avatar.vercel.sh/you" alt="You" />
+      <AvatarFallback>ME</AvatarFallback>
+    </Avatar>
+  </MessageAvatar>
+  <MessageContent>
+    <MessageHeader>You</MessageHeader>
+    <Bubble>
+      <BubbleContent>Can you share the exact error?</BubbleContent>
+    </Bubble>
+    <MessageFooter>Read yesterday</MessageFooter>
+  </MessageContent>
+</Message>
+```
+
+Message lays out one turn of a conversation: who sent it, what they sent and what you can do with it. Put the content itself in a [Bubble](/docs/components/bubble), an [Attachment](/docs/components/attachment), a [Code Block](/docs/components/code-block) or plain text inside `MessageContent`.
+
+## Examples
+
+### Avatar
+
+`MessageAvatar` sits at the bottom of the message, next to its last line. With `align="end"`, the avatar and content swap sides and every part of the content lines up at the end.
+
+<ComponentPreview name="message-avatar" />
+
+### Header and footer
+
+`MessageHeader` and `MessageFooter` hold small muted text, such as a name or a read receipt. They line up with the bubble's text, or with the edge when the bubble is `ghost`.
+
+<ComponentPreview name="message-header-footer" />
+
+### Actions
+
+Put icon buttons in `MessageFooter` for copy, feedback or retry. When a message has a footer, the avatar moves up to line up with the bubble.
+
+<ComponentPreview name="message-actions" />
+
+### Group
+
+`MessageGroup` stacks consecutive messages from one sender. Leave `MessageAvatar` empty on all but one message to keep the content lined up.
+
+<ComponentPreview name="message-group" />
+
+### Attachments
+
+`MessageContent` stacks any content, such as attachments before the text.
+
+<ComponentPreview name="message-attachment" />
+
+## API Reference
+
+### Message
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `align` | `"start" \| "end"` | `"start"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="message"` | Always |
+| `data-align` | Always, `"start"` or `"end"` |
+
+### MessageAvatar, MessageContent, MessageHeader, MessageFooter, MessageGroup
+
+Each is a `<div>` that takes `className` and passes all other props through, and sets its own `data-slot`: `message-avatar`, `message-content`, `message-header`, `message-footer` or `message-group`.
+
+## Accessibility
+
+- Message renders plain `<div>`s with no role. It's layout only; give the list of messages its semantics on the container, for example with [Message Scroller](/docs/components/message-scroller).
+- Footer actions are usually icon-only. Give each one an `aria-label`.
+- Give a status that changes while the reply is written, such as "Thinking…", its own [Marker](/docs/components/marker) with `role="status"`, so it's announced.
+- An avatar next to a visible name repeats it. Use the person's name as its `alt`, or `alt=""` if the name is already in `MessageHeader`.

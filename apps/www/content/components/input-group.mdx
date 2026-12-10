@@ -1,0 +1,114 @@
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group"
+```
+
+```tsx
+<InputGroup>
+  <InputGroupInput placeholder="Search..." aria-label="Search" />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton>Search</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+Input Group puts icons, text and buttons inside the border of an input or textarea. `InputGroup` draws the border and the focus ring, so the whole group looks like one field. `InputGroupInput` and `InputGroupTextarea` are our [Input](/docs/components/input) and [Textarea](/docs/components/textarea) with their own border removed.
+
+Place each `InputGroupAddon` after the control in the markup, so the tab order reaches the control first. `align` sets where the addon shows.
+
+## Examples
+
+### Icon
+
+<ComponentPreview name="input-group-icon" />
+
+### Button
+
+Use `InputGroupButton` for actions on the value, like copy or search. It's a ghost button by default. Icon-only buttons need an `aria-label`.
+
+<ComponentPreview name="input-group-button" />
+
+### Text
+
+Wrap prefixes and suffixes, like a currency or a domain, in `InputGroupText`.
+
+<ComponentPreview name="input-group-text" />
+
+### Textarea
+
+With a textarea, use `align="block-start"` and `align="block-end"` to put addons above and below it. Add `border-b` or `border-t` to an addon to draw a divider.
+
+<ComponentPreview name="input-group-textarea" />
+
+### Spinner
+
+Put a spinning icon in an addon to show that work is in progress. A disabled control dims the whole group.
+
+<ComponentPreview name="input-group-spinner" />
+
+### Sizes
+
+Set `size` on `InputGroup` to `sm`, `default` or `lg`. Each is as tall as the [Button](/docs/components/button) of the same size. Groups with a textarea or a block addon grow to fit their content at every size.
+
+<ComponentPreview name="input-group-sizes" />
+
+## API Reference
+
+### InputGroup
+
+A `<div>` with `role="group"`. Takes `className` and the props of a `<div>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+
+### InputGroupAddon
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` |
+| `className` | `string` | – |
+
+Also takes the props of a `<div>`. Clicking the addon, outside its buttons, focuses the group's `<input>` or `<textarea>`. Your own `onClick` runs first; call `event.preventDefault()` in it to skip the focus.
+
+### InputGroupButton
+
+A [Button](/docs/components/button) sized for the group.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"ghost"` |
+| `size` | `"xs" \| "sm" \| "icon-xs" \| "icon-sm"` | `"xs"` |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+### InputGroupText
+
+A `<span>` for text and icons. Takes `className` and the props of a `<span>`.
+
+### InputGroupInput
+
+Takes all the props of an `<input>`.
+
+### InputGroupTextarea
+
+Takes all the props of a `<textarea>`.
+
+## Accessibility
+
+- Give the control a name with `aria-label` or a `<Label htmlFor>`. Addon text isn't part of the control's name, so screen readers don't read a prefix like "$" or a suffix like "USD" with it. Put units in the label when they matter.
+- Icon-only `InputGroupButton`s need an `aria-label`.
+- `InputGroupButton` defaults to `type="button"`, so it doesn't submit a surrounding form unless you set `type="submit"`.
+- The group shows the focus ring and the `aria-invalid` error style of the control inside it.

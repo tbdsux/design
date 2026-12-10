@@ -1,0 +1,233 @@
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+```
+
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New tab <MenubarShortcut>⌘T</MenubarShortcut>
+      </MenubarItem>
+      <MenubarItem>New window</MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>Print</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+Menubar is built on the [Base UI Menubar](https://base-ui.com/react/components/menubar). Each `MenubarMenu` is a [Dropdown Menu](/docs/components/dropdown-menu) inside the bar, so installing Menubar also installs Dropdown Menu. Its items, labels and submenus work the same way.
+
+Checkbox and radio items show their check mark on the left. Add `inset` to plain items in the same menu so their text lines up.
+
+Put `MenubarLabel` inside a `MenubarGroup` or `MenubarRadioGroup`. Base UI throws an error for a label outside a group.
+
+## Examples
+
+### Checkbox
+
+Use `MenubarCheckboxItem` for options the user turns on and off. Control it with `checked` and `onCheckedChange`, or use `defaultChecked`. The menu stays open when you toggle an item.
+
+<ComponentPreview name="menubar-checkbox" />
+
+### Radio
+
+Use `MenubarRadioGroup` with `MenubarRadioItem` when only one option can be picked. Control it with `value` and `onValueChange` on the group.
+
+<ComponentPreview name="menubar-radio" />
+
+### Submenu
+
+Wrap a `MenubarSubTrigger` and a `MenubarSubContent` in `MenubarSub`. The submenu opens on hover, click, or the right arrow key. Its trigger stays highlighted while it's open.
+
+<ComponentPreview name="menubar-submenu" />
+
+### Icons
+
+Put an icon before the text. Use `variant="destructive"` on an item that deletes data.
+
+<ComponentPreview name="menubar-icons" />
+
+## API Reference
+
+### Menubar
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `loopFocus` | `boolean` | `true` |
+| `modal` | `boolean` | `true` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarMenu
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `disabled` | `boolean` | `false` |
+
+### MenubarTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number \| (data) => number` | `8` |
+| `alignOffset` | `number \| (data) => number` | `-4` |
+| `className` | `string \| (state) => string` | – |
+
+The menu is at least `9rem` wide. Pass a width class such as `w-64` to change it.
+
+### MenubarGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarLabel
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+| `inset` | `boolean` | – |
+| `onClick` | `(event) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarCheckboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked, eventDetails) => void` | – |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarRadioGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+
+### MenubarRadioItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | required |
+| `closeOnClick` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string \| (state) => string` | – |
+
+### MenubarShortcut
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<span>` and passes through all of its props. It's only a label: handle the key press yourself.
+
+### MenubarSub
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `closeParentOnEsc` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+### MenubarSubTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `inset` | `boolean` | – |
+| `disabled` | `boolean` | `false` |
+| `openOnHover` | `boolean` | `true` |
+| `delay` | `number` | `100` |
+| `closeDelay` | `number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+Adds a chevron after its children.
+
+### MenubarSubContent
+
+Takes the same props as `MenubarContent`, with different defaults:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"right"` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `sideOffset` | `number \| (data) => number` | `0` |
+| `alignOffset` | `number \| (data) => number` | `-3` |
+
+### MenubarPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+`MenubarContent` already renders a portal. Use `MenubarPortal` only when you build your own content part.
+
+See the [Base UI Menubar API](https://base-ui.com/react/components/menubar#api-reference) and the [Base UI Menu API](https://base-ui.com/react/components/menu#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-orientation` | On the menubar, matching `orientation` |
+| `data-has-submenu-open` | On the menubar while one of its menus is open |
+| `data-popup-open` | On the trigger or sub trigger while its menu is open |
+| `data-highlighted` | On the item under the pointer or keyboard focus |
+| `data-disabled` | On a disabled item, trigger or sub trigger |
+| `data-checked` / `data-unchecked` | On checkbox and radio items, matching their state |
+
+## Accessibility
+
+- The bar has `role="menubar"` with `aria-orientation`. Each trigger has `role="menuitem"`, `aria-haspopup="menu"` and `aria-expanded`.
+- Only one trigger is in the tab order. The left and right arrow keys move between triggers, and move to the next or previous menu while one is open.
+- The down arrow key or Enter opens a menu and moves focus to its first item. The up and down arrow keys move between items, and the right arrow key opens a submenu.
+- Escape closes the open menu or submenu, one level at a time, and returns focus to its trigger. A focused trigger shows a focus ring.
+- Popups and items get the same roles and checked states as in [Dropdown Menu](/docs/components/dropdown-menu).

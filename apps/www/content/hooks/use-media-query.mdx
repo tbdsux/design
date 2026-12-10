@@ -1,0 +1,35 @@
+## Usage
+
+```tsx
+import { useMediaQuery } from "@/hooks/use-media-query"
+```
+
+```tsx
+const isDesktop = useMediaQuery("(min-width: 1024px)")
+const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
+```
+
+<ComponentPreview name="use-media-query-demo" />
+
+`useMediaQuery` returns whether a CSS media query matches and re-renders the component when that changes: when the window is resized, the system switches to dark mode, and so on. It's a client hook, so call it from a component with `"use client"`.
+
+[useIsMobile](/docs/hooks/use-mobile) is the same idea with one query built in.
+
+### Server rendering
+
+The server can't evaluate media queries, so the hook returns `serverValue`, `false` by default, on the server and during hydration, then the real value right after. If a layout depends on it, prefer CSS where you can, such as `lg:flex` or `motion-reduce:transition-none`, so nothing flashes. Keep the hook for behavior CSS can't express.
+
+## API Reference
+
+### useMediaQuery
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `query` | `string` | – |
+| `serverValue` | `boolean` | `false` |
+
+`query` is anything `window.matchMedia` takes, such as `(min-width: 1024px)` or `(prefers-color-scheme: dark)`.
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `matches` | `boolean` | Whether the query matches, or `serverValue` on the server |

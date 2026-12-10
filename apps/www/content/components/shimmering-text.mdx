@@ -1,0 +1,43 @@
+## Usage
+
+```tsx
+import { ShimmeringText } from "@/components/ui/shimmering-text"
+```
+
+```tsx
+<ShimmeringText>Thinking…</ShimmeringText>
+```
+
+Shimmering Text sweeps a highlight across a line of text, to show that something is still working, such as an agent's reasoning or a search. It is built on [Motion](https://motion.dev) and adapted from the loading label in the Bklit charts.
+
+## Examples
+
+### Colors
+
+Set `--color` for the text and `--shimmering-color` for the highlight from `className`. They default to the muted and the foreground colors. Use `duration` to slow the sweep down or speed it up.
+
+<ComponentPreview name="shimmering-text-colors" />
+
+### Paused
+
+Set `paused` when the work is done. The highlight finishes its sweep and the text settles on `--color`.
+
+<ComponentPreview name="shimmering-text-paused" />
+
+## API Reference
+
+### ShimmeringText
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `duration` | `number` | `1.5` |
+| `paused` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`duration` is the time in seconds for one sweep. Between sweeps it waits 40% of that. Renders a `<span>` and passes every other prop to it.
+
+## Accessibility
+
+- When the system's reduced motion setting is on, the text doesn't shimmer.
+- The animation alone doesn't tell screen readers anything. When the text replaces content that is loading, put it in an element with `role="status"`, so the change is announced.
+- In a right-to-left layout, wrapped in a [Direction](/docs/components/direction) provider, the highlight sweeps from right to left.

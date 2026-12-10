@@ -1,0 +1,76 @@
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+```
+
+```tsx
+<Badge variant="secondary">Badge</Badge>
+```
+
+Badge renders a `<span>` through Base UI's [`useRender`](https://base-ui.com/react/utils/use-render) hook. That gives it a `render` prop, so you can swap the `<span>` for a link or any other element and keep the badge styles.
+
+## Examples
+
+### Tones
+
+Set `tone` to color the badge by what it means: `info`, `success`, `warning` or `destructive`. A tone replaces the variant's colors, so use it with the default variant.
+
+<ComponentPreview name="badge-tones" />
+
+### Ghost
+
+Ghost badges have no background until you hover them. Use them for low-priority labels.
+
+<ComponentPreview name="badge-ghost" />
+
+### Link
+
+The `link` variant styles the text like a link. Render it as an `<a>` with `render`, so it is a real link.
+
+<ComponentPreview name="badge-link" />
+
+### With icon
+
+Mark the icon with `data-icon="inline-start"` or `data-icon="inline-end"`. The badge then trims its padding on that side. Icons are sized to 12px for you.
+
+<ComponentPreview name="badge-with-icon" />
+
+### With spinner
+
+Use a spinning icon to show work in progress. It takes the same `data-icon` attribute as any other icon.
+
+<ComponentPreview name="badge-with-spinner" />
+
+### As a link
+
+Pass an `<a>` to `render` to make a badge clickable. The `default`, `secondary` and `outline` variants, and every tone, add a hover style when the badge is a link.
+
+<ComponentPreview name="badge-as-link" />
+
+## API Reference
+
+### Badge
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `tone` | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<span>` props are passed through. See the [Base UI `useRender` docs](https://base-ui.com/react/utils/use-render) for how `render` merges props.
+
+`badgeVariants` is also exported. Call it with a `variant` and `tone` to get the class names for your own element.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="badge"` | Always, for styling from a parent |
+| `data-variant` | Always, set to the current variant |
+| `data-tone` | Always, set to the current tone |
+
+## Accessibility
+
+- Badge renders a `<span>` with no role, so screen readers read its text inline. Write text that makes sense on its own, and don't rely on color alone to carry meaning.
+- Give icons `aria-hidden="true"` so the badge text is what gets announced.
+- A plain badge can't receive focus. If it should do something, render it as an `<a>` or `<button>` with `render`. Focus then shows a visible ring that follows your `--ring` token.

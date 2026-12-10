@@ -1,0 +1,82 @@
+## Usage
+
+```tsx
+import {
+  Kanban,
+  KanbanCard,
+  KanbanColumn,
+  KanbanColumnContent,
+  KanbanColumnTitle,
+} from "@/components/ui/kanban"
+import { SortableHandle } from "@/components/ui/sortable"
+```
+
+```tsx
+const [columns, setColumns] = useState({
+  "To do": [{ id: "a", title: "Write the brief" }],
+  Done: [],
+})
+
+<Kanban value={columns} onValueChange={setColumns}>
+  {Object.entries(columns).map(([column, cards]) => (
+    <KanbanColumn key={column} id={column}>
+      <KanbanColumnTitle>{column}</KanbanColumnTitle>
+      <KanbanColumnContent>
+        {cards.map((card, index) => (
+          <KanbanCard key={card.id} id={card.id} index={index} label={card.title}>
+            <SortableHandle />
+            {card.title}
+          </KanbanCard>
+        ))}
+      </KanbanColumnContent>
+    </KanbanColumn>
+  ))}
+</Kanban>
+```
+
+Kanban is built on [Sortable](/docs/components/sortable). `value` is an object with one list of cards per column. Cards move within a column and between columns, and an empty column takes a card too.
+
+Cards move with the keyboard as well. Focus a handle, press Space to pick the card up, use the arrow keys to move it, left and right between columns, and press Space to drop it or Escape to put it back.
+
+The column keys are their names in the screen reader announcements, so use readable names, such as `"In progress"`. Column keys and card ids must not clash.
+
+## API Reference
+
+### Kanban
+
+A `<div>` that lays the columns out in a row and scrolls when they don't fit. Takes the props of a `<div>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Record<string, { id: string \| number }[]>` | – |
+| `onValueChange` | `(value) => void` | – |
+
+`onValueChange` runs as a card crosses into another column, so the move shows while it is dragged, and once more with the old value if the drag is canceled. Save to a server when the drag ends rather than on every call.
+
+### KanbanColumn
+
+A `<div role="group">` named by its `KanbanColumnTitle`. It is also where a card drops when the column is empty. Takes the props of a `<div>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `id` | `string` | – |
+
+`data-drop-target` is set while a card is over it.
+
+### KanbanColumnTitle
+
+The column's name, in a `<div>`.
+
+### KanbanColumnContent
+
+The `<ul>` that holds the cards.
+
+### KanbanCard
+
+A [SortableItem](/docs/components/sortable#sortableitem) in its column's group. Takes the same props, except `group`.
+
+## Accessibility
+
+- Each column is a group named by its title.
+- Screen readers hear each move with the card's `label`, its position and its column: "Picked up Export reports, position 2 of 3 in To do", "Dropped Export reports at position 1 of 2 in In progress".
+- Focus stays on the card's handle after it moves to another column.

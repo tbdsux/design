@@ -1,0 +1,154 @@
+## Usage
+
+```tsx
+"use client"
+
+import { createColumnHelper, useTable } from "@tanstack/react-table"
+
+import {
+  DataTable,
+  DataTableColumnHeader,
+  DataTablePagination,
+  DataTableViewOptions,
+  dataTableFeatures,
+  type DataTableFeatures,
+} from "@/components/ui/data-table"
+```
+
+```tsx
+type Payment = { id: string; amount: number; status: string; email: string }
+
+const columnHelper = createColumnHelper<DataTableFeatures, Payment>()
+
+const columns = columnHelper.columns([
+  columnHelper.accessor("status", { header: "Status" }),
+  columnHelper.accessor("email", {
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Email" />
+    ),
+  }),
+  columnHelper.accessor("amount", { header: "Amount" }),
+])
+
+export function PaymentsTable({ data }: { data: Payment[] }) {
+  const table = useTable({ features: dataTableFeatures, columns, data })
+
+  return (
+    <div className="flex flex-col gap-4">
+      <DataTableViewOptions table={table} />
+      <DataTable table={table} aria-label="Payments" />
+      <DataTablePagination table={table} />
+    </div>
+  )
+}
+```
+
+Data Table is a set of parts for [TanStack Table](https://tanstack.com/table) v9 (`@tanstack/react-table`), drawn with our [Table](/docs/components/table). You create the table with `useTable` and hand it to each part as `table`. TanStack keeps the sorting, filters, page and selection itself, so you don't need any `useState`.
+
+`useTable` is a hook, and column definitions hold render functions, so both must live in a file marked `"use client"`. A Server Component can load the rows and pass them to that file as `data`.
+
+`dataTableFeatures` registers what the parts use: sorting, column filtering, column visibility, pagination and row selection, with their row models. Every part is typed against it, so build your table with it. To use another TanStack feature, such as column pinning or faceting, add it to `dataTableFeatures` in your copy of `data-table.tsx`.
+
+Because pagination is registered, a table shows 10 rows per page. Add `DataTablePagination`, or set another size with `initialState: { pagination: { pageIndex: 0, pageSize: 50 } }`.
+
+## Examples
+
+### Basic
+
+Define columns with `createColumnHelper`. A string `header` is rendered as is, and `cell` receives `getValue()`, typed from the accessor.
+
+<ComponentPreview name="data-table-basic" />
+
+### Sorting
+
+Use `DataTableColumnHeader` as a column's `header`. Clicking it sorts ascending, then flips between ascending and descending, and sorting one column clears the others. The sorted column's header cell gets `aria-sort`.
+
+Strings that contain digits sort in natural order (`ava5` before `ava12`), other strings alphabetically, and numbers numerically. To sort dates, add `sortFn_datetime` to `sortFns` in `dataTableFeatures`.
+
+<ComponentPreview name="data-table-sorting" />
+
+### Filtering
+
+Bind an `Input` to a column with `getFilterValue()` and `setFilterValue()`. String columns match a case-insensitive substring. Give the input a label: a placeholder isn't one. When no row matches, `DataTable` shows a "No results." row.
+
+<ComponentPreview name="data-table-filtering" />
+
+### Pagination
+
+`DataTablePagination` shows the selected-row count, a page size select, the current page and buttons to move between pages. The first and last page buttons are hidden below the `lg` breakpoint.
+
+<ComponentPreview name="data-table-pagination" />
+
+### Column visibility
+
+`DataTableViewOptions` lists every column that has an accessor and can be hidden. Set `enableHiding: false` on a column to leave it out. Hidden columns are removed from the DOM.
+
+<ComponentPreview name="data-table-column-visibility" />
+
+### Row selection
+
+Add a display column with a `Checkbox` in its header and cells. The header checkbox is `indeterminate` when some rows are selected. In v9, `getIsSomePageRowsSelected()` is also `true` when every row is selected, so combine it with `!getIsAllPageRowsSelected()`. Selected rows get `data-state="selected"` and the selected background.
+
+<ComponentPreview name="data-table-row-selection" />
+
+### Row actions
+
+Put a `DropdownMenu` in a display column. `row.original` is the row's data, here used to copy the payment ID.
+
+<ComponentPreview name="data-table-row-actions" />
+
+## API Reference
+
+### DataTable
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `table` | `ReactTable<DataTableFeatures, TData>` | – |
+| `className` | `string` | – |
+
+Renders a bordered `<div>` around a `Table`, with a header row per header group and a body row per row on the current page. All other `<table>` props, such as `aria-label`, are passed through to the `<table>`.
+
+### DataTableColumnHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `column` | `Column<DataTableFeatures, TData, TValue>` | – |
+| `title` | `string` | – |
+| `className` | `string` | – |
+
+Renders a ghost [Button](/docs/components/button) showing `title` and an arrow for the sort direction. When the column can't sort, it renders `title` in a `<div>` instead.
+
+### DataTablePagination
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `table` | `ReactTable<DataTableFeatures, TData>` | – |
+
+Page sizes are 10, 20, 30, 40 and 50. The page reads `table.state`, so create the table without a selector (the second argument to `useTable`).
+
+### DataTableViewOptions
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `table` | `ReactTable<DataTableFeatures, TData>` | – |
+
+Renders an outline "View" button that opens a [Dropdown Menu](/docs/components/dropdown-menu) of checkbox items, one per column, labelled with the column's `id`. The button has `ms-auto`, so it moves to the end of a flex row.
+
+### dataTableFeatures
+
+The features object to pass to `useTable`, and `DataTableFeatures`, its type, for `createColumnHelper`.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="data-table"` | Always, on the `<div>` around the table. `DataTableColumnHeader` and `DataTablePagination` use `data-table-column-header` and `data-table-pagination` |
+| `data-state="selected"` | On a body row, when it is selected |
+| `data-disabled` | On a pagination button, when there is no page in that direction |
+
+## Accessibility
+
+- `DataTable` renders native table elements. Name the table with `aria-label` or `aria-labelledby`.
+- The header cell of the sorted column gets `aria-sort="ascending"` or `aria-sort="descending"`. `DataTableColumnHeader` is a native `<button>` named by its title, and its arrow is hidden from screen readers.
+- The pagination buttons are named "Go to first page", "Go to previous page", "Go to next page" and "Go to last page". At either end they get `aria-disabled` and stay focusable, so keyboard focus isn't lost when one disables.
+- "Page 1 of 3" is a polite live region, so screen readers announce the new page. The page size select is labelled "Rows per page".
+- The "View" menu uses checkbox items, which announce whether each column is shown, and it stays open while you toggle them.
+- Give each row's checkbox and actions button a name that includes the row, such as `aria-label="Select ken99@example.com"`, so screen reader users can tell them apart.

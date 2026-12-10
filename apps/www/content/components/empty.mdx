@@ -1,0 +1,102 @@
+## Usage
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <FolderIcon />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create a project to get started.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Create project</Button>
+  </EmptyContent>
+</Empty>
+```
+
+Empty is a set of plain `<div>` elements, with no Base UI part. `EmptyHeader` holds the media, title and description. `EmptyContent` holds the actions.
+
+## Examples
+
+### Avatar
+
+Put an `Avatar` in `EmptyMedia` with the default variant, when the empty state is about a person.
+
+<ComponentPreview name="empty-avatar" />
+
+### Avatar group
+
+<ComponentPreview name="empty-avatar-group" />
+
+### In a card
+
+Empty fills the width of its container, so it fits inside a card's content.
+
+<ComponentPreview name="empty-card" />
+
+### Background
+
+Empty has no background prop. Add a `bg-*` class to fill it. Add `border` for a dashed outline, as in the demo above.
+
+<ComponentPreview name="empty-background" />
+
+## API Reference
+
+### Empty
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### EmptyHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### EmptyMedia
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "icon"` | `"default"` |
+| `className` | `string` | – |
+
+`icon` puts the icon on a small muted tile. `default` adds no background, for avatars and images.
+
+### EmptyTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### EmptyDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### EmptyContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Every part renders a `<div>` and passes all other `<div>` props through.
+
+## Accessibility
+
+- `EmptyTitle` is a `<div>`, not a heading. If the empty state is its own section, put a heading inside it, such as `<EmptyTitle><h2>No projects yet</h2></EmptyTitle>`.
+- Give icons in `EmptyMedia` `aria-hidden="true"` so screen readers skip them.
+- Empty has no live region. If it replaces content after an action, such as a search with no results, wrap it in an element with `role="status"` so screen readers announce it.

@@ -1,0 +1,99 @@
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+  <CollapsibleContent>
+    Yes. Free to use for personal and commercial projects.
+  </CollapsibleContent>
+</Collapsible>
+```
+
+Collapsible is built on the [Base UI Collapsible](https://base-ui.com/react/components/collapsible). It has no styles of its own, so style the trigger with the `render` prop, as in `render={<Button variant="ghost" />}`.
+
+## Examples
+
+### Basic
+
+The trigger sets `data-panel-open` while the panel is open. Inside a `Button`, rotate an icon with `group-data-panel-open/button:rotate-180`.
+
+<ComponentPreview name="collapsible-basic" />
+
+### Settings panel
+
+The content can sit anywhere inside `Collapsible`, here as the second row of a grid.
+
+<ComponentPreview name="collapsible-settings" />
+
+### File tree
+
+Nest collapsibles to build a tree of folders.
+
+<ComponentPreview name="collapsible-file-tree" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` when other parts of the page need to open or close the panel.
+
+```tsx
+const [open, setOpen] = React.useState(false)
+
+<Collapsible open={open} onOpenChange={setOpen}>
+  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+  <CollapsibleContent>Content</CollapsibleContent>
+</Collapsible>
+```
+
+## API Reference
+
+### Collapsible
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### CollapsibleTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### CollapsibleContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `hiddenUntilFound` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+A closed panel is removed from the DOM. Set `keepMounted` to keep it, or `hiddenUntilFound` to keep it hidden with `hidden="until-found"`, so the browser's find-in-page can reach the text and open the panel.
+
+See the [Base UI Collapsible API](https://base-ui.com/react/components/collapsible#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-open` | On the root and content while open |
+| `data-closed` | On the root while closed |
+| `data-panel-open` | On the trigger while the content is open |
+| `data-starting-style` | On the content as it starts to open |
+| `data-ending-style` | On the content as it closes |
+
+## Accessibility
+
+- The trigger is a native `<button>` with `aria-expanded`. While the panel is open, `aria-controls` points at it.
+- Enter and Space toggle the panel.
+- Give icon-only triggers a name, with `sr-only` text or an `aria-label`.

@@ -1,0 +1,108 @@
+## Usage
+
+```tsx
+import { useForm } from "@tanstack/react-form"
+import { z } from "zod"
+
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+const formSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters."),
+})
+
+const form = useForm({
+  defaultValues: { name: "" },
+  validators: { onSubmit: formSchema },
+  onSubmit: ({ value }) => save(value),
+})
+
+<form
+  onSubmit={(event) => {
+    event.preventDefault()
+    form.handleSubmit()
+  }}
+  noValidate
+>
+  <form.Field name="name">
+    {(field) => (
+      <Field
+        name={field.name}
+        invalid={field.state.meta.isTouched && !field.state.meta.isValid}
+        touched={field.state.meta.isTouched}
+        dirty={field.state.meta.isDirty}
+      >
+        <FieldLabel>Name</FieldLabel>
+        <Input
+          name={field.name}
+          value={field.state.value}
+          onBlur={field.handleBlur}
+          onChange={(event) => field.handleChange(event.target.value)}
+        />
+        <FieldError errors={field.state.meta.errors} />
+      </Field>
+    )}
+  </form.Field>
+</form>
+```
+
+This block is a profile form built with [TanStack Form](https://tanstack.com/form/latest) and validated with [Zod](https://zod.dev). TanStack Form keeps the values and errors, with types inferred from `defaultValues`, and the registry's [Field](/docs/components/field) components show them.
+
+- **Schema.** Zod schemas follow [Standard Schema](https://standardschema.dev), so TanStack Form takes one in `validators` directly, with no adapter. Its errors already have a `message`, so `field.state.meta.errors` goes straight to `FieldError`.
+- **Fields.** [`form.Field`](https://tanstack.com/form/latest/docs/framework/react/guides/basic-concepts) gives a render function the field's value, handlers and `meta`. The block marks a field invalid only once it has been touched, so errors don't show before the person reaches it.
+- **Submitting.** The block uses a plain `<form>` with `noValidate`, stops the browser's submit and calls `form.handleSubmit()`. TanStack Form runs the schema, and calls `onSubmit` with the values only when it passes.
+
+### Controls
+
+Text inputs take `value`, `onChange` and `onBlur`. The Base UI controls take the value and `field.handleChange` directly:
+
+```tsx
+// Select: the value, and the blur on its trigger.
+<Select value={field.state.value} onValueChange={(value) => field.handleChange(value ?? "")}>
+  <SelectTrigger onBlur={field.handleBlur}>…</SelectTrigger>
+</Select>
+
+// Checkbox and Switch
+<Checkbox
+  checked={field.state.value}
+  onCheckedChange={(checked) => field.handleChange(checked)}
+  onBlur={field.handleBlur}
+/>
+```
+
+### Validation mode
+
+`validators` takes a schema or function per event. Use `onChange` or `onBlur` instead of `onSubmit` to check fields sooner, or put validators on a single `form.Field`. See [Validation](https://tanstack.com/form/latest/docs/framework/react/guides/validation).
+
+```tsx
+useForm({ defaultValues, validators: { onBlur: formSchema } })
+```
+
+## API Reference
+
+The block uses these from TanStack Form:
+
+| API | Used for |
+| --- | --- |
+| [`useForm`](https://tanstack.com/form/latest/docs/framework/react/reference/functions/useForm) | Creates the form, with `defaultValues`, `validators` and `onSubmit` |
+| `form.Field` | Renders one field, with its state in `field.state` |
+| `form.handleSubmit` | Validates, then calls `onSubmit` |
+| `field.handleChange`, `field.handleBlur` | Update the value and mark the field touched |
+| `field.state.meta` | `isTouched`, `isDirty`, `isValid` and `errors` |
+
+See [Field](/docs/components/field#api-reference) for the registry components.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [TanStack Form](https://tanstack.com/form/latest) ([GitHub](https://github.com/TanStack/form)) | Form state, validation and submit |
+| [Zod](https://zod.dev) | The schema and its error messages |
+
+## Accessibility
+
+- `Field` links each label, control and error, and marks an invalid control with `aria-invalid`. See [Field](/docs/components/field#accessibility).
+- The block doesn't move focus after a failed submit. To do so, focus the first invalid field from `onSubmitInvalid` in `useForm`.
+- The result appears in a `role="status"` region, so screen readers announce it.

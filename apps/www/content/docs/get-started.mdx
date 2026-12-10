@@ -1,0 +1,95 @@
+## Requirements
+
+- A React 19 project, such as Next.js, Vite or React Router.
+- Tailwind CSS v4.
+- A `components.json` file from the shadcn CLI. If you don't have one, the next step creates it.
+
+## Set up shadcn
+
+Skip this if your project already has a `components.json`.
+
+```bash
+npx shadcn@latest init --base base
+```
+
+`--base base` picks Base UI as the component library. The command writes `components.json`, adds the theme variables to your global CSS file, and installs the shared packages.
+
+Components use the icon library set as `iconLibrary` in `components.json`: `lucide`, `tabler`, `hugeicons`, `phosphor` or `remixicon`. Set it before you add components, and install that library's package if you change it later.
+
+## Add the registry
+
+Point the `@tbdh-design` namespace at this registry:
+
+```bash
+npx shadcn@latest registry add @tbdh-design=https://design.tbdh.dev/r/{name}.json
+```
+
+Or add it to `components.json` yourself:
+
+```json
+{
+  "registries": {
+    "@tbdh-design": "https://design.tbdh.dev/r/{name}.json"
+  }
+}
+```
+
+## Add the theme
+
+Optional. To get our colors, shadows, easing and density modes instead of shadcn's defaults:
+
+```bash
+npx shadcn@latest add @tbdh-design/theme
+```
+
+This overwrites the values of the theme tokens already in your global CSS file. See [Styling](/docs/styling) for what it changes.
+
+## Add a component
+
+```bash
+npx shadcn@latest add @tbdh-design/button
+```
+
+Add several at once by listing them: `npx shadcn@latest add @tbdh-design/card @tbdh-design/badge`.
+
+The CLI writes the component to your `ui` folder, installs its npm packages, and adds any other `@tbdh-design` components it uses.
+
+## Use it
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return <Button variant="outline">Save changes</Button>
+}
+```
+
+The import path follows the `ui` alias in your `components.json`.
+
+## Find components
+
+List everything in the registry, or search it:
+
+```bash
+npx shadcn@latest search @tbdh-design
+```
+
+```bash
+npx shadcn@latest search @tbdh-design --query menu
+```
+
+Or browse the sidebar. Each component page has the install command and examples.
+
+## Update a component
+
+Your copy doesn't change when the registry does. To see what changed before you take an update, compare your file with the latest version:
+
+```bash
+npx shadcn@latest add @tbdh-design/button --diff
+```
+
+To replace your copy with the latest version, add it again with `--overwrite`. This discards any edits you made to that file.
+
+```bash
+npx shadcn@latest add @tbdh-design/button --overwrite
+```

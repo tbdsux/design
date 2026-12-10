@@ -1,0 +1,118 @@
+## Usage
+
+```tsx
+import { getFormProps, getInputProps, useForm } from "@conform-to/react"
+import { getZodConstraint, parseWithZod } from "@conform-to/zod/v4"
+import { z } from "zod"
+
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+const formSchema = z.object({
+  name: z
+    .string({ error: "Name must be at least 2 characters." })
+    .min(2, "Name must be at least 2 characters."),
+})
+
+const [form, fields] = useForm({
+  constraint: getZodConstraint(formSchema),
+  shouldValidate: "onBlur",
+  shouldRevalidate: "onInput",
+  onValidate({ formData }) {
+    return parseWithZod(formData, { schema: formSchema })
+  },
+})
+
+<form {...getFormProps(form)}>
+  <Field invalid={!fields.name.valid}>
+    <FieldLabel htmlFor={fields.name.id}>Name</FieldLabel>
+    <Input {...getInputProps(fields.name, { type: "text" })} />
+    <FieldError
+      id={fields.name.errorId}
+      errors={fields.name.errors?.map((message) => ({ message }))}
+    />
+  </Field>
+</form>
+```
+
+This block is a profile form built with [Conform](https://conform.guide) and validated with [Zod](https://zod.dev). Conform works on the native form and its `FormData`, so the same schema can run in the browser and in a server function, and the form still submits before the page has loaded its JavaScript.
+
+- **Schema.** [`parseWithZod`](https://conform.guide/api/zod/parseWithZod) reads the `FormData` and runs the schema. Empty fields arrive as `undefined`, which is why each `z.string()` has its own error message, and a checked box arrives as `"on"`, which it turns into `true`. Import from `@conform-to/zod/v4` for Zod 4.
+- **Constraints.** [`getZodConstraint`](https://conform.guide/api/zod/getZodConstraint) turns the schema into HTML attributes such as `required` and `minLength`.
+- **Fields.** [`getInputProps`](https://conform.guide/api/react/getInputProps) and `getTextareaProps` give each control its `name`, `id`, constraints and `aria-*` attributes. Give `FieldLabel` the field's `id` and `FieldError` its `errorId`, so the control's `aria-describedby` points at the error. Conform's errors are strings, so map them to `{ message }` for `FieldError`.
+- **Validation.** `shouldValidate: "onBlur"` checks a field when focus leaves it, and `shouldRevalidate: "onInput"` checks it again on every keystroke once it has an error.
+
+### Controls
+
+Select, Checkbox and Switch are Base UI controls, not native inputs. [`useInputControl`](https://conform.guide/integration/ui-libraries) drives each one and keeps a hidden input in the form, so its value is still in the `FormData`:
+
+```tsx
+const role = useInputControl(fields.role)
+const terms = useInputControl(fields.terms)
+
+<Select value={role.value ?? null} onValueChange={(value) => role.change(value ?? "")}>
+  <SelectTrigger id={fields.role.id} onBlur={role.blur}>…</SelectTrigger>
+</Select>
+
+// Checkboxes post "on" when checked, like a native checkbox.
+<Checkbox
+  id={fields.terms.id}
+  checked={terms.value === "on"}
+  onCheckedChange={(checked) => terms.change(checked ? "on" : "")}
+  onBlur={terms.blur}
+/>
+```
+
+### Server functions
+
+The block validates in the browser only. To validate on the server as well, parse the same schema in a server function and return `submission.reply()`. Pass the result back to `useForm` as `lastResult`, and Conform shows its errors on each field:
+
+```tsx
+"use server"
+
+export async function saveProfile(prevState: unknown, formData: FormData) {
+  const submission = parseWithZod(formData, { schema: formSchema })
+  if (submission.status !== "success") return submission.reply()
+  // Save submission.value…
+}
+```
+
+```tsx
+const [lastResult, action] = useActionState(saveProfile, undefined)
+const [form, fields] = useForm({ lastResult, /* … */ })
+
+<form {...getFormProps(form)} action={action}>
+```
+
+See [Next.js](https://conform.guide/integration/nextjs) in the Conform docs.
+
+## API Reference
+
+The block uses these from Conform:
+
+| API | Used for |
+| --- | --- |
+| [`useForm`](https://conform.guide/api/react/useForm) | Creates the form and each field's metadata |
+| [`getFormProps`](https://conform.guide/api/react/getFormProps) | The `<form>`'s `id`, `onSubmit` and `noValidate` |
+| [`getInputProps`](https://conform.guide/api/react/getInputProps), [`getTextareaProps`](https://conform.guide/api/react/getTextareaProps) | Each native control's attributes |
+| [`useInputControl`](https://conform.guide/api/react/useInputControl) | Drives a control that isn't a native input |
+| [`parseWithZod`](https://conform.guide/api/zod/parseWithZod) | Parses `FormData` with the schema |
+| [`getZodConstraint`](https://conform.guide/api/zod/getZodConstraint) | HTML constraints from the schema |
+
+See [Field](/docs/components/field#api-reference) for the registry components.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [Conform](https://conform.guide) ([GitHub](https://github.com/edmundhung/conform)) | Form state and validation, from `@conform-to/react` |
+| [@conform-to/zod](https://conform.guide/api/zod/parseWithZod) | Parses `FormData` with Zod |
+| [Zod](https://zod.dev) | The schema and its error messages |
+
+## Accessibility
+
+- `getInputProps` sets `aria-invalid` and `aria-describedby` on each control, and `Field` marks the field invalid.
+- After a failed submit, Conform moves focus to the first invalid field.
+- The result appears in a `role="status"` region, so screen readers announce it.

@@ -1,0 +1,99 @@
+## Usage
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+```
+
+```tsx
+<ToggleGroup aria-label="Alignment">
+  <ToggleGroupItem value="a">A</ToggleGroupItem>
+  <ToggleGroupItem value="b">B</ToggleGroupItem>
+  <ToggleGroupItem value="c">C</ToggleGroupItem>
+</ToggleGroup>
+```
+
+Toggle Group is built on the [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group). Each `ToggleGroupItem` is a [Toggle](/docs/components/toggle) with a `value`. By default only one item can be pressed at a time. Set `multiple` to let several be pressed. The value is always an array of the pressed items' values.
+
+## Examples
+
+### Outline
+
+Set `variant="outline"` on the group. Every item takes the group's `variant` and `size`.
+
+<ComponentPreview name="toggle-group-outline" />
+
+### Size
+
+Groups come in `xs`, `sm`, `default` and `lg`, the same heights as [Button](/docs/components/button).
+
+<ComponentPreview name="toggle-group-size" />
+
+### Spacing
+
+Items have a gap of `2` (`0.5rem`) by default. `spacing` takes any step of the spacing scale. Set `spacing={0}` to join the items into one connected control.
+
+<ComponentPreview name="toggle-group-spacing" />
+
+### Vertical
+
+Set `orientation="vertical"` to stack the items. Up and Down arrows then move between them.
+
+<ComponentPreview name="toggle-group-vertical" />
+
+### Disabled
+
+`disabled` on the group disables every item.
+
+<ComponentPreview name="toggle-group-disabled" />
+
+### Custom
+
+Pass `value` and `onValueChange` to own the state. Without `multiple`, pressing the current item unpresses it and the value becomes `[]`, so ignore that if one item must stay pressed. To label the group with visible text, give the label an `id` and point the group's `aria-labelledby` at it.
+
+<ComponentPreview name="toggle-group-custom" />
+
+## API Reference
+
+### ToggleGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` |
+| `size` | `"xs" \| "sm" \| "default" \| "lg"` | `"default"` |
+| `spacing` | `number` | `2` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `value` | `string[]` | – |
+| `defaultValue` | `string[]` | – |
+| `onValueChange` | `(value: string[], eventDetails) => void` | – |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `loopFocus` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Toggle Group API](https://base-ui.com/react/components/toggle-group#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="toggle-group"` | Always, for styling from a parent |
+| `data-orientation` | Always, set to `"horizontal"` or `"vertical"` |
+| `data-spacing` | Always, set to the `spacing` value |
+| `data-multiple` | `multiple` is set |
+| `data-disabled` | The group is disabled |
+
+### ToggleGroupItem
+
+Takes the [Toggle](/docs/components/toggle#api-reference) props. `value` identifies the item in the group's value. `variant` and `size` apply only when the group doesn't set them.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="toggle-group-item"` | Always, for styling from a parent |
+| `data-pressed` | The item is pressed |
+| `data-disabled` | The item or its group is disabled |
+
+## Accessibility
+
+- The group has `role="group"`. Name it with `aria-label`, or `aria-labelledby` pointing at a visible label.
+- Each item is a native `<button>` with `aria-pressed`.
+- Tab moves focus into the group and out of it as one stop. Arrow keys move between items, following `orientation`, and wrap around unless `loopFocus` is `false`. Enter and Space press the focused item.
+- Give icon-only items an `aria-label`.
+- A disabled item gets the native `disabled` attribute and arrow keys skip it.

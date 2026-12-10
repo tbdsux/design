@@ -1,0 +1,89 @@
+## Usage
+
+```tsx
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
+```
+
+```tsx
+<Marker>
+  <MarkerIcon>
+    <GitBranchIcon />
+  </MarkerIcon>
+  <MarkerContent>Switched to a new branch</MarkerContent>
+</Marker>
+```
+
+Use a marker for a short note in a conversation that isn't a message: a status, a date, an event or a step an agent took.
+
+## Examples
+
+### Variants
+
+`default` is an inline note. `separator` centers the label between two lines, for dates or section breaks. `border` keeps the inline layout and adds a line under the row.
+
+<ComponentPreview name="marker-variants" />
+
+### Status
+
+For work in progress, set `role="status"` so screen readers announce changes, and show a [Spinner](/docs/components/spinner) in `MarkerIcon`.
+
+<ComponentPreview name="marker-status" />
+
+### Shimmer
+
+Add the `shimmer` class to `MarkerContent` to animate text that is still streaming. `shimmer` is a utility from `shadcn/tailwind.css`, which your `globals.css` imports when it was set up by the shadcn CLI.
+
+<ComponentPreview name="marker-shimmer" />
+
+### Separator
+
+<ComponentPreview name="marker-separator" />
+
+### Border
+
+<ComponentPreview name="marker-border" />
+
+### With icon
+
+`MarkerIcon` sits before the content. Add `flex-col` to the marker to stack the icon above it.
+
+<ComponentPreview name="marker-icon" />
+
+### Links and buttons
+
+Pass an `<a>` or a `<button>` to `render` to make the marker interactive. Links get an underline and darken on hover.
+
+<ComponentPreview name="marker-link-button" />
+
+## API Reference
+
+### Marker
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "separator" \| "border"` | `"default"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | `<div />` |
+| `className` | `string` | – |
+
+All other props are passed to the rendered element.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="marker"` | Always |
+| `data-variant` | Always, set to the variant |
+
+### MarkerIcon
+
+A `<span>` for the icon, with `aria-hidden="true"`. Icons inside it are `size-4` unless you set a size. Sets `data-slot="marker-icon"`.
+
+### MarkerContent
+
+A `<span>` for the text. Sets `data-slot="marker-content"`.
+
+`markerVariants` is exported too, for styling another element like a marker.
+
+## Accessibility
+
+- Marker renders a plain `<div>`. Add `role="status"` to a marker whose text changes while work runs, so the change is announced.
+- `MarkerIcon` has `aria-hidden="true"`, so an icon or spinner inside it is never announced. Put the meaning in `MarkerContent`.
+- For an action, render a real `<a>` or `<button>` with `render`. Its text is its accessible name. Pass `type="button"` to a button.

@@ -1,0 +1,83 @@
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label>
+  <Checkbox />
+  Accept terms and conditions
+</Label>
+```
+
+Checkbox is built on the [Base UI Checkbox](https://base-ui.com/react/components/checkbox). It renders a `<span role="checkbox">` and a hidden native `<input type="checkbox">` beside it, so `name` and `value` work in forms.
+
+## Examples
+
+### Controlled
+
+Pass `checked` and `onCheckedChange` when you need the value in state. For an uncontrolled checkbox, use `defaultChecked` instead.
+
+<ComponentPreview name="checkbox-controlled" />
+
+### With description
+
+Put an `id` on the checkbox and point the label at it with `htmlFor`. Link the helper text with `aria-describedby`, so screen readers read it after the label.
+
+<ComponentPreview name="checkbox-description" />
+
+### Invalid
+
+Set `aria-invalid` to show the error style. Link the error message with `aria-describedby`.
+
+<ComponentPreview name="checkbox-invalid" />
+
+### Group
+
+Wrap related checkboxes in a `<fieldset>` with a `<legend>`, so screen readers announce the group name. Each checked box submits its `name` and `value` with the form. To read the checked values as one array, or to add a "select all" box, use [Checkbox Group](/docs/components/checkbox-group).
+
+<ComponentPreview name="checkbox-group" />
+
+### Indeterminate
+
+Set `indeterminate` when some, but not all, of a group's boxes are checked, as on a "select all" box. The checkbox shows a dash, and screen readers hear it as partly checked.
+
+<ComponentPreview name="checkbox-indeterminate" />
+
+## API Reference
+
+### Checkbox
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | – |
+| `indeterminate` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | – |
+| `value` | `string` | – |
+| `id` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Checkbox API](https://base-ui.com/react/components/checkbox#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="checkbox"` | Always, for styling from a parent |
+| `data-checked` | The checkbox is checked |
+| `data-unchecked` | The checkbox is not checked |
+| `data-indeterminate` | The checkbox is indeterminate |
+| `data-disabled` | The checkbox is disabled |
+
+## Accessibility
+
+- Renders `role="checkbox"` with `aria-checked`. Space toggles it. Enter doesn't toggle it; it submits the parent form instead.
+- Give every checkbox a label. Wrap it in `<Label>`, or set `id` on the checkbox and `htmlFor` on the label. Base UI links the label with `aria-labelledby`, and clicking the label toggles the checkbox.
+- A disabled checkbox gets `aria-disabled="true"` and leaves the tab order.
+- Focus shows a visible ring (`focus-visible:ring-3`) that follows your `--ring` token.

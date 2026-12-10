@@ -1,0 +1,100 @@
+## Usage
+
+```tsx
+import { areaY, defineChart, lineY } from "@tanstack/charts"
+import { Chart } from "@tanstack/charts/react"
+import { scaleLinear } from "@tanstack/charts/scales/linear"
+import { scalePoint } from "@tanstack/charts/scales/point"
+import { tooltip } from "@tanstack/charts/tooltip"
+```
+
+```tsx
+const chart = defineChart({
+  marks: [
+    areaY(chartData, { x: "month", y: "desktop", fillOpacity: 0.4 }),
+    lineY(chartData, { x: "month", y: "desktop", strokeWidth: 2 }),
+  ],
+  scales: {
+    x: { scale: () => scalePoint<string>().padding(0.1) },
+    y: { scale: scaleLinear, nice: true, grid: true, axis: false },
+  },
+  focus: "group-x",
+  tooltip: { use: tooltip },
+})
+
+<Chart definition={chart} aspectRatio={16 / 9} ariaLabel="Desktop visitors by month" />
+```
+
+This block uses [TanStack Charts](https://tanstack.com/charts/latest), a framework-agnostic chart library with a small React adapter. It doesn't use the registry's [Chart](/docs/components/chart) component. You describe the whole chart in one object with `defineChart`, and `Chart` from `@tanstack/charts/react` draws it as SVG.
+
+A definition has three parts:
+
+- **Marks** draw the data. `areaY` fills the area under each point and `lineY` draws the line on top. Each takes the rows and maps their keys to channels: `x: "month"`, `y: "desktop"`.
+- **Scales** turn values into positions, and draw the axes and grid. Each scale is a separate import, so only the ones you use are bundled. `scalePoint` spaces the months evenly, and `scaleLinear` maps the visitor counts.
+- **Interaction**. `focus: "group-x"` focuses every point at the hovered month, and the `tooltip` extension shows them.
+
+See [Chart definitions](https://tanstack.com/charts/latest/docs/concepts/chart-definitions) and [Marks and layering](https://tanstack.com/charts/latest/docs/concepts/marks-and-layering) for every option.
+
+### Where to define the chart
+
+The block builds the definition once, outside the component, because it uses only static data. When the definition reads props or state, build it in `useMemo` so the chart isn't rebuilt on every render:
+
+```tsx
+"use client"
+
+export function VisitorsChart({ rows }: { rows: Row[] }) {
+  const chart = useMemo(
+    () => defineChart({ marks: [lineY(rows, { x: "month", y: "desktop" })], scales }),
+    [rows]
+  )
+
+  return <Chart definition={chart} ariaLabel="Desktop visitors by month" />
+}
+```
+
+A definition holds functions and scales, so it can't be passed from a Server Component. Pass the data from the server and call `defineChart` in a client component. The chart is still rendered to SVG on the server at `initialWidth`, then resized once it's measured.
+
+### Theming
+
+TanStack Charts paints with `currentColor` and its own `--ts-chart-*` variables. The block maps them to the theme's tokens on the wrapper, so the chart follows light and dark mode:
+
+| Variable | Set to |
+| --- | --- |
+| `--ts-chart-1` | `var(--chart-2)`, the first series' color |
+| `--ts-chart-tooltip-background` | `var(--popover)` |
+| `--ts-chart-tooltip-color` | `var(--popover-foreground)` |
+| `--ts-chart-tooltip-border` | `1px solid var(--border)` |
+| `--ts-chart-tooltip-border-radius` | `var(--radius)` |
+
+Set `--ts-chart-2` to `--ts-chart-6` for more series. Axis labels use the wrapper's `text-muted-foreground`. See [Themes and styling](https://tanstack.com/charts/latest/docs/guides/themes-and-styling).
+
+## API Reference
+
+### Chart
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `definition` | `ChartDefinition` | – |
+| `ariaLabel` | `string` | – |
+| `ariaDescription` | `string` | – |
+| `aspectRatio` | `number` | – |
+| `height` | `number` | `320` without `aspectRatio` |
+| `width` | `number` | Fills its container |
+| `initialWidth` | `number` | `640` |
+| `onFocusChange` | `(point: ChartPoint \| null) => void` | – |
+| `onSelect` | `(point: ChartPoint \| null) => void` | – |
+| `className` | `string` | – |
+
+`definition` and `ariaLabel` are required. Give the chart a `height` or an `aspectRatio`. See the [React adapter reference](https://tanstack.com/charts/latest/docs/framework/react/adapter) for every prop.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [TanStack Charts](https://tanstack.com/charts/latest) ([GitHub](https://github.com/TanStack/charts)) | Marks, scales, tooltip and the React `Chart` component |
+
+## Accessibility
+
+- `ariaLabel` is required. It names the SVG, which has an image role. Add `ariaDescription` for context that isn't shown next to the chart.
+- The chart can be reached with Tab. The arrow keys move the focus from point to point, and Home and End jump to the first and last, with the tooltip following.
+- Show the exact values in text or a table as well when they matter. See [Accessibility](https://tanstack.com/charts/latest/docs/guides/accessibility).

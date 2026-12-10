@@ -1,0 +1,132 @@
+## Usage
+
+```tsx
+import {
+  OTPField,
+  OTPFieldGroup,
+  OTPFieldSeparator,
+  OTPFieldSlot,
+} from "@/components/ui/otp-field"
+```
+
+```tsx
+<label htmlFor="otp">One-time password</label>
+<OTPField id="otp" length={6}>
+  <OTPFieldGroup>
+    <OTPFieldSlot />
+    <OTPFieldSlot />
+    <OTPFieldSlot />
+  </OTPFieldGroup>
+  <OTPFieldSeparator />
+  <OTPFieldGroup>
+    <OTPFieldSlot />
+    <OTPFieldSlot />
+    <OTPFieldSlot />
+  </OTPFieldGroup>
+</OTPField>
+```
+
+OTP Field is built on the [Base UI OTP Field](https://base-ui.com/react/components/otp-field). Each slot is its own `<input>`. Typing moves focus to the next slot, and pasting a code into a slot fills it and the slots after it. Render one `OTPFieldSlot` for each character, as many as `length`. Slots are counted in order, so they take no `index`.
+
+This registry has two OTP inputs that look the same. Pick OTP Field for no extra dependency and the same API as the other Base UI components here, including [Field](/docs/components/field). Pick [Input OTP](/docs/components/input-otp) for the input-otp package's paste and autofill handling: one real input holds the whole code, so paste, selection and password managers behave as in a plain text field.
+
+## Examples
+
+### Separator
+
+Put an `OTPFieldSeparator` between groups to split the code visually.
+
+<ComponentPreview name="otp-field-separator" />
+
+### Disabled
+
+Set `disabled` on `OTPField`, or on the `Field` around it.
+
+<ComponentPreview name="otp-field-disabled" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to own the state. `onValueChange` receives the whole code as a string. Use `onValueComplete` to act when every slot is filled.
+
+<ComponentPreview name="otp-field-controlled" />
+
+### Invalid
+
+Inside a `Field` with `invalid`, every slot gets `aria-invalid` and the error style, and `FieldError` is linked with `aria-describedby`. Without a `Field`, put `aria-invalid` on each `OTPFieldSlot`.
+
+<ComponentPreview name="otp-field-invalid" />
+
+### Validation type
+
+`validationType` decides which characters a slot accepts: `"numeric"` (the default), `"alpha"`, `"alphanumeric"` or `"none"`. It also picks the keyboard on phones. Other characters are dropped, so a code pasted as `123-456` fills as `123456`. `normalizeValue` runs after that, here to turn letters uppercase.
+
+`normalizeValue` is a function, so pass it from a Client Component (`"use client"`).
+
+<ComponentPreview name="otp-field-alphanumeric" />
+
+### Four digits
+
+A common pattern for PIN codes: `length={4}`, with `mask` to hide each digit once it's typed.
+
+<ComponentPreview name="otp-field-four-digits" />
+
+### Form
+
+Set `name` and the code submits with the form like any text input. `required` stops an empty submit. Add `autoSubmit` to submit the form as soon as the last slot is filled.
+
+<ComponentPreview name="otp-field-form" />
+
+## API Reference
+
+### OTPField
+
+Renders a `<div role="group">` that holds the slots, plus a hidden `<input>` that carries the value for forms and autofill. `id` goes on the first slot.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `length` | `number` | – |
+| `value` | `string` | – |
+| `defaultValue` | `string` | – |
+| `onValueChange` | `(value: string, eventDetails) => void` | – |
+| `onValueComplete` | `(value: string, eventDetails) => void` | – |
+| `onValueInvalid` | `(value: string, eventDetails) => void` | – |
+| `validationType` | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"` |
+| `normalizeValue` | `(value: string) => string` | – |
+| `mask` | `boolean` | `false` |
+| `autoSubmit` | `boolean` | `false` |
+| `inputMode` | `string` | from `validationType` |
+| `autoComplete` | `string` | `"one-time-code"` |
+| `name` | `string` | – |
+| `required` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+
+`length` is required and must match the number of slots. `onValueInvalid` fires with the typed or pasted text when some of its characters were dropped. See the [Base UI docs](https://base-ui.com/react/components/otp-field#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-complete` | Every slot is filled |
+| `data-filled` | At least one slot is filled |
+| `data-focused` | A slot has focus |
+| `data-disabled` | The field is disabled |
+| `data-invalid` | The `Field` around it is invalid |
+
+### OTPFieldGroup
+
+A `<div>` that joins its slots into one bordered row. Takes `className` and the props of a `<div>`.
+
+### OTPFieldSlot
+
+An `<input>` for one character. Takes `className` and the props of an `<input>`. It gets the same data attributes as `OTPField`, except that `data-filled` means this slot has a character.
+
+### OTPFieldSeparator
+
+A `<div role="separator">` with a dash icon. Takes `className` and the props of a `<div>`.
+
+## Accessibility
+
+- The first slot has `autocomplete="one-time-code"`, so phones can offer the code from a text message. An autofilled code fills every slot.
+- `inputMode` follows `validationType`, so numeric codes open the number keyboard on mobile.
+- Give the field a name with a `<label htmlFor>` that matches its `id`, or a `FieldLabel` inside a `Field`. The group and every slot read that label. `aria-label` on the first slot is ignored.
+- Only one slot is in the tab order, so Tab leaves the field. The arrow keys, Home and End move between slots, and Backspace deletes and moves back.
+- Focus shows a ring on the focused slot (`focus-visible:ring-3`) that follows your `--ring` token.

@@ -1,0 +1,103 @@
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+```tsx
+<Button variant="outline">Button</Button>
+```
+
+Button is built on the [Base UI Button](https://base-ui.com/react/components/button). It renders a native `<button>` and passes through all of its props, so `type`, `onClick` and `form` work as usual.
+
+## Examples
+
+### Secondary
+
+<ComponentPreview name="button-secondary" />
+
+### Outline
+
+<ComponentPreview name="button-outline" />
+
+### Ghost
+
+<ComponentPreview name="button-ghost" />
+
+### Destructive
+
+Use for actions that delete or can't be undone. Pair it with a confirmation step.
+
+<ComponentPreview name="button-destructive" />
+
+### Link
+
+<ComponentPreview name="button-link" />
+
+### Icon
+
+Icon-only buttons need an `aria-label`, because there's no visible text for screen readers to announce.
+
+<ComponentPreview name="button-icon" />
+
+### With icon
+
+Mark the icon with `data-icon="inline-start"` or `data-icon="inline-end"`. The button then trims its padding on that side so the icon and text look balanced.
+
+<ComponentPreview name="button-with-icon" />
+
+### Size
+
+Text buttons come in `xs`, `sm`, `default` and `lg`. Each has a square icon-only size to match: `icon-xs`, `icon-sm`, `icon` and `icon-lg`.
+
+<ComponentPreview name="button-size" />
+
+### Loading
+
+Disable the button while work is in progress. `focusableWhenDisabled` keeps it in the tab order, so keyboard users don't lose their place when it becomes disabled.
+
+<ComponentPreview name="button-loading" />
+
+### As a link
+
+For navigation, put the button styles on a real link with `buttonVariants`, so it stays a link for screen readers and keyboard users. With Next.js, use `<Link href="/pricing" className={buttonVariants({ variant: "outline" })}>`.
+
+<ComponentPreview name="button-as-link" />
+
+### Render as another element
+
+The `render` prop swaps the rendered element. Set `nativeButton={false}` when that element isn't a `<button>`: Base UI then adds `role="button"`, `tabIndex` and keyboard handling to it. That is right for an element that acts like a button, and wrong for a link, which should use `buttonVariants` as shown above.
+
+```tsx
+<Button nativeButton={false} render={<div />}>
+  Acts like a button
+</Button>
+```
+
+## API Reference
+
+### Button
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `focusableWhenDisabled` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+All other `<button>` props are passed through. See the [Base UI Button API](https://base-ui.com/react/components/button#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="button"` | Always, for styling from a parent |
+| `data-disabled` | The button is disabled |
+
+## Accessibility
+
+- Renders a native `<button>`, so Enter and Space activate it with no extra code.
+- Give icon-only buttons an `aria-label`.
+- Keep `nativeButton` accurate when using `render`. With `false`, Base UI adds `role="button"` and keyboard handling to the element.
+- Focus shows a visible ring (`focus-visible:ring-3`) that follows your `--ring` token.

@@ -1,0 +1,64 @@
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { CheckboxGroup } from "@/components/ui/checkbox-group"
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<CheckboxGroup defaultValue={["mentions"]} aria-label="Notify me about">
+  <Label>
+    <Checkbox value="mentions" />
+    Mentions
+  </Label>
+  <Label>
+    <Checkbox value="replies" />
+    Replies
+  </Label>
+</CheckboxGroup>
+```
+
+Checkbox Group is built on the [Base UI Checkbox Group](https://base-ui.com/react/components/checkbox-group). It keeps the `value` of every checked [Checkbox](/docs/components/checkbox) inside it in one array, so you read and set them together instead of one by one.
+
+Put it in a [Field](/docs/components/field) `FieldSet` with a `FieldLegend`, as the demo at the top of this page does, so screen readers announce the group's name.
+
+## Examples
+
+### Parent checkbox
+
+A parent checkbox checks or unchecks every box in the group, and shows a dash when only some are checked. Control the group with `value` and `onValueChange`, list every child's value in `allValues`, and add `parent` to the parent checkbox.
+
+<ComponentPreview name="checkbox-group-parent" />
+
+### Disabled
+
+Set `disabled` on the group to disable every checkbox in it.
+
+<ComponentPreview name="checkbox-group-disabled" />
+
+## API Reference
+
+### CheckboxGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string[]` | – |
+| `defaultValue` | `string[]` | – |
+| `onValueChange` | `(value: string[], eventDetails) => void` | – |
+| `allValues` | `string[]` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Each checkbox in the group needs a `value`, except the parent. Give each one a `name` as well if the group is in a form, so the checked values are submitted.
+
+See the [Base UI Checkbox Group API](https://base-ui.com/react/components/checkbox-group#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-disabled` | The group is disabled |
+
+## Accessibility
+
+- The group has `role="group"`. Name it with a `FieldSet` and `FieldLegend`, or with `aria-labelledby` or `aria-label`.
+- The parent checkbox reads as "mixed" while some, but not all, of the group is checked.

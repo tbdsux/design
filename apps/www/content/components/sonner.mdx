@@ -1,0 +1,107 @@
+## Usage
+
+Add `<Toaster />` once, in your root layout. Each mounted `Toaster` shows every toast, so a second one shows each toast twice.
+
+```tsx
+import { Toaster } from "@/components/ui/sonner"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
+
+Then call `toast()` from any client code. It needs no hook or context.
+
+```tsx
+import { toast } from "sonner"
+```
+
+```tsx
+toast("Event has been created")
+```
+
+Sonner is a third-party library by [Emil Kowalski](https://sonner.emilkowal.ski). This `Toaster` wraps it with our icons and colors, and reads the theme from [`next-themes`](https://github.com/pacocoursey/next-themes), so toasts follow your app's light and dark mode. Without a `ThemeProvider` it follows the system setting. For toasts built from composable Base UI parts, use [Toast](/docs/components/toast) instead.
+
+## Examples
+
+### Types
+
+`toast.success`, `toast.info`, `toast.warning` and `toast.error` add an icon. `toast.promise` shows a loading toast and updates it when the promise settles.
+
+<ComponentPreview name="sonner-types" />
+
+### Description
+
+<ComponentPreview name="sonner-description" />
+
+### Position
+
+Pass `position` to one toast, or set it on `<Toaster />` to move all of them.
+
+<ComponentPreview name="sonner-position" />
+
+## API Reference
+
+### Toaster
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` |
+| `theme` | `"light" \| "dark" \| "system"` | The `next-themes` theme |
+| `richColors` | `boolean` | `false` |
+| `expand` | `boolean` | `false` |
+| `visibleToasts` | `number` | `3` |
+| `duration` | `number` | `4000` |
+| `closeButton` | `boolean` | `false` |
+| `gap` | `number` | `14` |
+| `offset` | `string \| number \| { top?, right?, bottom?, left? }` | – |
+| `swipeDirections` | `("top" \| "right" \| "bottom" \| "left")[]` | Toward the nearest edges |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` |
+| `toastOptions` | `ToastOptions` | – |
+| `icons` | `{ success?, info?, warning?, error?, loading?, close? }` | Icons from your icon library |
+| `containerAriaLabel` | `string` | `"Notifications"` |
+
+See the [Sonner API reference](https://sonner.emilkowal.ski/toaster) for the full list.
+
+### toast
+
+`toast(message, options)` returns the toast's id. `toast.success`, `toast.info`, `toast.warning`, `toast.error`, `toast.loading` and `toast.message` take the same arguments. `toast.dismiss(id)` closes one toast, or all of them without an id.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `description` | `ReactNode` | – |
+| `action` | `{ label: ReactNode; onClick: (event) => void }` | – |
+| `cancel` | `{ label: ReactNode; onClick: (event) => void }` | – |
+| `duration` | `number` | The `Toaster`'s `duration` |
+| `position` | `Position` | The `Toaster`'s `position` |
+| `id` | `string \| number` | Generated |
+| `icon` | `ReactNode` | By type |
+| `closeButton` | `boolean` | The `Toaster`'s `closeButton` |
+| `dismissible` | `boolean` | `true` |
+| `richColors` | `boolean` | The `Toaster`'s `richColors` |
+| `onDismiss` | `(toast) => void` | – |
+| `onAutoClose` | `(toast) => void` | – |
+
+Pass an existing `id` to update that toast in place.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-sonner-toaster` | On each position's list of toasts |
+| `data-sonner-theme` | On the list: `"light"` or `"dark"` |
+| `data-sonner-toast` | On each toast |
+| `data-type` | On typed toasts: `"success"`, `"error"` and so on |
+
+## Accessibility
+
+- The toaster is a `<section>` with `aria-live="polite"`, so screen readers announce new toasts without moving focus.
+- Its label is `"Notifications alt+T"`. Press Alt+T (Option+T on a Mac) to move focus to the toasts. Tab then moves through them and their buttons, and focus returns to where it was when it leaves the toasts.
+- Each toast can take focus. Toasts stop their timers while the list is expanded by hover or the hotkey, and while the page is hidden.
+- The close button, shown with `closeButton`, is labelled `"Close toast"`.
+- Toasts close after `duration`. Don't put anything users must act on only in a toast; give important actions another way in.

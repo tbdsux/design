@@ -1,0 +1,131 @@
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>Open</PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+Popover is built on the [Base UI Popover](https://base-ui.com/react/components/popover). `PopoverContent` renders the portal, the positioner and the popup, and passes `side`, `align`, `sideOffset` and `alignOffset` to the positioner. The popover flips to the other side when there isn't room.
+
+## Examples
+
+### Align
+
+`align` places the popover along the trigger's edge: `start`, `center` or `end`.
+
+<ComponentPreview name="popover-align" />
+
+### Side
+
+`side` sets which side of the trigger the popover opens on.
+
+<ComponentPreview name="popover-side" />
+
+### Controlled
+
+To close the popover from inside after something happens, such as a form submitting, pass `open` and `onOpenChange` and set the state yourself. For a plain close button, use `PopoverClose`.
+
+<ComponentPreview name="popover-controlled" />
+
+### Open on hover
+
+Set `openOnHover` on the trigger to show a preview on hover. `delay` sets how long to wait before it opens. It still opens on click, so touch and keyboard users can reach it.
+
+<ComponentPreview name="popover-hover" />
+
+## API Reference
+
+### Popover
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean \| "trap-focus"` | `false` |
+
+### PopoverTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `openOnHover` | `boolean` | `false` |
+| `delay` | `number` | `300` |
+| `closeDelay` | `number` | `0` |
+| `className` | `string \| (state) => string` | – |
+
+`delay` and `closeDelay` are in milliseconds and only apply with `openOnHover`.
+
+### PopoverContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number \| (data) => number` | `4` |
+| `alignOffset` | `number \| (data) => number` | `0` |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+The popover is `w-72` by default. Pass a width class to change it.
+
+### PopoverClose
+
+Closes the popover when clicked. Renders a `<button>`; use `render` to swap in your own, e.g. `render={<Button variant="ghost" />}`.
+
+### PopoverHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` that groups the title and description.
+
+### PopoverTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<h2>`.
+
+### PopoverDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<p>`.
+
+See the [Base UI Popover API](https://base-ui.com/react/components/popover#api-reference) for the full reference.
+
+## Accessibility
+
+- The popup has `role="dialog"`. `PopoverTitle` labels it and `PopoverDescription` describes it.
+- The trigger gets `aria-haspopup="dialog"` and `aria-expanded`, so screen readers announce that it opens a popup and whether it's open.
+- Opening by click or keyboard moves focus to the first focusable element inside, and closing returns it to the trigger. Opening on hover leaves focus where it is.
+- Escape and a click outside close the popover.

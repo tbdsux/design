@@ -1,0 +1,163 @@
+## Usage
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker"
+```
+
+```tsx
+const [date, setDate] = React.useState<Date | null>(null)
+
+<DatePicker value={date} onValueChange={setDate} />
+```
+
+Date Picker is our own composition: a [Button](/docs/components/button) opens a [Popover](/docs/components/popover) that holds a single-date [Calendar](/docs/components/calendar). The button shows the date formatted with date-fns (`PPP`, like "June 1st, 2026"), and the popover closes when you pick a day.
+
+It follows the Base UI convention for values: leave `value` as `undefined` for an uncontrolled picker, and use `null` for "no date".
+
+## Examples
+
+### Controlled
+
+Pass `value` and `onValueChange` to own the state. Set the value to `null` to clear it.
+
+<ComponentPreview name="date-picker-controlled" />
+
+### Default value
+
+Use `defaultValue` when you only need a starting date and don't need to track changes.
+
+<ComponentPreview name="date-picker-default-value" />
+
+### Disabled
+
+<ComponentPreview name="date-picker-disabled" />
+
+### Width
+
+The trigger is `w-60` by default. Pass `className` to change it, for example `w-full` in a form.
+
+<ComponentPreview name="date-picker-width" />
+
+### Minimum date
+
+`calendarProps` goes straight to the [Calendar](/docs/components/calendar#api-reference), so any of its options work. Here `disabled: { before: new Date() }` blocks past dates.
+
+<ComponentPreview name="date-picker-min-date" />
+
+### In a form
+
+Set `name` to submit the date with a form. A hidden input sends it as `yyyy-MM-dd`, or an empty string when there's no date. This example also turns on the month and year dropdowns with `captionLayout`.
+
+<ComponentPreview name="date-picker-form" />
+
+### Time picker
+
+`TimePicker` is a native `type="time"` field in our [Input Group](/docs/components/input-group), so it has the same size, border and focus ring as the other fields. Type the time, or click the clock for columns of hours and minutes, plus AM/PM when the browser shows 12-hour time. Phones still open their own time wheel when the field is tapped. Its value is the browser's own time string: `"HH:mm"` in 24-hour time, whatever the field displays, or `"HH:mm:ss"` when `step` isn't a whole number of minutes. Use `value` and `onChange` like any input, and set `name` to submit it with a form.
+
+<ComponentPreview name="date-picker-time" />
+
+### Time steps
+
+`step` is in seconds. `900` moves in 15-minute steps, both in the minutes column and with the arrow keys. `1` adds a seconds column, and the value becomes `"HH:mm:ss"`.
+
+<ComponentPreview name="date-picker-time-step" />
+
+### Time range
+
+Two Time Pickers make a start and an end. Their `"HH:mm"` values sort in time order, so compare them directly or turn them into minutes, as this example does to show the length. Setting the end's `min` to the start lets the browser flag an end that comes first, and `FieldError` shows the message.
+
+<ComponentPreview name="date-picker-time-range" />
+
+### Time slots
+
+When only some times are allowed, a [Select](/docs/components/select) of slots is quicker than a free field. Keep the `"HH:mm"` string as each item's value, the same as Time Picker's, and disable the slots that are taken.
+
+<ComponentPreview name="date-picker-time-slots" />
+
+### Date and time picker
+
+`DateTimePicker` puts a Date Picker and a Time Picker side by side and keeps one `Date` for both. Changing the date keeps the time, and a time entered before any date is used once a date is picked. Without a time, the date starts at midnight.
+
+<ComponentPreview name="date-picker-date-time" />
+
+### Date and time in a form
+
+Set `name` to submit the value through a hidden input, as `yyyy-MM-ddTHH:mm` in local time (the format `<input type="datetime-local">` uses), or an empty string when there's no date. When `timeProps.step` isn't a whole number of minutes, seconds are added: `yyyy-MM-ddTHH:mm:ss`. Here `timeProps` sets `min` and `max`, so the browser won't submit a time outside 09:00 to 17:00.
+
+<ComponentPreview name="date-picker-date-time-form" />
+
+### Booking
+
+For booking flows, show the Calendar and the open times side by side rather than in popovers. The times are a vertical [Toggle Group](/docs/components/toggle-group), so the arrow keys move between them. Here weekends are disabled with `disabled={{ dayOfWeek: [0, 6] }}`.
+
+<ComponentPreview name="date-picker-booking" />
+
+### Natural language
+
+Let people type a date the way they'd say it, like "tomorrow at 9am", "next friday" or "in 3 days". [chrono-node](https://github.com/wanasit/chrono) turns the text into a `Date`, and the line under the field reads it back, so a wrong guess is easy to spot. `forwardDate` makes "friday" mean the coming one. When no time was typed, `result.start.isCertain("hour")` is `false` and only the day is shown. The calendar button stays for people who'd rather click, and writes the picked day back into the field. chrono-node isn't part of Date Picker, so add it with `npm install chrono-node`.
+
+<ComponentPreview name="date-picker-natural-language" />
+
+## API Reference
+
+### DatePicker
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Date \| null` | – |
+| `defaultValue` | `Date \| null` | `null` |
+| `onValueChange` | `(value: Date \| null) => void` | – |
+| `placeholder` | `string` | `"Pick a date"` |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | – |
+| `calendarProps` | `Omit<PropsBase, "mode" \| "required">` | – |
+| `aria-invalid` | `boolean` | – |
+| `id` | `string` | – |
+| `className` | `string` | – |
+
+`id`, `disabled` and `aria-invalid` go to the trigger button, and `className` styles it. `calendarProps` takes every [Calendar prop](/docs/components/calendar#api-reference) except the selection mode, which is always a single date.
+
+### TimePicker
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `defaultValue` | `string` | – |
+| `onChange` | `React.ChangeEventHandler<HTMLInputElement>` | – |
+| `min` | `string` | – |
+| `max` | `string` | – |
+| `step` | `number \| string` | `60` |
+| `name` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | – |
+
+`TimePicker` takes every `<input>` prop except `type`; `className` styles the outer box. `step` is in seconds: `1` adds a seconds column, `900` steps minutes by 15. `min`, `max` and `step` don't stop people from typing or picking other times; the browser marks the field invalid and won't submit the form.
+
+### DateTimePicker
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Date \| null` | – |
+| `defaultValue` | `Date \| null` | `null` |
+| `onValueChange` | `(value: Date \| null) => void` | – |
+| `placeholder` | `string` | `"Pick a date"` |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | – |
+| `calendarProps` | `Omit<PropsBase, "mode" \| "required">` | – |
+| `timeProps` | `Omit<React.ComponentProps<typeof TimePicker>, "value" \| "defaultValue" \| "onChange" \| "name" \| "disabled">` | – |
+| `aria-label` | `string` | – |
+| `aria-labelledby` | `string` | – |
+| `aria-invalid` | `boolean` | – |
+| `id` | `string` | – |
+| `className` | `string` | – |
+
+`aria-label`, `aria-labelledby` and `className` go to the wrapper, which has `role="group"`. `id` and `placeholder` go to the date button. `aria-invalid` and `disabled` apply to both fields. A disabled picker submits nothing, like a disabled input.
+
+## Accessibility
+
+- The trigger is a native `<button>`, so Enter and Space open the popover. Give it a name with a `<Label htmlFor>` that matches `id`.
+- Inside the popover, the Calendar keyboard controls apply: arrow keys move by day and week, and Page Up and Page Down move by month.
+- Escape closes the popover.
+- The Time Picker is a native time input: type the hour and minutes, or use the Up and Down arrow keys on each part. Give it a name with a `<Label htmlFor>`. The clock button after it opens the columns: Tab moves between them, Up and Down move within one, Enter or Space picks, and Escape closes.
+- The Date and Time Picker is a `role="group"` wrapper. Name it with `aria-labelledby` pointing at a visible label, or with `aria-label`. The date button is named by its text, and the time field is named "Time"; pass `timeProps={{ "aria-label": "…" }}` to change it.
+- In right-to-left pages, Chromium still lays out the time field left to right.

@@ -1,0 +1,123 @@
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+```
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+Breadcrumb renders a `<nav>` around an ordered list. `BreadcrumbLink` renders an `<a>` through Base UI's [`useRender`](https://base-ui.com/react/utils/use-render), so you can swap in your router's link with the `render` prop. The other parts are plain HTML elements.
+
+## Examples
+
+### Custom separator
+
+Pass any icon or text as the children of `BreadcrumbSeparator` to replace the default chevron.
+
+<ComponentPreview name="breadcrumb-separator" />
+
+### Collapsed with a dropdown
+
+Put the hidden pages in a dropdown behind `BreadcrumbEllipsis`. The ellipsis carries hidden "More" text, so the trigger gets a name for screen readers. Add `aria-label` to make it more specific. Each menu item renders a real `<a>` through `render`, so it still navigates like a link.
+
+<ComponentPreview name="breadcrumb-dropdown" />
+
+### Link component
+
+Use `render` to keep client-side navigation with your router's link. It still renders an `<a>`, with the breadcrumb styles merged in.
+
+<ComponentPreview name="breadcrumb-link" />
+
+### Responsive
+
+Hide the middle items on small screens and show the ellipsis instead. `truncate` with a max width keeps a long current page on one line.
+
+<ComponentPreview name="breadcrumb-responsive" />
+
+## API Reference
+
+### Breadcrumb
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aria-label` | `string` | `"breadcrumb"` |
+| `className` | `string` | – |
+
+All other `<nav>` props are passed through.
+
+### BreadcrumbList
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<ol>` props are passed through.
+
+### BreadcrumbItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<li>` props are passed through.
+
+### BreadcrumbLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<a>` props are passed through.
+
+### BreadcrumbPage
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<span>` props are passed through.
+
+### BreadcrumbSeparator
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | `<ChevronRightIcon />` |
+| `className` | `string` | – |
+
+All other `<li>` props are passed through.
+
+### BreadcrumbEllipsis
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<span>` props are passed through. See the [Base UI `useRender` docs](https://base-ui.com/react/utils/use-render) for how `render` merges props.
+
+## Accessibility
+
+- `Breadcrumb` renders `<nav aria-label="breadcrumb">`, so screen readers list it as a navigation landmark. Pass your own `aria-label` to rename it.
+- `BreadcrumbPage` sets `aria-current="page"` on the current page. It also has `role="link"` and `aria-disabled="true"`, so it's exposed as a disabled link.
+- `BreadcrumbSeparator` is `aria-hidden`, so screen readers skip it. `BreadcrumbEllipsis` reads as "More".
+- Keep links as links. Use `href` or `render` with a link component, not a button.

@@ -1,0 +1,111 @@
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+```
+
+```tsx
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Change your account details here.</TabsContent>
+  <TabsContent value="password">Change your password here.</TabsContent>
+</Tabs>
+```
+
+Tabs is built on the [Base UI Tabs](https://base-ui.com/react/components/tabs). Each `TabsTrigger` shows the `TabsContent` with the same `value`.
+
+## Examples
+
+### Line
+
+Set `variant="line"` on `TabsList` for an underline instead of a filled background.
+
+<ComponentPreview name="tabs-line" />
+
+### Vertical
+
+Set `orientation="vertical"` on `Tabs` to stack the triggers on the left. The arrow keys then move up and down instead of left and right.
+
+<ComponentPreview name="tabs-vertical" />
+
+### Disabled
+
+Set `disabled` on a `TabsTrigger` that can't be selected right now.
+
+<ComponentPreview name="tabs-disabled" />
+
+### Icons
+
+Mark the icon with `data-icon="inline-start"` or `data-icon="inline-end"`. The trigger then trims its padding on that side.
+
+<ComponentPreview name="tabs-icons" />
+
+### Controlled
+
+Pass `value` and `onValueChange` when other parts of the page need to change the active tab, like a Next button in a multi-step form.
+
+<ComponentPreview name="tabs-controlled" />
+
+## API Reference
+
+### Tabs
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | `0` |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `className` | `string \| (state) => string` | – |
+
+If no trigger matches `defaultValue`, Base UI selects the first enabled tab after the tabs mount. Set `defaultValue` so the right tab is selected in the server-rendered HTML too.
+
+### TabsList
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "line"` | `"default"` |
+| `activateOnFocus` | `boolean` | `false` |
+| `loopFocus` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+The list classes are exported as `tabsListVariants`, so you can apply them to another element.
+
+### TabsTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | required |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `className` | `string \| (state) => string` | – |
+
+### TabsContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | required |
+| `keepMounted` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+Set `keepMounted` to keep a hidden panel in the DOM, for example to preserve form input.
+
+See the [Base UI Tabs API](https://base-ui.com/react/components/tabs#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-active` | On the selected trigger |
+| `data-disabled` | On a disabled trigger |
+| `data-orientation` | On the root, list, triggers and panels: `"horizontal"` or `"vertical"` |
+| `data-variant` | On the list: `"default"` or `"line"` |
+
+## Accessibility
+
+- The list has `role="tablist"`, each trigger has `role="tab"` with `aria-selected`, and each panel has `role="tabpanel"` labelled by its trigger.
+- The arrow keys move between tabs and wrap at the ends. Home and End jump to the first and last tab.
+- By default the arrow keys only move focus, and Enter or Space selects the tab. Set `activateOnFocus` on `TabsList` to select tabs as focus moves.
+- Disabled tabs stay reachable with the arrow keys, but can't be selected.

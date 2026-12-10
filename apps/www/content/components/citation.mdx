@@ -1,0 +1,80 @@
+## Usage
+
+```tsx
+import {
+  Citation,
+  CitationContent,
+  CitationDescription,
+  CitationSource,
+  CitationTitle,
+  CitationTrigger,
+} from "@/components/ui/citation"
+```
+
+```tsx
+<Citation>
+  <CitationTrigger href="https://example.com/article">1</CitationTrigger>
+  <CitationContent>
+    <CitationSource>example.com</CitationSource>
+    <CitationTitle>Article title</CitationTitle>
+    <CitationDescription>A line or two from the article.</CitationDescription>
+  </CitationContent>
+</Citation>
+```
+
+A citation marks where a claim in an answer came from. The number is a link to the source, and hovering or focusing it shows a preview of the source. It is built on our [Hover Card](/docs/components/hover-card).
+
+To list every source an answer used, use the [Trace](/docs/components/trace#sources) sources example instead.
+
+## Examples
+
+### Label
+
+Pass the site's name instead of a number, and an `aria-label` that names the source.
+
+<ComponentPreview name="citation-label" />
+
+## API Reference
+
+### Citation
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` |
+| `open` | `boolean` | – |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | – |
+
+### CitationTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | – |
+| `target` | `string` | – |
+| `delay` | `number` | `600` |
+| `closeDelay` | `number` | `300` |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<a>`, with "Source" in front of its text for screen readers, so "1" is read as "Source 1".
+
+### CitationContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"top"` |
+| `sideOffset` | `number` | `4` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `className` | `string \| (state) => string` | – |
+
+### CitationSource, CitationTitle and CitationDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+`CitationSource` is a small line for the site's name and an icon or favicon. The title is cut off after two lines and the description after three.
+
+## Accessibility
+
+- The trigger is a link, so Tab reaches it and Enter opens the source.
+- A preview card is a visual extra: screen readers don't announce its content. Put anything people need in the link's text or `aria-label`.
+- When a link opens in a new tab, say so in its `aria-label`, or add text such as "(opens in a new tab)" in an `sr-only` span.

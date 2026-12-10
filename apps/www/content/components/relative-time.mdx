@@ -1,0 +1,42 @@
+## Usage
+
+```tsx
+import { RelativeTime } from "@/components/ui/relative-time"
+```
+
+```tsx
+<RelativeTime date="2026-12-11T09:30:00Z" />
+```
+
+Relative Time renders a `<time>` element with the date in `dateTime` and text such as "3 minutes ago", "yesterday" or "in 2 days", from [`Intl.RelativeTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat). It picks the largest unit that fits and keeps the text current: every second for the first minute, then every minute for the first hour, then every hour. Hover or focus it to see the full date in a [Tooltip](/docs/components/tooltip).
+
+## Examples
+
+### Locale and style
+
+`locale` sets the language and `format` takes the options of `Intl.RelativeTimeFormat`. `style: "narrow"` gives the shortest text, such as "5m ago". The default, `numeric: "auto"`, writes "yesterday" rather than "1 day ago".
+
+<ComponentPreview name="relative-time-format" />
+
+## Server rendering
+
+The server renders the page at one time and the browser hydrates it at another, often in another locale, so the text can differ, such as "2 minutes ago" on the server and "3 minutes ago" in the browser. Relative Time lets the text differ while hydrating, so React reports no mismatch, then replaces it with the browser's text on the next render. A static page built hours ago shows the right time as soon as it loads.
+
+## API Reference
+
+### RelativeTime
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `date` | `Date \| string \| number` | – |
+| `locale` | `Intl.LocalesArgument` | the reader's |
+| `format` | `Intl.RelativeTimeFormatOptions` | `{ numeric: "auto" }` |
+
+Takes the props of a `<time>` element, except `dateTime` and `children`. A string `date` is parsed with `new Date()`, so pass an ISO 8601 string. Wrap a page with many of them in a `TooltipProvider` so moving between them opens each tooltip without a delay.
+
+## Accessibility
+
+- The `<time>` element carries the exact date in `dateTime` as ISO 8601, for browsers, search engines and assistive technology.
+- It is in the tab order, so keyboard users can open the tooltip with the full date. Set `tabIndex={-1}` to take it out, for example in a long feed where the date also appears elsewhere.
+- Screen readers read the relative text. With `style: "narrow"`, some read "5m" as "5 meters"; keep the default long style where that matters.
+- The text updates in place without a live region, so screen readers don't announce every tick.

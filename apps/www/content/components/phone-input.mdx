@@ -1,0 +1,58 @@
+## Usage
+
+```tsx
+import { PhoneInput } from "@/components/ui/phone-input"
+```
+
+```tsx
+const [phone, setPhone] = useState("")
+
+<label htmlFor="phone">Phone</label>
+<PhoneInput id="phone" value={phone} onValueChange={setPhone} />
+```
+
+Phone Input pairs a country picker, a searchable [Combobox](/docs/components/combobox), with a number field in an [Input Group](/docs/components/input-group). It uses [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js) to format the number as it is typed, such as `(415) 555-2671` in the US or `020 7946 0958` in the UK.
+
+The value is the number in [E.164](https://en.wikipedia.org/wiki/E.164) form, such as `+14155552671`: the country code and the digits, with no spaces or trunk prefix. Store that, and pass it back as `value` or `defaultValue` to show the number again with its country. While a number is incomplete, the value holds what was typed so far, and it is an empty string when the field is empty.
+
+A number typed or pasted with a `+`, such as `+44 20 7946 0958`, keeps that form and switches the country to match.
+
+## Examples
+
+### Validation
+
+Check the value with `isValidPhoneNumber` from libphonenumber-js. Pass `aria-invalid` and the input group shows the error style. This example checks when focus leaves the field, so it doesn't complain while you're still typing.
+
+<ComponentPreview name="phone-input-validation" />
+
+### Country and language
+
+`defaultCountry` sets the country to start with, and `locale` the language of the country names. With `name`, a hidden input submits the E.164 value with the form.
+
+<ComponentPreview name="phone-input-country" />
+
+## API Reference
+
+### PhoneInput
+
+Takes the props of an `<input>`, such as `id`, `placeholder`, `disabled`, `onBlur` and `aria-*`, which go on the number field. `className` goes on the input group.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `defaultValue` | `string` | `""` |
+| `onValueChange` | `(value: string) => void` | – |
+| `defaultCountry` | `CountryCode` | `"US"` |
+| `locale` | `string` | `"en"` |
+| `name` | `string` | – |
+
+`CountryCode` is a two-letter code, such as `"GB"`, from libphonenumber-js. Country names come from `Intl.DisplayNames` in `locale`, so pass the page's locale to translate them. The default is fixed so the server and the browser render the same names.
+
+libphonenumber-js loads its smallest metadata, about 80 kB (20 kB gzipped), which formats numbers and validates them by length. Use `libphonenumber-js/max` instead if you need to tell mobile numbers from landlines.
+
+## Accessibility
+
+- The number field is a real `<input type="tel">` with `autocomplete="tel"`, so phones show the dial pad and browsers offer saved numbers. Name it with a `<label>`.
+- The country picker is a button named with the country and its code, such as "Country: United Kingdom, +44". It opens a list you can search by name or code and move through with the arrow keys.
+- Flags are hidden from screen readers. Each country is read by name.
+- When formatting adds spaces or brackets, the caret stays after the digit you typed, and Backspace over a space or bracket deletes the digit before it.

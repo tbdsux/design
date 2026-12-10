@@ -1,0 +1,129 @@
+## Usage
+
+```tsx
+import { EChartsAreaChart } from "@/components/evilcharts/charts/echarts-area-chart"
+import { type ChartConfig } from "@/components/evilcharts/ui/echarts-chart"
+```
+
+```tsx
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] },
+  },
+} satisfies ChartConfig
+
+<EChartsAreaChart
+  data={chartData}
+  config={chartConfig}
+  curveType="natural"
+  className="aspect-video w-full"
+>
+  <EChartsAreaChart.Grid />
+  <EChartsAreaChart.XAxis dataKey="month" tickFormatter={(value) => value.slice(0, 3)} />
+  <EChartsAreaChart.Tooltip />
+  <EChartsAreaChart.Area dataKey="desktop" />
+</EChartsAreaChart>
+```
+
+This block uses the area chart from [EvilCharts](https://evilcharts.com/docs/echarts/installation), a registry of charts drawn with [Apache ECharts](https://echarts.apache.org). It doesn't use the registry's [Chart](/docs/components/chart) component or Recharts. Installing the block adds EvilCharts' `@evilcharts/echarts-area-chart` from its own registry, and the source lands in `components/evilcharts/`. It needs the [`echarts`](https://www.npmjs.com/package/echarts) package, which the install adds.
+
+ECharts draws on a canvas instead of SVG, so it stays fast with thousands of points. EvilCharts wraps it in React parts that read like Recharts: you put `Area`, `XAxis`, `Grid` and `Tooltip` inside the chart, and it builds the ECharts option from them. It imports only the ECharts modules the area chart needs, which keeps the bundle smaller than the full `echarts` import.
+
+Pick this block for large datasets, or for ECharts features such as the brush below.
+
+### Config
+
+Like the [Chart config](/docs/components/chart#config), the config maps each data key to a label and colors, but colors are lists per theme. One color fills the area with a fade. More than one paints a gradient across the series, left to right.
+
+```tsx
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    colors: { light: ["var(--chart-1)", "var(--chart-3)"], dark: ["var(--chart-2)"] },
+  },
+} satisfies ChartConfig
+```
+
+`dark` applies under the `.dark` class. Give at least one of `light` and `dark`.
+
+### More series
+
+Add a config entry and an `Area` per series. `stackType="stacked"` stacks them, and `"expanded"` stacks them to fill the height. Add `EChartsAreaChart.Legend` to name each one, with `isClickable` to let people pick a series.
+
+### Brush
+
+Add `EChartsAreaChart.Brush` for a strip under the chart that zooms into a range of the data. `onChange` gets the start and end index.
+
+```tsx
+<EChartsAreaChart.Brush onChange={({ startIndex, endIndex }) => {}} />
+```
+
+### ECharts options
+
+`chartOptions` is merged over the option EvilCharts builds, for anything the parts don't cover. See the [ECharts option reference](https://echarts.apache.org/en/option.html).
+
+## API Reference
+
+### EChartsAreaChart
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `Record<string, unknown>[]` | – |
+| `config` | `ChartConfig` | – |
+| `xDataKey` | `string` | `XAxis`' `dataKey` |
+| `curveType` | `"linear" \| "natural" \| "smooth" \| "monotone" \| "step" \| …` | `"linear"` |
+| `stackType` | `"default" \| "stacked" \| "expanded"` | `"default"` |
+| `renderer` | `"canvas" \| "svg"` | `"canvas"` |
+| `animation` | `boolean` | `true` |
+| `animationType` | `"left-to-right" \| "right-to-left" \| "center-out" \| "edges-in" \| "none"` | `"left-to-right"` |
+| `enableHoverHighlight` | `boolean` | `false` |
+| `isLoading` | `boolean` | `false` |
+| `chartOptions` | `Record<string, unknown>` | – |
+| `className` | `string` | – |
+
+Give the chart a height, such as `aspect-video`, through `className`.
+
+### Area
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | – |
+| `variant` | `"gradient" \| "solid" \| "dotted" \| "lines" \| "hatched" \| "none" \| …` | `"gradient"` |
+| `strokeVariant` | `"solid" \| "dashed" \| "animated-dashed"` | `"dashed"` |
+| `strokeWidth` | `number` | `0.8` |
+| `curveType` | Same as the chart's | The chart's |
+| `connectNulls` | `boolean` | `false` |
+
+### XAxis and YAxis
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `dataKey` | `string` | – |
+| `tickFormatter` | `(value, index) => string` | – |
+| `label` | `string` | – |
+| `hideDots` | `boolean` | `false` |
+
+### Tooltip
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "frosted-glass"` | `"default"` |
+| `roundness` | `"sm" \| "md" \| "lg" \| "xl"` | `"lg"` |
+| `cursor` | `boolean` | `true` |
+| `position` | `"variable" \| "fixed"` | `"variable"` |
+
+`Grid` takes no props. `Legend`, `Brush`, `Dot` and `ActiveDot` are also on `EChartsAreaChart`. See the [EvilCharts area chart docs](https://evilcharts.com/docs/echarts/area-chart) for the other charts and every prop.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [EvilCharts](https://evilcharts.com/docs/echarts/installation) | The React chart components, installed from its registry |
+| [Apache ECharts](https://echarts.apache.org) ([GitHub](https://github.com/apache/echarts)) | Draws the chart on a canvas |
+
+## Accessibility
+
+- The chart is a canvas, which screen readers can't read. Put it in a `<figure>` with a `<figcaption>`, and show the values in text or a table as well.
+- ECharts can describe the chart for screen readers. Register its `AriaComponent` from `echarts/components` and pass `chartOptions={{ aria: { enabled: true } }}`. See [aria](https://echarts.apache.org/en/option.html#aria).
+- The tooltip follows the pointer only, and the chart can't be reached with the keyboard.

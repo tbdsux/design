@@ -1,0 +1,362 @@
+## Usage
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from "@/components/ui/questionnaire"
+```
+
+```tsx
+const items = [
+  { name: "scope", required: true },
+  { name: "tests", required: true },
+] as const
+
+<Questionnaire items={items} onSubmit={handleSubmit}>
+  <QuestionnaireItem name="scope" required>
+    <QuestionnaireTitle>How large is the change?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="small">Small patch</QuestionnaireChoice>
+      <QuestionnaireChoice value="large">Cross-package change</QuestionnaireChoice>
+    </QuestionnaireChoices>
+    <QuestionnaireError />
+  </QuestionnaireItem>
+  <QuestionnaireItem name="tests" required>
+    <QuestionnaireTitle>Which tests should run?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
+      <QuestionnaireChoice value="full">Full suite</QuestionnaireChoice>
+    </QuestionnaireChoices>
+    <QuestionnaireError />
+  </QuestionnaireItem>
+  <QuestionnaireActions>
+    <QuestionnairePrevious />
+    <QuestionnaireNext />
+    <QuestionnaireSubmit />
+  </QuestionnaireActions>
+</Questionnaire>
+```
+
+Questionnaire is built on the headless Questionnaire from `@shadcn/react`. It renders a `<form>` and shows one `QuestionnaireItem` at a time. Each item is a question, and its `name` is the key its answer is submitted under. Next only moves on once the question has an answer. A question that isn't `required` can be skipped instead.
+
+`items` lists the questions in order, with the same `name`, `required` and `disabled` values as the rendered items, and each question's `choices` when you use shortcuts. Questionnaire reads the steps, progress and shortcuts from it, so they're right on the first render, including on the server. In development, the console warns when `items` and the rendered items disagree. Without `items`, the steps are the rendered items in page order, found once they mount.
+
+Read the answers in `onSubmit` with `FormData`. It only runs once every question is answered or skipped. Otherwise the form goes back to the first question that still needs an answer.
+
+```tsx
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault()
+  const answers = new FormData(event.currentTarget)
+  answers.get("scope") // "small" or "large"
+}
+```
+
+Use `getAll` for a `multiple` question. Skipped and disabled questions aren't in the form data.
+
+## Examples
+
+### Multiple
+
+`multiple` turns the choices into checkboxes, so more than one can be picked. Read them with `getAll`.
+
+<ComponentPreview name="questionnaire-multiple" />
+
+### Freeform answer
+
+Add a `QuestionnaireInput` after the choices for an answer in the reader's own words. In a question without `multiple`, typing in it clears the selected choice, and the text is submitted under the item's `name`. Give it an `aria-label`, because a placeholder isn't a label.
+
+<ComponentPreview name="questionnaire-freeform" />
+
+### Skip
+
+`QuestionnaireSkip` shows on questions that aren't `required`. It clears the answer and moves on. `onStatusChange` reports `"skipped"`, which this example uses to tell a skipped question from an unanswered one.
+
+<ComponentPreview name="questionnaire-skip" />
+
+### Shortcuts
+
+Set `shortcuts` to `"letters"` (A to Z) or `"numbers"` (1 to 9) to give each choice a key, shown at the end of the choice. Pressing the key picks it. With `items`, the keys follow each question's `choices` there and skip disabled ones, so a choice missing from `items` gets no key. Switch between the modes in the select.
+
+<ComponentPreview name="questionnaire-shortcuts" />
+
+### Validation
+
+For your own rules, check the answers in `onSubmit`. Set `invalid` on a failing item, pass the message to its `QuestionnaireError`, and move to it with the controlled `item` prop. This example uses Zod, and clears the error when the answer changes.
+
+<ComponentPreview name="questionnaire-validation" />
+
+### Controlled
+
+Control the current question with `item` and `onItemChange`. The text above the form reads the current step from that state.
+
+<ComponentPreview name="questionnaire-controlled" />
+
+### Resume
+
+Restore a saved draft with `defaultItem`, and `defaultChecked` or `defaultValue` on the answers. A `type="reset"` button puts the answers back to those defaults and returns to `defaultItem`.
+
+<ComponentPreview name="questionnaire-resume" />
+
+### Conditional
+
+Set `disabled` on an item, in `items` and on `QuestionnaireItem`, to leave it out of the steps and the progress. Here the environment question only applies when you pick a cloud workspace.
+
+<ComponentPreview name="questionnaire-conditional" />
+
+### Navigation state
+
+The navigation buttons get `data-status` with the current question's status. This example tracks the status with `onStatusChange` and disables Next and Submit until the question has an answer.
+
+<ComponentPreview name="questionnaire-navigation-state" />
+
+### Progress
+
+`QuestionnaireProgress` shows "Question 1 of 4" by default. Pass a `render` function to draw your own. Its state has `current`, `total`, `first` and `last`.
+
+<ComponentPreview name="questionnaire-progress" />
+
+### Animated
+
+Only the current item has `data-active`, so `data-active:` classes animate each question in as it appears. `motion-reduce:animate-none` turns the animation off for readers who ask for less motion.
+
+<ComponentPreview name="questionnaire-animated" />
+
+### Card
+
+Use `render` to make the title and description card parts. A `CardTitle` isn't a `<legend>`, so name each item with `aria-labelledby` pointing at its title's `id`.
+
+<ComponentPreview name="questionnaire-card" />
+
+### Dialog
+
+Put the questionnaire inside `DialogContent`, under one `DialogTitle` that names the whole dialog. Every question keeps its own `QuestionnaireTitle`, so each fieldset stays named. Cancel is a `DialogClose`, and the submit handler closes the dialog.
+
+<ComponentPreview name="questionnaire-dialog" />
+
+## API Reference
+
+### Questionnaire
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `readonly QuestionnaireItemDefinition[]` | – |
+| `defaultItem` | `string` | – |
+| `item` | `string` | – |
+| `onItemChange` | `(item: string) => void` | – |
+| `shortcuts` | `"letters" \| "numbers"` | – |
+| `noValidate` | `boolean` | `true` |
+| `onSubmit` | `(event) => void` | – |
+| `onReset` | `(event) => void` | – |
+| `className` | `string` | – |
+
+Renders a `<form>` and passes through its other props. `item` and `defaultItem` take an item's `name`. Without either, the first enabled question is shown. `onSubmit` only runs once every question passes. A reset returns to `defaultItem`. With `noValidate={false}`, the browser's own checks, such as an email field's format, also run on answers before moving on.
+
+Each entry in `items`:
+
+| Key | Type |
+| --- | --- |
+| `name` | `string` |
+| `required` | `boolean` |
+| `disabled` | `boolean` |
+| `choices` | `readonly { value: string; disabled?: boolean }[]` |
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="questionnaire"` | Always, for styling from a parent |
+| `data-current` | Always. The current question's position, counting from 1 |
+| `data-total` | Always. The number of enabled questions |
+| `data-first` | The first question is shown |
+| `data-last` | The last question is shown |
+| `data-shortcuts` | `shortcuts` is set. Holds `"letters"` or `"numbers"` |
+
+### QuestionnaireProgress
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<div>` that reads "Question 1 of 4" when it has no children. It has the same `data-current`, `data-total`, `data-first` and `data-last` attributes as `Questionnaire`, and `data-slot="questionnaire-progress"`.
+
+### QuestionnaireItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `name` | `string` | – |
+| `required` | `boolean` | `false` |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `invalid` | `boolean` | `false` |
+| `onStatusChange` | `(status: "unanswered" \| "answered" \| "skipped") => void` | – |
+| `className` | `string` | – |
+
+Renders a `<fieldset>`. `name` is required. `required` means the question can't be skipped. `invalid` shows the item's error whatever the answer, and Next and Submit stop on the item until you clear it.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="questionnaire-item"` | Always, for styling from a parent |
+| `data-active` | The item is the current question |
+| `data-status` | Always. `"unanswered"`, `"answered"` or `"skipped"` |
+| `data-required` | `required` is set |
+| `data-multiple` | `multiple` is set |
+| `data-disabled` | `disabled` is set |
+| `data-invalid` | The item failed validation, or `invalid` is set |
+
+### QuestionnaireTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<legend>`. Keep it a direct child of `QuestionnaireItem`, so it names the fieldset.
+
+### QuestionnaireDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `id` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<p>`. Its `id` is generated when you leave it out, and is added to the item's `aria-describedby`.
+
+### QuestionnaireChoices
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<div>` around the choices and input.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="questionnaire-choices"` | Always, for styling from a parent |
+| `data-shortcuts` | `shortcuts` is set on `Questionnaire`. Holds `"letters"` or `"numbers"` |
+
+### QuestionnaireChoice
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `onChange` | `(event) => void` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<label>` around an invisible native radio input, or a checkbox in a `multiple` item, so a click anywhere on the choice picks it. `value` is required. The children are the label text. `onChange` gets the input's change event.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="questionnaire-choice"` | Always, for styling from a parent |
+| `data-checked` | The choice is selected |
+| `data-unchecked` | The choice is not selected |
+| `data-type` | Always. `"radio"` or `"checkbox"` |
+| `data-shortcut` | The choice has a shortcut key. Holds the key |
+| `data-disabled` | The choice or its item is disabled |
+| `data-invalid` | The item is invalid |
+
+### QuestionnaireChoiceDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a muted `<span>` for a second line inside `QuestionnaireChoice`, after the label text.
+
+### QuestionnaireInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `type` | `"text" \| "email" \| "number" \| "password" \| "search" \| "tel" \| "url" \| "date" \| "datetime-local" \| "month" \| "time" \| "week"` | `"text"` |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders an `<input>` inside a wrapper `<div>`. `className` goes on the input. It takes the other `<input>` props, such as `value`, `defaultValue` and `placeholder`, except `name` and `form`: the item sets those, so the text is only submitted while it isn't empty.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="questionnaire-input"` | Always, for styling from a parent |
+| `data-filled` | The input has text |
+| `data-empty` | The input is empty |
+| `data-disabled` | The input or its item is disabled |
+| `data-invalid` | The item is invalid |
+
+### QuestionnaireError
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | – |
+| `id` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a `<p>` that stays hidden until the item is invalid. Without children it reads "Choose an answer to continue." on a `required` item and "Choose an answer or skip this question." on the others. It has `data-invalid` while shown.
+
+### QuestionnaireActions
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` that lays out the buttons below: Previous at the start, and Skip followed by Next or Submit at the end.
+
+### QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext and QuestionnaireSubmit
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"outline"` on Previous and Skip, `"default"` on Next and Submit |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Each renders a `<button>` with [Button](/docs/components/button) styles, labelled "Previous", "Skip", "Next" or "Submit" when it has no children. Submit is `type="submit"` and the others are `type="button"`. Each one only shows when it applies:
+
+| Part | Shown when |
+| --- | --- |
+| `QuestionnairePrevious` | Any question after the first |
+| `QuestionnaireSkip` | The question isn't `required` |
+| `QuestionnaireNext` | Any question before the last |
+| `QuestionnaireSubmit` | The last question |
+
+Next checks the answer before moving on. Skip clears the answer and moves on, or submits on the last question.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot` | Always. `"questionnaire-previous"`, `"questionnaire-skip"`, `"questionnaire-next"` or `"questionnaire-submit"` |
+| `data-visible` | The button applies to the current question |
+| `data-hidden` | The button doesn't apply |
+| `data-status` | The current question's status |
+| `data-shortcut="Enter"` | On Next and Submit, while shown and enabled |
+| `data-disabled` | `disabled` is set |
+
+## Accessibility
+
+- `QuestionnaireItem` is a `<fieldset>` and `QuestionnaireTitle` its `<legend>`, so the question names its group of answers. If you render the title as something else, name the item with `aria-labelledby`.
+- Each choice is a native radio input, or a checkbox in a `multiple` item, inside a `<label>`. The choice's text is its name.
+- Give `QuestionnaireInput` an `aria-label` or a visible label. A placeholder isn't a label.
+- Only the current question is shown. The others are `hidden` and `inert`, and so are the navigation buttons that don't apply, which also get `tabIndex={-1}`.
+- Moving to another question moves focus to its fieldset. When an answer is missing, focus goes to the question's first answer instead.
+- `QuestionnaireDescription` is linked to its item with `aria-describedby`. While the item is invalid, `QuestionnaireError` is linked too and has `role="alert"`, and the item and its inputs get `aria-invalid`.
+- `QuestionnaireProgress` has `role="progressbar"`, `aria-label="Questionnaire progress"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, `aria-valuetext` such as "Question 2 of 4", and `aria-live="polite"`.
+- Enter on a selected choice, or in a text field with text, goes to the next question, or submits on the last one. On an unselected choice or an empty field it does nothing, so it never submits early.
+- Ctrl+Enter or Cmd+Enter does the same from anywhere in the form.
+- Up and Down Arrow move between the current question's answers. Between radio inputs the browser handles them, and they also select. From a text field they only move on while it's empty.
+- Left Arrow goes to the previous question. Right Arrow goes to the next once the current one is answered or skipped. In a right-to-left layout the two swap, to match the buttons. Neither does this while focus is on a radio input or in a text field, where the arrows keep their usual job.
+- With `shortcuts` on, a choice's key picks it, except while typing in a text field. The key badge is `aria-hidden`.
+- `aria-keyshortcuts` lists these keys: on the current item, on each choice's input (its shortcut, and Enter once selected), and Enter on Next and Submit.
+- A choice shows the focus ring (`ring-3`, following your `--ring` token) while its input has keyboard focus.

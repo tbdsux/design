@@ -1,0 +1,165 @@
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Are you sure?</DialogTitle>
+      <DialogDescription>This can't be undone.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+      <DialogClose render={<Button />}>Continue</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Dialog is built on the [Base UI Dialog](https://base-ui.com/react/components/dialog). `DialogContent` renders the portal, the overlay and the popup for you, plus a close button in the top-right corner.
+
+## Examples
+
+### No close button
+
+Set `showCloseButton={false}` to hide the corner button. Keep another way to close: `DialogFooter` takes its own `showCloseButton` prop that adds an outline Close button.
+
+<ComponentPreview name="dialog-no-close-button" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` when your code needs to close the dialog, for example after a form submits. `DialogClose` still works for the Cancel button.
+
+<ComponentPreview name="dialog-controlled" />
+
+### Scrollable content
+
+Cap the height of the body and let it scroll. The header and footer stay in view.
+
+<ComponentPreview name="dialog-scrollable-content" />
+
+### Prevent closing on outside click
+
+Set `disablePointerDismissal` on `Dialog` when a stray click would lose the user's input. Escape and the close buttons still work.
+
+<ComponentPreview name="dialog-prevent-dismiss" />
+
+## API Reference
+
+### Dialog
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open, eventDetails) => void` | – |
+| `onOpenChangeComplete` | `(open) => void` | – |
+| `modal` | `boolean \| "trap-focus"` | `true` |
+| `disablePointerDismissal` | `boolean` | `false` |
+
+### DialogTrigger
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### DialogContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => HTMLElement \| boolean \| null` | – |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => HTMLElement \| boolean \| null` | – |
+| `className` | `string \| (state) => string` | – |
+
+### DialogHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` and passes through all of its props.
+
+### DialogFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showCloseButton` | `boolean` | `false` |
+| `className` | `string` | – |
+
+### DialogTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders an `<h2>`.
+
+### DialogDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+Renders a `<p>`.
+
+### DialogClose
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `nativeButton` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+### DialogPortal
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keepMounted` | `boolean` | `false` |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot>` | – |
+
+`DialogContent` already renders a portal. Use `DialogPortal` only when you build your own content part.
+
+### DialogOverlay
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `forceRender` | `boolean` | `false` |
+| `className` | `string \| (state) => string` | – |
+
+`DialogContent` already renders an overlay. `forceRender` shows the overlay for a nested dialog too.
+
+See the [Base UI Dialog API](https://base-ui.com/react/components/dialog#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-open` / `data-closed` | On the content and overlay, matching the open state |
+| `data-nested` | On the content of a dialog opened inside another dialog |
+| `data-nested-dialog-open` | On the content of a dialog that has a nested dialog open |
+
+## Accessibility
+
+- The popup has `role="dialog"`. `DialogTitle` labels it and `DialogDescription` describes it, so always include a title.
+- The dialog is modal by default: focus stays inside it, the page can't scroll, and the rest of the page ignores the pointer. With `modal="trap-focus"`, only focus is trapped.
+- Opening moves focus to the first focusable element inside, or to the popup itself when opened by touch. Closing returns focus to the trigger.
+- Escape closes the topmost dialog.
+- If you hide the corner close button, keep a `DialogClose` inside the content. Base UI recommends this so touch screen reader users can leave the dialog.

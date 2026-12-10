@@ -1,0 +1,104 @@
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+```
+
+```tsx
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="?page=1" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" isActive>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="?page=3" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+Every page is a real `<a>` styled with `buttonVariants` from [Button](/docs/components/button), so it works as a link for screen readers, middle-clicks and the browser's back button. Mark the current page with `isActive`.
+
+## Examples
+
+### Simple
+
+Leave out the previous and next links when there are only a few pages.
+
+<ComponentPreview name="pagination-simple" />
+
+### Previous and next only
+
+Use just the previous and next links when the page count doesn't matter, like below a table with a rows-per-page picker.
+
+<ComponentPreview name="pagination-previous-next" />
+
+### Link component
+
+Use `render` to keep client-side navigation with your router's link. It still renders an `<a>`, with the pagination styles merged in.
+
+<ComponentPreview name="pagination-link" />
+
+## API Reference
+
+### Pagination
+
+Renders a `<nav>` with `aria-label="pagination"`. All other `<nav>` props are passed through.
+
+### PaginationContent and PaginationItem
+
+Render a `<ul>` and an `<li>`, with their props passed through.
+
+### PaginationLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `isActive` | `boolean` | `false` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<a>` props are passed through. An active link uses the `outline` button variant, and the others use `ghost`.
+
+### PaginationPrevious and PaginationNext
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | `"Previous"` or `"Next"` |
+
+They take the same props as `PaginationLink`. The text is hidden below the `sm` breakpoint, leaving only the chevron.
+
+### PaginationEllipsis
+
+Renders a `<span>` with a "More pages" label for screen readers.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="pagination-link"` | Always, on each link |
+| `data-active` | On the link with `isActive` |
+
+## Accessibility
+
+- The `<nav>` is labelled "pagination", so screen readers list it as a landmark of its own.
+- The link with `isActive` gets `aria-current="page"`.
+- Previous and next are labelled "Go to previous page" and "Go to next page", so they keep a name when the text is hidden on small screens.
+- The ellipsis reads as "More pages". Its icon is hidden from screen readers.

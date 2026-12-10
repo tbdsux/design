@@ -1,0 +1,100 @@
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+```
+
+```tsx
+<RadioGroup defaultValue="option-one">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-one" id="option-one" />
+    <Label htmlFor="option-one">Option One</Label>
+  </div>
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-two" id="option-two" />
+    <Label htmlFor="option-two">Option Two</Label>
+  </div>
+</RadioGroup>
+```
+
+Radio Group is built on the [Base UI Radio Group](https://base-ui.com/react/components/radio-group). Each `RadioGroupItem` renders a `<span role="radio">` and a hidden `<input type="radio">` beside it. Set `name` on `RadioGroup` and the selected item's `value` submits with the form.
+
+## Examples
+
+### Description
+
+Put each item in a horizontal `Field`, with a `FieldLabel` and `FieldDescription` inside `FieldContent`.
+
+<ComponentPreview name="radio-group-description" />
+
+### Choice card
+
+Wrap a whole `Field` in a `FieldLabel` to make the card clickable. The card is highlighted while its item is checked.
+
+<ComponentPreview name="radio-group-choice-card" />
+
+### Fieldset
+
+Wrap the group in a `FieldSet` with a `FieldLegend`, so screen readers announce the group's name.
+
+<ComponentPreview name="radio-group-fieldset" />
+
+### Disabled
+
+Set `disabled` on a `RadioGroupItem` to disable one option, or on `RadioGroup` to disable them all. Add `data-disabled` to the item's `Field` to dim its label.
+
+<ComponentPreview name="radio-group-disabled" />
+
+### Invalid
+
+Set `aria-invalid` on each `RadioGroupItem` to show the error style, and `data-invalid` on its `Field` to color the label.
+
+<ComponentPreview name="radio-group-invalid" />
+
+## API Reference
+
+### RadioGroup
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `defaultValue` | `any` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | – |
+| `form` | `string` | – |
+| `inputRef` | `Ref<HTMLInputElement>` | – |
+| `className` | `string \| (state) => string` | – |
+
+See the [Base UI Radio Group API](https://base-ui.com/react/components/radio-group#api-reference) for the full reference.
+
+### RadioGroupItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `id` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string \| (state) => string` | – |
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="radio-group-item"` | Always, for styling from a parent |
+| `data-checked` | The item is selected |
+| `data-unchecked` | The item is not selected |
+| `data-disabled` | The item or its group is disabled |
+| `data-readonly` | The item or its group is read-only |
+
+## Accessibility
+
+- The group has `role="radiogroup"` and each item has `role="radio"` with `aria-checked`.
+- Tab moves focus into the group, to the selected item. Arrow keys move to the next or previous item and select it.
+- Label every item. Set `id` on the item and point a `<Label htmlFor>` at it. Base UI then links the label with `aria-labelledby`, and clicking the label selects the item.
+- A disabled item gets `aria-disabled="true"` and arrow keys skip it.
+- Focus shows a visible ring (`focus-visible:ring-3`) that follows your `--ring` token.

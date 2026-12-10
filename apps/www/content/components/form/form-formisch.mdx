@@ -1,0 +1,95 @@
+## Usage
+
+```tsx
+import { Field, Form, useForm } from "@formisch/react"
+import * as v from "valibot"
+
+import { FieldError, FieldLabel, Field as UIField } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+const FormSchema = v.object({
+  name: v.pipe(v.string(), v.minLength(2, "Name must be at least 2 characters.")),
+})
+
+const form = useForm({ schema: FormSchema, initialInput: { name: "" } })
+
+<Form of={form} onSubmit={(output) => save(output)}>
+  <Field of={form} path={["name"]}>
+    {(field) => (
+      <UIField invalid={field.errors !== null}>
+        <FieldLabel>Name</FieldLabel>
+        <Input {...field.props} value={field.input ?? ""} />
+        <FieldError errors={field.errors?.map((message) => ({ message }))} />
+      </UIField>
+    )}
+  </Field>
+</Form>
+```
+
+This block is a profile form built with [Formisch](https://formisch.dev) and validated with [Valibot](https://valibot.dev). Formisch is a small form library from the makers of Valibot: the form takes the schema, and its paths, input and output are typed from it.
+
+- **Schema.** The Valibot schema describes every field. Each check is a separate function in a `pipe`, so only the checks you use are bundled.
+- **Fields.** Formisch's `Field` takes the form and a typed `path`, and gives its render function `field.props` for the control, the current `input` and `errors`. Formisch also exports a `Field`, so the block imports the registry's as `UIField`.
+- **Submitting.** Formisch's `Form` renders the `<form>`, validates on submit and calls `onSubmit` with the parsed output only when the schema passes.
+
+Formisch's errors are strings, or `null` when there are none, so the block maps them to `{ message }` for `FieldError`.
+
+### Controls
+
+`Input` and `Textarea` take `{...field.props}` with the `value`. The Base UI controls take the parts of `field.props` they can use, and call `field.onChange` with the new value:
+
+```tsx
+<Select
+  name={field.props.name}
+  inputRef={field.props.ref}
+  value={field.input ?? null}
+  onValueChange={(value) => field.onChange(value ?? undefined)}
+>
+  <SelectTrigger onFocus={field.props.onFocus} onBlur={field.props.onBlur}>…</SelectTrigger>
+</Select>
+
+<Checkbox
+  name={field.props.name}
+  inputRef={field.props.ref}
+  onBlur={field.props.onBlur}
+  checked={field.input ?? false}
+  onCheckedChange={(checked) => field.onChange(checked)}
+/>
+```
+
+`inputRef` gives Formisch the control's hidden input, so it can focus the field.
+
+### Validation mode
+
+Fields are checked on submit, and again on every input after that. Set `validate` and `revalidate` on `useForm` to `"blur"`, `"input"`, `"change"` or `"touch"` to check them at another time:
+
+```tsx
+useForm({ schema: FormSchema, validate: "blur", revalidate: "input" })
+```
+
+## API Reference
+
+The block uses these from Formisch:
+
+| API | Used for |
+| --- | --- |
+| [`useForm`](https://formisch.dev/react/api/useForm/) | Creates the form from `schema` and `initialInput` |
+| [`Form`](https://formisch.dev/react/api/Form/) | Renders the `<form>` and handles submit |
+| [`Field`](https://formisch.dev/react/api/Field/) | Renders one field, with `props`, `input`, `errors` and `onChange` |
+
+See [Field](/docs/components/field#api-reference) for the registry components.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [Formisch](https://formisch.dev) ([GitHub](https://github.com/open-circle/formisch)) | Form state, validation and submit |
+| [Valibot](https://valibot.dev) ([GitHub](https://github.com/open-circle/valibot)) | The schema and its error messages |
+
+## Accessibility
+
+- `Field` links each label, control and error, and marks an invalid control with `aria-invalid`. See [Field](/docs/components/field#accessibility).
+- After a failed submit, Formisch moves focus to the first invalid field.
+- The result appears in a `role="status"` region, so screen readers announce it.

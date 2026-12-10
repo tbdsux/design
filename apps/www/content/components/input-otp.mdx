@@ -1,0 +1,139 @@
+## Usage
+
+```tsx
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp"
+```
+
+```tsx
+<InputOTP maxLength={6} aria-label="One-time password">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+Input OTP is built on [input-otp](https://github.com/guilhermerodz/input-otp). It renders one real `<input>` that holds the whole code, laid transparently over the slots. The slots only draw the characters, so typing, deleting, selecting and pasting all work like a normal text field. Render one `InputOTPSlot` for each character, with `index` counting from `0` up to `maxLength - 1`.
+
+This registry has two OTP inputs that look the same. Pick Input OTP for the input-otp package's paste and autofill handling, which comes from that single input. Pick [OTP Field](/docs/components/otp-field) for no extra dependency and the same API as the other Base UI components here, including [Field](/docs/components/field).
+
+## Examples
+
+### Pattern
+
+`pattern` takes a regular expression source as a string, and the whole code must match it. A typed character that doesn't match is ignored. Pasted text that doesn't match is dropped as a whole, so a code pasted as `123-456` goes nowhere unless a `pasteTransformer` strips the dash. input-otp exports `REGEXP_ONLY_DIGITS`, `REGEXP_ONLY_CHARS` and `REGEXP_ONLY_DIGITS_AND_CHARS`.
+
+```tsx
+import { REGEXP_ONLY_DIGITS } from "input-otp"
+```
+
+Import these in a Client Component (`"use client"`). The `input-otp` package creates a React context when it loads and isn't marked as client code, so importing it into a Server Component fails.
+
+<ComponentPreview name="input-otp-pattern" />
+
+### Separator
+
+Put an `InputOTPSeparator` between groups to split the code visually.
+
+<ComponentPreview name="input-otp-separator" />
+
+### Disabled
+
+<ComponentPreview name="input-otp-disabled" />
+
+### Controlled
+
+Pass `value` and `onChange` to own the state. `onChange` receives the whole code as a string. Use `onComplete` to act when every slot is filled.
+
+Prefer this over `defaultValue` for a starting value. `defaultValue` works, but input-otp also passes it to the `<input>` next to its own `value`, so React logs a warning in development.
+
+<ComponentPreview name="input-otp-controlled" />
+
+### Invalid
+
+Set `aria-invalid` on `InputOTP`, so screen readers hear it, and on each `InputOTPSlot`, which shows the error style. Set `invalid` on the `Field` to color the label, and point `aria-describedby` at the error message.
+
+<ComponentPreview name="input-otp-invalid" />
+
+### Four digits
+
+A common pattern for PIN codes: `maxLength={4}` with `pattern={REGEXP_ONLY_DIGITS}`.
+
+<ComponentPreview name="input-otp-four-digits" />
+
+### Alphanumeric
+
+Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept letters and numbers, with `inputMode="text"` so phones show a keyboard with letters.
+
+<ComponentPreview name="input-otp-alphanumeric" />
+
+### Form
+
+Set `name` and the code submits with the form like any text input. `required` stops an empty submit.
+
+<ComponentPreview name="input-otp-form" />
+
+## API Reference
+
+### InputOTP
+
+Renders the container `<div>` and the `<input>` inside it. Props other than the ones below go on the `<input>`, so `id`, `name`, `required`, `disabled`, `autoFocus` and `aria-*` work as on any input.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `maxLength` | `number` | – |
+| `value` | `string` | – |
+| `onChange` | `(value: string) => void` | – |
+| `onComplete` | `(value: string) => void` | – |
+| `pattern` | `string` | – |
+| `pasteTransformer` | `(pasted: string) => string` | – |
+| `inputMode` | `string` | `"numeric"` |
+| `autoComplete` | `string` | `"one-time-code"` |
+| `textAlign` | `"left" \| "center" \| "right"` | `"left"` |
+| `pushPasswordManagerStrategy` | `"increase-width" \| "none"` | `"increase-width"` |
+| `containerClassName` | `string` | – |
+| `className` | `string` | – |
+
+`maxLength` is required. `className` goes on the `<input>` and `containerClassName` on the container. `pasteTransformer` cleans up pasted text before the pattern runs, for example to strip dashes from `123-456`. `pushPasswordManagerStrategy` widens the input when it detects a password manager badge, so the badge doesn't cover the last slot. See the [input-otp docs](https://input-otp.rodz.dev) for the full reference.
+
+### InputOTPGroup
+
+A `<div>` that joins its slots into one bordered row. Takes `className` and the props of a `<div>`.
+
+### InputOTPSlot
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `index` | `number` | – |
+| `className` | `string` | – |
+
+Shows the character at `index`, and a blinking caret when that slot is next to be typed in.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="input-otp-slot"` | Always, for styling from a parent |
+| `data-active="true"` | The input has focus and this slot is the current one |
+
+### InputOTPSeparator
+
+A `<div role="separator">` with a dash icon. Takes `className` and the props of a `<div>`.
+
+## Accessibility
+
+- The input is a single native `<input>` with `autocomplete="one-time-code"`, so phones can offer the code from a text message and password managers can fill it.
+- `inputMode` defaults to `"numeric"`, which opens the number keyboard on mobile. Set `inputMode="text"` when the code has letters.
+- Give the input a name: a `<label htmlFor>` that matches its `id`, or `aria-label`.
+- The slots are drawn for sighted users only; screen readers read the input's value as one string.
+- Focus shows a ring on the current slot (`data-[active=true]:ring-3`) that follows your `--ring` token.

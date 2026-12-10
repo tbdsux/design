@@ -1,0 +1,118 @@
+## Usage
+
+```tsx
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineHeader,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/ui/timeline"
+```
+
+```tsx
+<Timeline activeIndex={1}>
+  <TimelineItem>
+    <TimelineDot />
+    <TimelineConnector />
+    <TimelineContent>
+      <TimelineHeader>
+        <TimelineTime dateTime="2026-12-07">Dec 7</TimelineTime>
+        <TimelineTitle>Order placed</TimelineTitle>
+      </TimelineHeader>
+      <TimelineDescription>We've sent the receipt to your email.</TimelineDescription>
+    </TimelineContent>
+  </TimelineItem>
+</Timeline>
+```
+
+A timeline lists events in order, each with a dot, joined by a line. Use it for a history, such as a changelog or an order's updates. For the steps of a process someone is working through, use a [Stepper](/docs/components/stepper). For what an agent did, use a [Trace](/docs/components/trace).
+
+Set `activeIndex` to the current event, counted from 0. Events before it are completed and fill in, the line up to it turns the primary color, and events after it stay muted. Leave it out and every event is pending.
+
+Put each `TimelineItem` directly inside `Timeline`, or in an array from `map`. That's how an item knows its position. An item wrapped in another component or a fragment gets the wrong position.
+
+## Examples
+
+### Horizontal
+
+Set `orientation="horizontal"` to run the events left to right. Each item is as wide as its content.
+
+<ComponentPreview name="timeline-horizontal" />
+
+### Alternate
+
+Set `variant="alternate"` to put the line down the middle, with events on alternating sides.
+
+<ComponentPreview name="timeline-alternate" />
+
+### Horizontal Alternate
+
+With both, events alternate below and above the line.
+
+<ComponentPreview name="timeline-horizontal-alternate" />
+
+### Icons
+
+Put an icon inside `TimelineDot`, and make the dots bigger with `--timeline-dot-size` on `Timeline`.
+
+<ComponentPreview name="timeline-icons" />
+
+## API Reference
+
+### Timeline
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` |
+| `variant` | `"default" \| "alternate"` | `"default"` |
+| `activeIndex` | `number` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+Renders an `<ol>`.
+
+| CSS variable | Default |
+| --- | --- |
+| `--timeline-dot-size` | `0.875rem` |
+| `--timeline-connector-thickness` | `0.125rem` |
+
+### TimelineItem
+
+Renders an `<li>`, with `aria-current="step"` on the active item.
+
+### TimelineDot
+
+The dot. It's empty unless you put an icon or other content in it.
+
+### TimelineConnector
+
+The line from this item's dot to the next one's. It renders nothing in the last item.
+
+### TimelineContent, TimelineHeader, TimelineTitle and TimelineDescription
+
+Render a `<div>`. `TimelineContent` holds everything beside the dot, and `TimelineHeader` stacks the time and title.
+
+### TimelineTime
+
+Renders a `<time>`. Put the machine-readable date in `dateTime`, such as `2026-12-11`.
+
+Every part takes `render` and `className`.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-orientation` | On `Timeline`: `"vertical"` or `"horizontal"` |
+| `data-variant` | On `Timeline`: `"default"` or `"alternate"` |
+| `data-status` | On `TimelineItem`, `TimelineDot`, `TimelineConnector` and `TimelineContent`: `"completed"`, `"active"` or `"pending"` |
+| `data-completed` | On `TimelineConnector`, when the line leads to a reached event |
+
+## Accessibility
+
+- The timeline is an ordered list, so screen readers say how many events there are.
+- The active item has `aria-current="step"`, so screen readers announce it as the current one.
+- The dots and the line are decoration and are hidden from screen readers. If a dot's color or icon means something, also say it in the text.
+- Right to left works without a prop: the layout follows the `dir` of the page or a parent element.

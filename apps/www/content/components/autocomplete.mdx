@@ -1,0 +1,147 @@
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@/components/ui/autocomplete"
+```
+
+```tsx
+const tags = ["bug", "docs", "feature", "fix"]
+
+<Autocomplete items={tags}>
+  <AutocompleteInput placeholder="Search tags" aria-label="Search tags" />
+  <AutocompleteContent>
+    <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
+    <AutocompleteList>
+      {(tag: string) => (
+        <AutocompleteItem key={tag} value={tag}>
+          {tag}
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>
+```
+
+Autocomplete is built on the [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete). It is a text input with suggestions: people can pick one or keep typing their own text. If the value must be one of the options, use [Combobox](/docs/components/combobox) instead.
+
+`AutocompleteInput` is an [Input Group](/docs/components/input-group). Pass `showClear` for a clear button, or an `InputGroupAddon` as a child for an icon, as the demo at the top of this page does.
+
+## Examples
+
+### Inline completion
+
+Set `mode="both"` to fill in the rest of the highlighted suggestion as people move through the list with the arrow keys.
+
+<ComponentPreview name="autocomplete-inline" />
+
+### Groups
+
+Pass groups of items to `items`, then render each group with `AutocompleteGroup`, `AutocompleteLabel` and `AutocompleteCollection`.
+
+<ComponentPreview name="autocomplete-groups" />
+
+### Async
+
+To search on a server, control the input with `value` and `onValueChange`, pass the results to `items`, and set `filter={null}` so the list shows them as they are. `AutocompleteStatus` shows the loading and no-results messages, and screen readers announce them.
+
+<ComponentPreview name="autocomplete-async" />
+
+## API Reference
+
+### Autocomplete
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `ItemValue[] \| { items: ItemValue[] }[]` | – |
+| `value` | `string` | – |
+| `defaultValue` | `string` | – |
+| `onValueChange` | `(value: string, eventDetails) => void` | – |
+| `mode` | `"list" \| "both" \| "inline" \| "none"` | `"list"` |
+| `filter` | `(item, query) => boolean \| null` | – |
+| `itemToStringValue` | `(item) => string` | – |
+| `limit` | `number` | `-1` |
+| `autoHighlight` | `boolean \| "always"` | `false` |
+| `openOnInputClick` | `boolean` | `false` |
+| `open` | `boolean` | – |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | – |
+| `name` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+
+When items are objects, pass `itemToStringValue` so the input shows the right text after a pick.
+
+### AutocompleteInput
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `showClear` | `boolean` | `false` |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` |
+| `disabled` | `boolean` | `false` |
+| `children` | `ReactNode` | – |
+| `className` | `string` | – |
+
+`className` and `size` go on the input group. Every other prop goes on the `<input>`.
+
+### AutocompleteContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset` | `number` | `6` |
+| `align` | `"start" \| "center" \| "end"` | `"start"` |
+| `alignOffset` | `number` | `0` |
+| `anchor` | `Element \| RefObject<Element>` | – |
+| `className` | `string \| (state) => string` | – |
+
+The popup matches the input group's width.
+
+### AutocompleteList
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode \| (item, index) => ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+### AutocompleteItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `disabled` | `boolean` | `false` |
+| `onClick` | `(event) => void` | – |
+| `className` | `string \| (state) => string` | – |
+
+### AutocompleteEmpty and AutocompleteStatus
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode` | – |
+| `className` | `string \| (state) => string` | – |
+
+`AutocompleteEmpty` shows only when no items match. `AutocompleteStatus` is hidden while it has no children.
+
+### AutocompleteGroup, AutocompleteLabel, AutocompleteCollection and AutocompleteSeparator
+
+These render a group of items, its heading, the items in it, and a line between groups. `AutocompleteGroup` takes the group's `items`.
+
+See the [Base UI Autocomplete API](https://base-ui.com/react/components/autocomplete#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-highlighted` | The item is highlighted, on `AutocompleteItem` |
+| `data-empty` | No items match, on `AutocompleteContent` and `AutocompleteList` |
+| `data-popup-open` | The popup is open, on the input group |
+
+## Accessibility
+
+- The input has `role="combobox"` with `aria-autocomplete` and `aria-expanded`, and the list has `role="listbox"`. Give the input a name with `aria-label` or a label.
+- Down Arrow opens the list and moves through it, Enter picks the highlighted item, and Escape closes the list.
+- `AutocompleteEmpty` and `AutocompleteStatus` are live regions, so screen readers hear "No tags found." or "Searching…" without moving focus.

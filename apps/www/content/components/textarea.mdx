@@ -1,0 +1,58 @@
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea"
+```
+
+```tsx
+<Textarea placeholder="Type your message here." />
+```
+
+Textarea renders a native `<textarea>` and passes through all of its props. It has no Base UI part.
+
+## Examples
+
+### With description
+
+Link helper text with `aria-describedby`, so screen readers read it after the label.
+
+<ComponentPreview name="textarea-description" />
+
+### Invalid
+
+Set `aria-invalid` to show the error style. Link the error message with `aria-describedby`.
+
+<ComponentPreview name="textarea-invalid" />
+
+### With button
+
+<ComponentPreview name="textarea-with-button" />
+
+### Max height
+
+The textarea uses `field-sizing: content`, so in browsers that support it, the field grows with its text. It starts at a minimum of 64px. Add a `max-h-*` class to stop the growth; past that height, the field scrolls.
+
+<ComponentPreview name="textarea-max-height" />
+
+## API Reference
+
+### Textarea
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string \| number \| readonly string[]` | – |
+| `defaultValue` | `string \| number \| readonly string[]` | – |
+| `onChange` | `(event: ChangeEvent<HTMLTextAreaElement>) => void` | – |
+| `placeholder` | `string` | – |
+| `disabled` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `aria-invalid` | `boolean` | – |
+| `className` | `string` | – |
+
+All other `<textarea>` props are passed through. See the [MDN `<textarea>` reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea) for the full list.
+
+## Accessibility
+
+- Renders a native `<textarea>`, so keyboard and form behavior come from the browser. Enter adds a new line; it doesn't submit the form.
+- Give every textarea a label. Use `<Label htmlFor>` with a matching `id`, or `aria-label` when there's no visible label.
+- A disabled textarea uses the native `disabled` attribute, so it leaves the tab order and isn't submitted with the form.

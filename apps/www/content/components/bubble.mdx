@@ -1,0 +1,115 @@
+## Usage
+
+```tsx
+import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/bubble"
+```
+
+```tsx
+<Bubble variant="muted">
+  <BubbleContent>I removed the stale route from the registry.</BubbleContent>
+  <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+    <span>👍</span>
+  </BubbleReactions>
+</Bubble>
+```
+
+Bubble draws the frame around one piece of conversation. Put avatars, names, timestamps and message actions in [Message](/docs/components/message), and use Bubble inside its content.
+
+## Examples
+
+### Variants
+
+`default` is a strong primary bubble, usually for the current user. `secondary` and `muted` are neutral, `tinted` is a soft tint of `--primary`, `outline` adds a border, and `destructive` marks an error. `ghost` has no frame and no width limit, so assistant text can span the row.
+
+<ComponentPreview name="bubble-variants" />
+
+### Alignment
+
+`align="end"` moves a bubble to the end of the row. Inside a [Message](/docs/components/message), set `align` on the message instead and its bubbles follow.
+
+<ComponentPreview name="bubble-alignment" />
+
+### Group
+
+`BubbleGroup` stacks consecutive bubbles from one sender. Set `align` on each `Bubble`, not on the group.
+
+<ComponentPreview name="bubble-group-demo" />
+
+### Buttons
+
+Pass a `<button>` or `<a>` to `render` on `BubbleContent` to make the bubble interactive. It keeps the bubble's colors, adds a hover color and shows a focus ring.
+
+<ComponentPreview name="bubble-link-button" />
+
+### Reactions
+
+`BubbleReactions` overlaps the bubble's bottom edge, or the top edge with `side="top"`. `align` picks the corner. Leave extra space between bubbles that have reactions.
+
+<ComponentPreview name="bubble-reactions" />
+
+### Show more
+
+Combine with [Collapsible](/docs/components/collapsible) to shorten long content.
+
+<ComponentPreview name="bubble-collapsible" />
+
+### Tooltip
+
+Wrap a bubble in a [Tooltip](/docs/components/tooltip) to show details, such as when it was read, on hover or focus.
+
+<ComponentPreview name="bubble-tooltip" />
+
+### Popover
+
+Pair a bubble with a [Popover](/docs/components/popover) to show more on demand, such as the full error behind a failed action.
+
+<ComponentPreview name="bubble-popover" />
+
+## API Reference
+
+### Bubble
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "muted" \| "tinted" \| "outline" \| "ghost" \| "destructive"` | `"default"` |
+| `align` | `"start" \| "end"` | `"start"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="bubble"` | Always |
+| `data-variant` | Always, set to the variant |
+| `data-align` | Always, `"start"` or `"end"` |
+
+### BubbleContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | `<div />` |
+| `className` | `string` | – |
+
+All other props are passed to the rendered element. Sets `data-slot="bubble-content"`.
+
+### BubbleReactions
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `side` | `"top" \| "bottom"` | `"bottom"` |
+| `align` | `"start" \| "end"` | `"end"` |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. Sets `data-slot="bubble-reactions"`, `data-side` and `data-align`.
+
+### BubbleGroup
+
+A `<div>` that stacks bubbles with a small gap. Sets `data-slot="bubble-group"`.
+
+## Accessibility
+
+- Bubble renders plain `<div>`s with no role. Give the conversation its semantics on the surrounding container, for example with [Message Scroller](/docs/components/message-scroller).
+- A row of emoji reactions is read one glyph at a time, and `+8` reads as "plus eight". Give `BubbleReactions` `role="img"` and an `aria-label` that sums it up, so it's announced once.
+- For interactive reactions, render buttons, and give icon-only ones an `aria-label`.
+- An interactive bubble must be a real `<button>` or `<a>` through `render`, so it's focusable and has the right role. Its text is its accessible name. Pass `type="button"` to a button that isn't meant to submit a form.
+- Variants signal tone with color only. Say what went wrong in the text of a `destructive` bubble, too.

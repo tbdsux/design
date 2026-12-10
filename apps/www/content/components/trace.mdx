@@ -1,0 +1,187 @@
+## Usage
+
+```tsx
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx
+<TraceCollapsible>
+  <TraceCollapsibleTrigger>
+    <TraceLine>
+      <TraceIcon>
+        <SearchIcon />
+      </TraceIcon>
+      <TraceTitle>Searched for the build log</TraceTitle>
+    </TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>Found 12 matches in 3 files.</TraceCollapsibleContent>
+</TraceCollapsible>
+```
+
+A trace shows what an agent did, one line per step: a search, a file it read, a command it ran, a thought. A line can stay plain text, expand to show detail, or link to more. The collapsible parts are built on our [Collapsible](/docs/components/collapsible).
+
+## Examples
+
+### Line
+
+A `TraceLine` on its own is plain text, for a step with nothing more to show.
+
+<ComponentPreview name="trace-static" />
+
+### Status
+
+Set `status` on `TraceLine` to `"running"`, `"error"` or `"pending"`. Leave it unset for finished work. A running title shimmers, an error turns destructive and a pending line is dimmed, so say the state in the title too: "Running pnpm build", "Failed to run pnpm lint".
+
+<ComponentPreview name="trace-status" />
+
+### Description
+
+Put a duration, a count or a diff stat in `TraceDescription` after the title. The title truncates; the description doesn't.
+
+<ComponentPreview name="trace-description" />
+
+### Collapsible
+
+Put the `TraceLine` in a `TraceCollapsibleTrigger` and the detail in `TraceCollapsibleContent`. The trigger adds a chevron that turns when it opens.
+
+<ComponentPreview name="trace-collapsible" />
+
+### Open state
+
+Rows start closed. Pass `defaultOpen` to start open, or `open` and `onOpenChange` to control the row yourself. `TraceCollapsible` requires `onOpenChange` whenever you pass `open`.
+
+<ComponentPreview name="trace-open" />
+
+### Thinking
+
+While the model is still reasoning, show the title as [Shimmering Text](/docs/components/shimmering-text) and keep the row open. When it finishes, swap in the time it took and close the row. `aria-live` on the title tells screen readers when it changes.
+
+<ComponentPreview name="trace-thinking" />
+
+### Link
+
+Wrap the `TraceLine` in an `<a>`. For a link that opens a new tab, add an arrow icon and an `sr-only` "(opens in a new tab)" to the title.
+
+<ComponentPreview name="trace-link" />
+
+### Dialog
+
+Put the `TraceLine` in a `DialogTrigger`. The [Dialog](/docs/components/dialog) handles opening, Escape and returning focus.
+
+<ComponentPreview name="trace-dialog" />
+
+### Sheet
+
+The same, with a [Sheet](/docs/components/sheet).
+
+<ComponentPreview name="trace-sheet" />
+
+### Group
+
+`Trace` stacks rows. It also gives any link or button that wraps a `TraceLine` a focus ring.
+
+<ComponentPreview name="trace-group" />
+
+### Sources
+
+A collapsible row whose content is a `Trace` of links.
+
+<ComponentPreview name="trace-sources" />
+
+### Steps
+
+A collapsible row with step rows inside. A step can expand into its own output, such as a [Code Block](/docs/components/code-block).
+
+<ComponentPreview name="trace-steps" />
+
+### Commit
+
+A row per changed file, with the line counts in the description. Each file opens its diff in a sheet.
+
+<ComponentPreview name="trace-commit" />
+
+### Whole turn
+
+A turn summary that expands into its steps, with the reply's text between two `Trace` lists.
+
+<ComponentPreview name="trace-turn" />
+
+## API Reference
+
+### Trace
+
+A `<div>` that stacks rows and styles any `<a>` or `<button>` wrapping a `TraceLine`. Takes `className` and passes all other props through. Sets `data-slot="trace"`.
+
+### TraceLine
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `status` | `"running" \| "error" \| "pending"` | – |
+| `className` | `string` | – |
+
+All other `<span>` props are passed through.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="trace-line"` | Always |
+| `data-status` | `status` is set |
+
+### TraceIcon
+
+A `<span>` for an icon, with `aria-hidden="true"`. Sets `data-slot="trace-icon"`.
+
+### TraceTitle
+
+A `<span>` that truncates to one line. Its shimmer stops when the reader prefers reduced motion. Sets `data-slot="trace-title"`.
+
+### TraceDescription
+
+A `<span>` for secondary text with tabular numbers. Sets `data-slot="trace-description"`.
+
+### TraceCollapsible
+
+Takes every prop of [Collapsible](/docs/components/collapsible), the Base UI Collapsible root.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` |
+| `open` | `boolean` | – |
+| `onOpenChange` | `(open, eventDetails) => void` | – (required with `open`) |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | – |
+
+### TraceCollapsibleTrigger
+
+The Collapsible trigger, a `<button>`, with a chevron added after its children. Takes every prop of the Base UI Collapsible trigger.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="trace-collapsible-trigger"` | Always |
+| `data-panel-open` | The row is open |
+
+### TraceCollapsibleContent
+
+The Collapsible panel. It animates its height and wraps its children in an indented `<div>` with a border on its start side. `className` goes on that inner `<div>`; all other props go to the panel, so `keepMounted` and `hiddenUntilFound` work.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="trace-collapsible-content"` | Always |
+| `data-open` | The row is open |
+
+## Accessibility
+
+- `Trace` and `TraceLine` add no roles. A line on its own is read as text and isn't a tab stop; it takes its role and keyboard behavior from the link or trigger around it.
+- `TraceCollapsibleTrigger` is a `<button>` with `aria-expanded`, and `aria-controls` pointing at the panel while it's open. Enter and Space toggle it.
+- `TraceIcon` has `aria-hidden="true"`, so the title is the accessible name. Write it as what happened, "Edited trace.tsx", not just "trace.tsx".
+- Status is shown with color and motion, so put it in the title too.
+- A link that opens a new tab needs an `sr-only` "(opens in a new tab)" in its title.
+- `TraceCollapsibleContent` mutes its text. A block with a muted background inside it needs `text-foreground` to keep its contrast; [Code Block](/docs/components/code-block) sets its own color.

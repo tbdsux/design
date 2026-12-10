@@ -1,0 +1,85 @@
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+```
+
+```tsx
+<Label>
+  <Switch />
+  Airplane mode
+</Label>
+```
+
+Switch is built on the [Base UI Switch](https://base-ui.com/react/components/switch). It renders a `<span role="switch">` and a hidden checkbox `<input>`, so it works in forms with `name`.
+
+## Examples
+
+### Size
+
+Set `size="sm"` for a smaller switch in dense layouts.
+
+<ComponentPreview name="switch-size" />
+
+### With description
+
+Put the `id` on the switch and point the label's `htmlFor` at it. Link the description with `aria-describedby` so screen readers announce it with the switch.
+
+<ComponentPreview name="switch-description" />
+
+### Disabled
+
+`disabled` dims the switch and removes it from the tab order. A `Label` that comes after the switch, or wraps it, dims with it.
+
+<ComponentPreview name="switch-disabled" />
+
+### Controlled
+
+Pass `checked` and `onCheckedChange` to own the state. Use `defaultChecked` instead when you only need the starting value.
+
+<ComponentPreview name="switch-controlled" />
+
+### Invalid
+
+Set `aria-invalid` to show the error ring, and link the message with `aria-describedby`.
+
+<ComponentPreview name="switch-invalid" />
+
+## API Reference
+
+### Switch
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "default"` | `"default"` |
+| `checked` | `boolean` | – |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | – |
+| `disabled` | `boolean` | `false` |
+| `readOnly` | `boolean` | `false` |
+| `required` | `boolean` | `false` |
+| `name` | `string` | – |
+| `value` | `string` | – |
+| `id` | `string` | – |
+| `inputRef` | `Ref<HTMLInputElement>` | – |
+| `className` | `string \| (state) => string` | – |
+
+`id` goes on the hidden input, which is what a `<label htmlFor>` points at. Without `value`, a checked switch submits `"on"`, like a checkbox. See the [Base UI Switch API](https://base-ui.com/react/components/switch#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="switch"` | Always, for styling from a parent |
+| `data-size` | Always, set to `"sm"` or `"default"` |
+| `data-checked` | The switch is on |
+| `data-unchecked` | The switch is off |
+| `data-disabled` | The switch is disabled |
+| `data-readonly` | The switch is read-only |
+| `data-required` | The switch is required |
+
+## Accessibility
+
+- Renders `role="switch"` with `aria-checked`. Space and Enter toggle it when it has focus.
+- Label every switch. Wrap it in a `<Label>`, or give it an `id` and point a `<Label htmlFor>` at it. Base UI then links the label to the switch with `aria-labelledby`. Without a visible label, use `aria-label`.
+- A disabled switch gets `aria-disabled="true"` and leaves the tab order.
+- Focus shows a visible ring (`focus-visible:ring-3`) that follows your `--ring` token.

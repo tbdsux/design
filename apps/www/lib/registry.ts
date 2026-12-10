@@ -1,0 +1,49 @@
+import registry from "@tbdh-design/ui/registry.json"
+
+export type RegistryItem = {
+  name: string
+  type: string
+  title: string
+  description: string
+  categories?: string[]
+  dependencies?: string[]
+  registryDependencies?: string[]
+  files: { path: string; type: string; target?: string }[]
+  cssVars?: Partial<Record<"theme" | "light" | "dark", Record<string, string>>>
+  css?: Record<string, Record<string, Record<string, string>>>
+}
+
+export const registryName = registry.name
+
+const byTitle = (a: RegistryItem, b: RegistryItem) => a.title.localeCompare(b.title)
+const items = registry.items as RegistryItem[]
+
+export const components = items.filter((item) => item.type === "registry:ui").sort(byTitle)
+
+const allBlocks = items.filter((item) => item.type === "registry:block").sort(byTitle)
+
+// Blocks documented as sub-pages of a component: /docs/components/<parent>/<block>.
+export const subpages: Record<string, RegistryItem[]> = {
+  chart: allBlocks.filter((item) => item.name.startsWith("chart-")),
+  form: allBlocks.filter((item) => item.name.startsWith("form-")),
+}
+
+// Every other block, made from several components, is shown on /blocks.
+const subpageBlocks = new Set(Object.values(subpages).flat())
+export const blocks = allBlocks.filter((item) => !subpageBlocks.has(item))
+
+export const theme = items.find((item) => item.name === "theme")!
+
+export const hooks = items.filter((item) => item.type === "registry:hook").sort(byTitle)
+
+export function getComponent(name: string) {
+  return components.find((item) => item.name === name)
+}
+
+export function getSubpage(parent: string, name: string) {
+  return subpages[parent]?.find((item) => item.name === name)
+}
+
+export function getHook(name: string) {
+  return hooks.find((item) => item.name === name)
+}

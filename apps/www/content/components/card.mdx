@@ -1,0 +1,184 @@
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardMedia,
+  CardOverlay,
+  CardTitle,
+} from "@/components/ui/card"
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Card title</CardTitle>
+    <CardDescription>Card description</CardDescription>
+    <CardAction>Card action</CardAction>
+  </CardHeader>
+  <CardContent>Card content</CardContent>
+  <CardFooter>Card footer</CardFooter>
+</Card>
+```
+
+Card is plain markup. Every part renders a `<div>` and passes through all of its props, except `CardLink`, which renders an `<a>` through Base UI's [`useRender`](https://base-ui.com/react/utils/use-render) so you can swap in your router's link with the `render` prop.
+
+## Examples
+
+### Size
+
+`size="sm"` cuts the spacing from 16px to 12px and makes the title smaller. Use it for dense layouts like dashboards and sidebars.
+
+<ComponentPreview name="card-size" />
+
+### With action
+
+Put a button or badge in `CardAction`. It sits in the top-right corner of the header, next to the title and description.
+
+<ComponentPreview name="card-with-action" />
+
+### With border
+
+Add `border-b` to `CardHeader` to divide it from the content. The header adds bottom padding to match. `CardFooter` has a top border by default.
+
+<ComponentPreview name="card-with-border" />
+
+### With image
+
+Put an `<img>` or `<video>` in `CardMedia`. It reaches the card edges, and the card drops its padding when `CardMedia` is the first or last part. Set the shape with a class such as `aspect-video`; the image fills it and is cropped to fit.
+
+<ComponentPreview name="card-with-image" />
+
+### With chart
+
+`CardMedia` takes any content, not just images. Use it for a chart, map or video that should run to the card edges. For a chart with axes and labels, put it in `CardContent` instead so it keeps the padding.
+
+<ComponentPreview name="card-with-chart" />
+
+### Text over image
+
+Put a `CardOverlay` inside `CardMedia`, after the image. It covers the image with a dark gradient and sets the theme to dark inside it, so the title, description and any buttons stay readable. The text sits at the bottom. To move it to the top, add `justify-start bg-linear-to-b`. For a badge or a button on the image without the gradient, add `bg-none`.
+
+The image sets the card's size, so give `CardMedia` a shape such as `aspect-4/5`. Text that doesn't fit over the image is cut off.
+
+<ComponentPreview name="card-overlay" />
+
+### Horizontal
+
+`orientation="horizontal"` puts `CardMedia` in a column at the start of the card, at full height, with the other parts beside it. The column is 160px wide; change it with a class such as `[--card-media-width:--spacing(56)]`. The card's height comes from the text, so the image is cropped to match. Add a `min-h-*` class to the card to show more of it.
+
+<ComponentPreview name="card-horizontal" />
+
+### Responsive
+
+`orientation="responsive"` stacks the parts like a vertical card, then switches to horizontal once the card is at least 28rem (448px) wide. It responds to the card's own width, not the screen's, so it works in grids and sidebars too. Keep `aspect-video` or another shape on `CardMedia` for the stacked layout; the horizontal layout ignores it.
+
+The card becomes a CSS size container, so it no longer grows to fit its content. Give it a width, such as `w-full`, or put it in a grid or a block that sets one.
+
+<ComponentPreview name="card-responsive" />
+
+### Clickable
+
+Put a `CardLink` in `CardTitle` to make the whole card a link. A click anywhere on the card follows it, and the card shows the focus ring when the link has keyboard focus. Other links and buttons inside the card stay on top and keep working. Use `render={<Link href="..." />}` for client-side navigation.
+
+<ComponentPreview name="card-link" />
+
+### Spacing
+
+The `--card-spacing` variable sets both the padding and the gap between parts. Override it with a class such as `[--card-spacing:--spacing(6)]`. Use `-mx-(--card-spacing)` on a child to make it reach the card edges.
+
+<ComponentPreview name="card-spacing" />
+
+## API Reference
+
+### Card
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"default" \| "sm"` | `"default"` |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` |
+| `className` | `string` | – |
+
+### CardHeader
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardTitle
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardDescription
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardAction
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardMedia
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardOverlay
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+### CardLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | – |
+| `render` | `ReactElement \| (props, state) => ReactElement` | – |
+| `className` | `string` | – |
+
+All other `<a>` props are passed through.
+
+### CardFooter
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through on every part except `CardLink`.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot` | Always, on every part: `card`, `card-header`, `card-title`, `card-description`, `card-action`, `card-content`, `card-media`, `card-overlay`, `card-link` or `card-footer` |
+| `data-size` | Always on `Card`, set to `default` or `sm` |
+| `data-orientation` | Always on `Card`, set to `vertical`, `horizontal` or `responsive` |
+
+## Accessibility
+
+- Every part is a `<div>`, so a card has no role and screen readers don't treat it as a group.
+- `CardTitle` is not a heading. If the title should appear in the page outline, put a heading inside it, for example `<CardTitle><h3>Upgrade your plan</h3></CardTitle>`. It keeps the title styles.
+- Give icon-only buttons in `CardAction` an `aria-label`.
+- Give every image in `CardMedia` an `alt`. Use `alt=""` if it is only decoration, as in a clickable card where the title already says what the link is.
+- The `CardOverlay` gradient keeps text readable on most photos. On a very bright image, make it stronger with a class such as `from-black/90`, and check the contrast.
+- In a clickable card, only the `CardLink` text is the link's name. Screen readers say "Hut to hut in the Alps, link", not the whole card. Keep that text enough to know where the link goes.
+- Use one `CardLink` per card. The link covers the card, so text in it can't be selected with the mouse.
+- Other controls in a clickable card must be links or buttons to sit above the link. Give anything else, such as an input, `relative z-2`.
+- A chart drawn as SVG is not read out. Add `role="img"` and an `aria-label` that states what it shows, or describe the data in text next to it.

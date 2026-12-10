@@ -1,0 +1,42 @@
+## Usage
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+```
+
+```tsx
+<AspectRatio ratio={16 / 9}>
+  <Image src="..." alt="Image" fill className="rounded-lg object-cover" />
+</AspectRatio>
+```
+
+AspectRatio renders a `<div>` with the CSS `aspect-ratio` property set from `ratio`. Its width comes from the layout, and its height follows. It's `position: relative`, so content that fills it absolutely, such as `next/image` with `fill`, takes its size.
+
+## Examples
+
+### Square
+
+<ComponentPreview name="aspect-ratio-square" />
+
+### Portrait
+
+<ComponentPreview name="aspect-ratio-portrait" />
+
+## API Reference
+
+### AspectRatio
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `ratio` | `number` | – (required) |
+| `className` | `string` | – |
+
+All other `<div>` props are passed through. `ratio` is width divided by height, so `16 / 9` is landscape and `9 / 16` is portrait.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="aspect-ratio"` | Always, for styling from a parent |
+
+## Accessibility
+
+- AspectRatio is a plain `<div>` with no role, so it adds nothing for screen readers. Give the content inside its own accessible text, such as `alt` on an image.

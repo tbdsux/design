@@ -1,0 +1,108 @@
+## Usage
+
+```tsx
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import { z } from "zod"
+
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Form } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+const formSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters."),
+})
+
+const form = useForm({
+  resolver: zodResolver(formSchema),
+  defaultValues: { name: "" },
+})
+
+<Form onSubmit={form.handleSubmit(onSubmit)}>
+  <Controller
+    name="name"
+    control={form.control}
+    render={({ field, fieldState }) => (
+      <Field
+        name={field.name}
+        invalid={fieldState.invalid}
+        touched={fieldState.isTouched}
+        dirty={fieldState.isDirty}
+      >
+        <FieldLabel>Name</FieldLabel>
+        <Input {...field} />
+        <FieldError errors={[fieldState.error]} />
+      </Field>
+    )}
+  />
+</Form>
+```
+
+This block is a profile form built with [React Hook Form](https://react-hook-form.com) and validated with [Zod](https://zod.dev). React Hook Form keeps the values and errors, and the registry's [Form](/docs/components/form) and [Field](/docs/components/field) components show them.
+
+- **Schema.** The Zod schema describes every field and its error messages. [`zodResolver`](https://github.com/react-hook-form/resolvers#zod), from `@hookform/resolvers`, runs it whenever React Hook Form validates, and `z.infer` gives the values' type.
+- **Fields.** Each field is a [`Controller`](https://react-hook-form.com/docs/usecontroller/controller). Its `render` gets the field's value and handlers in `field` and its state in `fieldState`. Pass the state to `Field` with `invalid`, `touched` and `dirty`, and the error to `FieldError` with `errors`.
+- **Submitting.** Pass [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) to the Form's `onSubmit`, not `onFormSubmit`, so React Hook Form does the validation. It calls your function with the parsed values only when the schema passes.
+
+### Controls
+
+`Input` and `Textarea` take `{...field}` as they are. The Base UI controls don't fire native change events, so pass the value and handlers to each one:
+
+```tsx
+// Select: the value, and the blur on its trigger.
+<Select value={field.value} onValueChange={(value) => field.onChange(value ?? "")}>
+  <SelectTrigger onBlur={field.onBlur}>…</SelectTrigger>
+</Select>
+
+// Checkbox and Switch
+<Checkbox
+  checked={field.value}
+  onCheckedChange={(checked) => field.onChange(checked)}
+  onBlur={field.onBlur}
+/>
+```
+
+### Validation mode
+
+Fields are checked on submit, and again on every change after a failed submit. Set [`mode`](https://react-hook-form.com/docs/useform#mode) to `"onBlur"`, `"onTouched"` or `"onChange"` to check them sooner.
+
+```tsx
+useForm({ resolver: zodResolver(formSchema), mode: "onTouched" })
+```
+
+### Server errors
+
+Show an error from the server on a field with [`setError`](https://react-hook-form.com/docs/useform/seterror). It shows in that field's `FieldError` until the field is validated again.
+
+```tsx
+form.setError("name", { message: "That name is taken." })
+```
+
+## API Reference
+
+The block uses these from React Hook Form:
+
+| API | Used for |
+| --- | --- |
+| [`useForm`](https://react-hook-form.com/docs/useform) | Creates the form, with `resolver` and `defaultValues` |
+| [`Controller`](https://react-hook-form.com/docs/usecontroller/controller) | Connects each control and gives its `fieldState` |
+| [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) | Validates, then calls your submit function |
+| [`zodResolver`](https://github.com/react-hook-form/resolvers#zod) | Runs the Zod schema |
+
+See [Form](/docs/components/form#api-reference) and [Field](/docs/components/field#api-reference) for the registry components.
+
+## Libraries
+
+| Library | Used for |
+| --- | --- |
+| [React Hook Form](https://react-hook-form.com) ([GitHub](https://github.com/react-hook-form/react-hook-form)) | Form state, validation timing and submit |
+| [@hookform/resolvers](https://github.com/react-hook-form/resolvers) | Connects the Zod schema to React Hook Form |
+| [Zod](https://zod.dev) | The schema and its error messages |
+
+## Accessibility
+
+- `Field` links each label, control and error, and marks an invalid control with `aria-invalid`. See [Field](/docs/components/field#accessibility).
+- After a failed submit, React Hook Form moves focus to the first invalid field whose control takes `field.ref`. Here that's Name and Bio, which spread `{...field}`.
+- The result appears in a `role="status"` region, so screen readers announce it.

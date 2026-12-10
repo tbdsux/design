@@ -1,0 +1,207 @@
+## Usage
+
+```tsx
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+```
+
+```tsx
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {messages.map((message) => (
+          <MessageScrollerItem
+            key={message.id}
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            {message.text}
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+Message Scroller is the scroll container for a chat transcript, built on the headless Message Scroller from `@shadcn/react`. `MessageScrollerProvider` holds the scroll state and options, and renders no element. `MessageScroller` is the frame, `MessageScrollerViewport` the element that scrolls, and `MessageScrollerContent` the list. Put each row of the list in a `MessageScrollerItem`, markers included. `MessageScroller` fills its parent, so give the parent a height.
+
+Set `scrollAnchor` on the item that starts a turn, usually the user's message. When one is added, the viewport scrolls it near the top and leaves the end of the previous item in view. Give an item a `messageId` to jump to it or track it.
+
+The transcript opens at the end. It only follows new content with `autoScroll`: the view then keeps up with new and growing items while the reader is at the end. Scrolling away stops it, and getting back to the end, by scrolling or with `MessageScrollerButton`, starts it again.
+
+Three hooks read the provider from any component inside it, including controls outside the `MessageScroller` frame. They throw outside `MessageScrollerProvider`.
+
+```tsx
+import {
+  useMessageScroller,
+  useMessageScrollerScrollable,
+  useMessageScrollerVisibility,
+} from "@/components/ui/message-scroller"
+```
+
+```tsx
+const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScroller()
+const { start, end } = useMessageScrollerScrollable()
+const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()
+```
+
+`useMessageScroller` scrolls the transcript, `useMessageScrollerScrollable` says whether there's more to scroll in each direction, and `useMessageScrollerVisibility` says which items are in view.
+
+## Examples
+
+### Group chat
+
+Any item can be an anchor, not only the user's messages. Here the "Rocky has joined the chat" marker is the anchor: when it's added it scrolls near the top, and Rocky's reply arrives below it.
+
+<ComponentPreview name="message-scroller-group-chat" />
+
+### Opening position
+
+`defaultScrollPosition` sets where the transcript opens: `"end"` (the default), `"start"`, or `"last-anchor"`, which shows the last anchor near the top with its reply below. `"last-anchor"` falls back to the end when there's no anchor, or when the last turn already fits. Each tab here remounts the provider with a new `key`, as if the thread were opened again.
+
+<ComponentPreview name="message-scroller-opening-position" />
+
+### Scroll state
+
+`useMessageScrollerScrollable` reports whether there's more content above (`start`) and below (`end`). The badges update as you scroll. This transcript opens at the top with `defaultScrollPosition="start"`. To style the scroller itself, use its `data-scrollable` attribute.
+
+<ComponentPreview name="message-scroller-state" />
+
+## API Reference
+
+### MessageScrollerProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `autoScroll` | `boolean` | `false` |
+| `defaultScrollPosition` | `"start" \| "end" \| "last-anchor"` | `"end"` |
+| `scrollEdgeThreshold` | `number` | `8` |
+| `scrollMargin` | `number` | `0` |
+| `scrollPreviousItemPeek` | `number` | `64` |
+| `children` | `ReactNode` | – |
+
+Renders no element. Wrap the scroller and every control that uses the hooks in it. `scrollEdgeThreshold` is how many pixels from an edge still count as at the edge. `scrollMargin` is the space kept above an item that is scrolled to the top, by `scrollToMessage` or as a new anchor. `scrollPreviousItemPeek` is how much of the previous item stays in view above a new anchor.
+
+### MessageScroller
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `className` | `string` | – |
+
+Renders a `<div>` that fills its parent and holds the viewport and the button. It passes through all `<div>` props.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="message-scroller"` | Always, for styling from a parent |
+| `data-pending-scroll` | The opening position hasn't been applied yet. Only with `"end"` or `"last-anchor"`. The viewport is invisible meanwhile |
+| `data-scrollable` | There's more content in a direction. Holds `"start"`, `"end"` or `"start end"` |
+| `data-autoscrolling` | A scroll to the end is running, including while `autoScroll` follows new content |
+
+### MessageScrollerViewport
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `preserveScrollOnPrepend` | `boolean` | `true` |
+| `aria-label` | `string` | `"Messages"` |
+| `role` | `AriaRole` | `"region"` |
+| `tabIndex` | `number` | `0` |
+| `className` | `string` | – |
+
+Renders the `<div>` that scrolls. With `preserveScrollOnPrepend`, adding items above the first one, such as older messages, keeps the item you're looking at in place. It has the same `data-pending-scroll`, `data-scrollable` and `data-autoscrolling` attributes as `MessageScroller`, and `data-slot="message-scroller-viewport"`.
+
+### MessageScrollerContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `spacerClassName` | `string` | – |
+| `className` | `string` | – |
+
+Renders the list `<div>`. It has `role="log"` and `aria-relevant="additions"` unless you pass your own. After the items it renders an empty spacer that grows when an item needs room below it to scroll to the top. `spacerClassName` goes on the spacer.
+
+### MessageScrollerItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `messageId` | `string` | – |
+| `scrollAnchor` | `boolean` | `false` |
+| `className` | `string` | – |
+
+Renders a `<div>`. `messageId` lets `scrollToMessage` find the item and `useMessageScrollerVisibility` report it, so keep it stable. `scrollAnchor` marks an item that starts a turn. Items have `content-visibility: auto`, so the browser can skip rendering the ones far out of view.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="message-scroller-item"` | Always, for styling from a parent |
+| `data-message-id` | `messageId` is set. Holds the id |
+| `data-scroll-anchor` | Always. `"true"` or `"false"` |
+
+### MessageScrollerButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"start" \| "end"` | `"end"` |
+| `behavior` | `"auto" \| "instant" \| "smooth"` | `"smooth"` |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"secondary"` |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon-sm"` |
+| `render` | `ReactElement \| (props, state) => ReactElement \| null` | – |
+| `className` | `string` | – |
+
+Renders a [Button](/docs/components/button) centered at the bottom of the frame, or at the top with `direction="start"`. Clicking it scrolls to that end. It's hidden while there's nothing to scroll to in its direction. Your `onClick` runs first. Call `event.preventDefault()` in it to stop the scroll. With `autoScroll` on, scrolling to the end this way starts following again.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="message-scroller-button"` | Always, for styling from a parent |
+| `data-active` | Always. `"true"` when there's something to scroll to, otherwise `"false"` |
+| `data-direction` | Always. `"start"` or `"end"` |
+
+### useMessageScroller
+
+| Key | Type |
+| --- | --- |
+| `scrollToEnd` | `(options?) => boolean` |
+| `scrollToStart` | `(options?) => boolean` |
+| `scrollToMessage` | `(messageId: string, options?) => boolean` |
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `align` | `"start" \| "center" \| "end" \| "nearest"` | `"start"` |
+| `behavior` | `"auto" \| "instant" \| "smooth"` | `"auto"` |
+| `scrollMargin` | `number` | The provider's `scrollMargin` |
+
+`scrollToEnd` and `scrollToStart` only use `behavior`, and return `false` only before the viewport mounts. `scrollToMessage` returns `false` when no mounted item has that `messageId`. Called before any item has mounted, it waits for the item and returns `true`.
+
+### useMessageScrollerScrollable
+
+| Key | Type |
+| --- | --- |
+| `start` | `boolean` |
+| `end` | `boolean` |
+
+`start` is `true` when there's content above the view, and `end` when there's content below, by more than `scrollEdgeThreshold`. `end` stays `false` while `autoScroll` is following new content.
+
+### useMessageScrollerVisibility
+
+| Key | Type |
+| --- | --- |
+| `currentAnchorId` | `string \| null` |
+| `visibleMessageIds` | `string[]` |
+
+`visibleMessageIds` lists the items in view, in page order. `currentAnchorId` is the last anchor that has reached the top of the view, and stays set after it scrolls past. Only items with a `messageId` count. Tracking only runs while a component uses this hook.
+
+## Accessibility
+
+- `MessageScrollerViewport` has `role="region"`, `aria-label="Messages"` and `tabIndex={0}` unless you pass your own, so it's a named region that keyboard users can Tab to.
+- While the viewport has keyboard focus, `MessageScroller` shows an inset focus ring. It's inset because the frame clips anything drawn outside it.
+- Once it has focus, the browser scrolls it with the arrow keys, Page Up, Page Down, Home, End and Space. Like the wheel and touch scrolling, these keys stop `autoScroll` from following.
+- `MessageScrollerContent` has `role="log"` and `aria-relevant="additions"`, so screen readers can announce items as they're added. The spacer after the items is `aria-hidden`.
+- `MessageScrollerButton` is a `<button type="button">` named "Scroll to end" or "Scroll to start" by visually hidden text. If you pass your own children, keep a text label or add an `aria-label`.
+- While there's nothing to scroll to, the button is `inert` and has `tabIndex={-1}`, so it's out of the tab order while hidden.
+- Pressing the button moves focus to the viewport. The button turns `inert` once it has scrolled, and focus would otherwise drop to the page.

@@ -1,0 +1,87 @@
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} aria-label="Volume" />
+```
+
+Slider is built on the [Base UI Slider](https://base-ui.com/react/components/slider). It renders one thumb per value, and each thumb holds a visually hidden `<input type="range">`, so `name` works in forms. Pass a single number or a one-item array for one thumb, and an array with more values for more thumbs.
+
+## Examples
+
+### Range
+
+Pass two values for a range. Each thumb gets its own input.
+
+<ComponentPreview name="slider-range" />
+
+### Multiple thumbs
+
+Pass more values for more thumbs. Use `getAriaLabel` to give each thumb its own name.
+
+<ComponentPreview name="slider-multiple" />
+
+### Vertical
+
+Set `orientation="vertical"` and give the slider a height.
+
+<ComponentPreview name="slider-vertical" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to own the state. To label the slider with visible text, give the label an `id` and point the slider's `aria-labelledby` at it.
+
+<ComponentPreview name="slider-controlled" />
+
+### Disabled
+
+`disabled` dims the slider and removes its thumbs from the tab order.
+
+<ComponentPreview name="slider-disabled" />
+
+## API Reference
+
+### Slider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `defaultValue` | `number \| number[]` | – |
+| `value` | `number \| number[]` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `onValueCommitted` | `(value, eventDetails) => void` | – |
+| `min` | `number` | `0` |
+| `max` | `number` | `100` |
+| `step` | `number` | `1` |
+| `largeStep` | `number` | `10` |
+| `minStepsBetweenValues` | `number` | `0` |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | – |
+| `form` | `string` | – |
+| `format` | `Intl.NumberFormatOptions` | – |
+| `locale` | `Intl.LocalesArgument` | – |
+| `thumbCollisionBehavior` | `"push" \| "swap" \| "none"` | `"push"` |
+| `aria-label` | `string` | – |
+| `aria-labelledby` | `string` | – |
+| `getAriaLabel` | `(index: number) => string` | – |
+| `className` | `string \| (state) => string` | – |
+
+`aria-label` and `getAriaLabel` go on every thumb's input, and `aria-labelledby` on the root reaches them too. `getAriaLabel` wins over `aria-label`. See the [Base UI Slider API](https://base-ui.com/react/components/slider#api-reference) for the full reference.
+
+| Data attribute | Present when |
+| --- | --- |
+| `data-slot="slider"` | Always, for styling from a parent |
+| `data-orientation` | Always, set to `"horizontal"` or `"vertical"` |
+| `data-dragging` | A thumb is being dragged |
+| `data-disabled` | The slider is disabled |
+
+## Accessibility
+
+- Each thumb holds a native `<input type="range">` with `aria-valuenow`, so screen readers announce it as a slider with its value.
+- Arrow keys move a thumb by `step`. Page Up and Page Down, or Shift with an arrow key, move it by `largeStep`. Home and End jump to `min` and `max`.
+- Name every thumb. Use `aria-label`, `getAriaLabel`, or `aria-labelledby` pointing at a visible label. Without one, screen readers announce only the value.
+- In a range, Base UI adds "start range" and "end range" to each thumb's `aria-valuetext`.
+- Keyboard focus shows a ring around the thumb that follows your `--ring` token.
