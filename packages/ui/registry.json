@@ -3186,6 +3186,25 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a button to show what's typed, and an optional strength meter.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input-group",
+        "@tbdh-design/meter"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",

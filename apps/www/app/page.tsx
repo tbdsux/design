@@ -105,6 +105,7 @@ const groups = [
       "calendar",
       "input-otp",
       "otp-field",
+      "password-input",
       "phone-input",
       "tags-input",
       "color-picker",
