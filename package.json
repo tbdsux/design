@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @tbdh-design/www dev",
-    "build": "pnpm registry:build && pnpm --filter @tbdh-design/www build",
+    "build": "pnpm --filter @tbdh-design/www build",
     "start": "pnpm --filter @tbdh-design/www start",
     "registry:build": "node scripts/build-registry.mjs",
     "lint": "eslint",
