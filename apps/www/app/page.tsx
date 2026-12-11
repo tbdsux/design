@@ -112,6 +112,7 @@ const groups = [
       "color-picker",
       "rating",
       "dropzone",
+      "image-crop",
       "signature-pad",
       "toggle",
       "toggle-group",

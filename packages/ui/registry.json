@@ -3239,6 +3239,21 @@
       ]
     },
     {
+      "name": "image-crop",
+      "type": "registry:ui",
+      "title": "Image Crop",
+      "description": "Drag and resize a box over an image to pick the part to keep, at any shape or a fixed aspect ratio.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/image-crop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",
