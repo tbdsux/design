@@ -108,6 +108,7 @@ const groups = [
       "password-input",
       "phone-input",
       "tags-input",
+      "mention-input",
       "color-picker",
       "rating",
       "dropzone",

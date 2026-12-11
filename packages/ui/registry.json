@@ -3205,6 +3205,22 @@
       ]
     },
     {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention Input",
+      "description": "A textarea that suggests people after @ and commands after /, or any trigger you set.",
+      "registryDependencies": [
+        "@tbdh-design/textarea",
+        "@tbdh-design/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",
