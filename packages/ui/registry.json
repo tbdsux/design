@@ -3254,6 +3254,25 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "A searchable grid of emoji by category, with skin tones, built on Frimousse.",
+      "dependencies": [
+        "cn",
+        "frimousse"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",

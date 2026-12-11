@@ -110,6 +110,7 @@ const groups = [
       "tags-input",
       "mention-input",
       "color-picker",
+      "emoji-picker",
       "rating",
       "dropzone",
       "image-crop",
