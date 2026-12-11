@@ -1,0 +1,35 @@
+## Usage
+
+```tsx
+import { SignaturePad } from "@/components/ui/signature-pad"
+```
+
+```tsx
+<SignaturePad name="signature" onValueChange={setSignature} />
+```
+
+Signature Pad is a canvas you draw on with a mouse, pen or finger. Each stroke is smoothed, and the canvas redraws at the screen's pixel density, so lines stay sharp on any display and when the pad changes size.
+
+The value is a PNG [data URL](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data), such as `data:image/png;base64,…`, with a transparent background. `onValueChange` gets it after each stroke, and an empty string when the pad is cleared. With `name`, a hidden input sends it with the form. Resetting the form, as React does after a form action, clears the pad.
+
+The ink is the pad's text color, `text-foreground`, so it follows the theme, and the pad redraws when the theme changes. The value keeps the color it was drawn in. In dark mode that is light ink, which won't show on a white page. If you print or store the signature, set a fixed color with a class such as `[&_canvas]:text-black`.
+
+## API Reference
+
+### SignaturePad
+
+Takes the props of a `<div>`. `className` sets the size, `h-40` and full width by default.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onValueChange` | `(value: string) => void` | – |
+| `name` | `string` | – |
+| `disabled` | `boolean` | – |
+| `placeholder` | `string` | `"Sign here"` |
+| `aria-label` | `string` | `"Signature"` |
+
+## Accessibility
+
+- The canvas is an image named by `aria-label`, and the Clear button is a real button you can reach with Tab.
+- Drawing needs a pointer, so keyboard and screen reader users can't sign this way. Offer another way to sign next to it, such as a field to type their full name.
+- `touch-action: none` on the canvas lets a finger draw instead of scrolling the page.

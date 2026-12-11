@@ -3221,6 +3221,24 @@
       ]
     },
     {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "A box to draw a signature in with a mouse, pen or finger, which gives you a PNG.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",
