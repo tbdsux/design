@@ -3186,6 +3186,93 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a button to show what's typed, and an optional strength meter.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/input-group",
+        "@tbdh-design/meter"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention Input",
+      "description": "A textarea that suggests people after @ and commands after /, or any trigger you set.",
+      "registryDependencies": [
+        "@tbdh-design/textarea",
+        "@tbdh-design/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "A box to draw a signature in with a mouse, pen or finger, which gives you a PNG.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-crop",
+      "type": "registry:ui",
+      "title": "Image Crop",
+      "description": "Drag and resize a box over an image to pick the part to keep, at any shape or a fixed aspect ratio.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/image-crop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "A searchable grid of emoji by category, with skin tones, built on Frimousse.",
+      "dependencies": [
+        "cn",
+        "frimousse"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-copy-to-clipboard",
       "type": "registry:hook",
       "title": "useCopyToClipboard",

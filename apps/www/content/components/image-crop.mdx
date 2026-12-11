@@ -1,0 +1,50 @@
+## Usage
+
+```tsx
+import { cropImage, ImageCrop, type CropArea } from "@/components/ui/image-crop"
+```
+
+```tsx
+const [area, setArea] = useState<CropArea | null>(null)
+
+<ImageCrop src={src} alt="Profile photo" aspect={1} onCropChange={setArea} />
+
+// Later, such as when the form is sent:
+const blob = await cropImage(src, area)
+```
+
+Image Crop shows an image with a box over it. Drag the box to move it, and drag a corner to resize it. Outside the box, the image is dimmed. The box starts centered, covering 80% of the image, and starts over when `src` or `aspect` changes.
+
+`onCropChange` gets the box in the image's natural pixels, `{ x, y, width, height }`, as it moves. It doesn't draw the cropped image, which is slow for a large photo. Call `cropImage(src, area)` once you need it: it returns a PNG `Blob` to upload or to show with `URL.createObjectURL`. Pass a type such as `"image/jpeg"` as the third argument for a smaller file.
+
+`cropImage` reads the image through a canvas. A file the user picked, as a `blob:` URL, always works. An image from another origin needs CORS headers that allow it, or the browser blocks the read. Pass `crossOrigin="anonymous"` to `ImageCrop` for those too: `cropImage` loads the image again in CORS mode, and some hosts, such as S3 without `Vary: Origin`, let the browser reuse the copy it already has without CORS headers, which fails.
+
+## Examples
+
+### Aspect ratio
+
+`aspect` is the width divided by the height, such as `1` for a square avatar or `16 / 9` for a banner. Resizing keeps that shape.
+
+<ComponentPreview name="image-crop-aspect" />
+
+## API Reference
+
+### ImageCrop
+
+Takes the props of an `<img>`, such as `src`, `alt` and `crossOrigin`. `className` goes on the wrapper; set a height limit there, such as `max-h-72`, and the image fits inside it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `aspect` | `number` | – |
+| `onCropChange` | `(area: CropArea) => void` | – |
+
+Without `aspect`, the box can take any shape.
+
+### cropImage
+
+`cropImage(src: string, area: CropArea, type?: string): Promise<Blob>`
+
+## Accessibility
+
+- The box is a focusable group named "Crop area". The arrow keys move it by 1% of the image, and Shift with the arrow keys resizes it from the bottom-right corner. Its description tells screen readers so.
+- The `alt` text is required for the image, as on any `<img>`.

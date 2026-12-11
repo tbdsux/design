@@ -1,0 +1,54 @@
+## Usage
+
+```tsx
+import { MentionInput } from "@/components/ui/mention-input"
+```
+
+```tsx
+<MentionInput
+  aria-label="Comment"
+  triggers={{
+    "@": [{ value: "ada", label: "Ada Lovelace" }],
+    "/": [{ value: "close", label: "Close the issue" }],
+  }}
+/>
+```
+
+Mention Input is a [Textarea](/docs/components/textarea) that opens a list of suggestions when you type a trigger character at the start of a word. Typing more filters the list by value and label. Picking one replaces what you typed with the trigger and the value, such as `@ada `, followed by a space.
+
+`triggers` maps each character to its suggestions, so `@` can suggest people and `/` commands, or `#` issues and `:` emoji. A trigger in the middle of a word, as in `a@b.com` or `and/or`, doesn't open the list.
+
+The value is plain text. To find who was mentioned, look for the trigger and a value in it, such as with `/(?:^|\s)@(\w+)/g`, when the form is sent. Like the component, it skips an `@` inside a word, as in an email address.
+
+## API Reference
+
+### MentionInput
+
+Takes the props of a `<textarea>`, such as `name`, `placeholder`, `rows`, `onKeyDown` and `aria-*`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `triggers` | `Record<string, MentionItem[]>` | – |
+| `value` | `string` | – |
+| `defaultValue` | `string` | `""` |
+| `onValueChange` | `(value: string) => void` | – |
+
+`triggers` is required. Each key is one character.
+
+### MentionItem
+
+| Field | Type | |
+| --- | --- | --- |
+| `value` | `string` | Inserted after the trigger. Keep it free of spaces. |
+| `label` | `string` | Shown next to the value and searched too, such as a full name. |
+
+The list opens below the textarea, at full width, and shows every match. For a long list, filter `triggers` yourself as the value changes.
+
+## Accessibility
+
+- While the list is open, ArrowDown and ArrowUp move through it, Enter or Tab inserts the highlighted suggestion, and Escape closes it until you type again. Shift+Tab leaves the field as usual.
+- Those keys call `preventDefault()` before your `onKeyDown` runs, so a handler that sends the message on Enter should skip events where `event.defaultPrevented` is true.
+- The textarea has `aria-autocomplete="list"`, points to the open list with `aria-controls`, and to the highlighted suggestion with `aria-activedescendant`, so screen readers read each suggestion as you move.
+- The list is a `listbox` named "Suggestions" with an `option` for each suggestion.
+- Focus never leaves the textarea, so typing carries on where it was.
+- Name the textarea with a `<label>` or `aria-label`.

@@ -1,0 +1,67 @@
+## Usage
+
+```tsx
+import {
+  EmojiPicker,
+  EmojiPickerContent,
+  EmojiPickerFooter,
+  EmojiPickerSearch,
+} from "@/components/ui/emoji-picker"
+```
+
+```tsx
+<EmojiPicker onEmojiSelect={({ emoji }) => insert(emoji)}>
+  <EmojiPickerSearch />
+  <EmojiPickerContent />
+  <EmojiPickerFooter />
+</EmojiPicker>
+```
+
+Emoji Picker is built on [Frimousse](https://frimousse.liveblocks.io). It lists every emoji by category, with search by name and keyword, and draws only the rows on screen, so it stays fast with thousands of emoji.
+
+The emoji data comes from [Emojibase](https://emojibase.dev) on the jsDelivr CDN the first time a picker opens, and is cached in the browser after that. To serve it yourself, such as for an app that runs offline, host the `emojibase-data` files and pass their URL as `emojibaseUrl`.
+
+## Examples
+
+### Popover
+
+Put the picker in a [Popover](/docs/components/popover) with no padding, and close it when an emoji is picked.
+
+<ComponentPreview name="emoji-picker-popover" />
+
+## API Reference
+
+### EmojiPicker
+
+Takes the props of a `<div>`. `className` sets the size, `h-80` by default; the width follows the number of columns.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onEmojiSelect` | `({ emoji, label }) => void` | – |
+| `locale` | `string` | `"en"` |
+| `columns` | `number` | `9` |
+| `skinTone` | `"none" \| "light" \| "medium-light" \| "medium" \| "medium-dark" \| "dark"` | `"none"` |
+| `emojiVersion` | `number` | – |
+| `emojibaseUrl` | `string` | – |
+
+`locale` sets the language of names and search, such as `"fr"` or `"ja"`. `emojiVersion` leaves out emoji newer than that Emoji version, for systems whose fonts don't have them yet; without it, the picker checks what the system can draw.
+
+See the [Frimousse API](https://frimousse.liveblocks.io/docs) for the full reference.
+
+### EmojiPickerSearch
+
+Takes the props of an `<input>`.
+
+### EmojiPickerContent
+
+The scrolling grid, with a spinner while the data loads and a message when the search finds nothing.
+
+### EmojiPickerFooter
+
+Shows the emoji under the pointer or keyboard focus with its name, and a button that cycles the skin tone.
+
+## Accessibility
+
+- The grid has `role="grid"`, with each emoji a button named by its label, such as "grinning face".
+- With focus in the search field, the arrow keys move through the emoji and Enter picks the highlighted one, so you can search and pick without leaving the keyboard.
+- The skin tone button is named "Change skin tone".
