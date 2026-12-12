@@ -121,6 +121,9 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Displays a button or a component that looks like a button.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -138,6 +141,9 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "An image that represents a user, with a fallback for when it fails to load.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -154,6 +160,9 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Displays a small status label.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -188,6 +197,9 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Shows the path to the current page as a list of links.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -204,6 +216,9 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Groups related content with a header, body and footer.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -220,6 +235,9 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A control that toggles between checked and unchecked.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -241,6 +259,9 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A window overlaid on the page that blocks the content behind it.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -260,6 +281,9 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "A text field for user input.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -276,6 +300,9 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "An accessible label for a form control.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -291,6 +318,9 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Visually or semantically separates content.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -307,6 +337,9 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -326,6 +359,9 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "A control that toggles a setting on or off.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -342,6 +378,9 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Switches between panels of content, one shown at a time.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -359,6 +398,9 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line text field.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -375,6 +417,9 @@
       "type": "registry:ui",
       "title": "Input Group",
       "description": "Adds icons, text, buttons and other addons to an input or textarea.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -396,6 +441,9 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "A searchable menu of commands, inline or in a dialog.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "cmdk",
         "cn"
@@ -416,6 +464,9 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "An input with a filterable list of suggestions.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -436,6 +487,9 @@
       "type": "registry:ui",
       "title": "Calendar",
       "description": "A month grid for picking a single date or a range of dates.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn",
@@ -457,6 +511,9 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Shows rich content in a floating panel anchored to a trigger.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -473,6 +530,9 @@
       "type": "registry:ui",
       "title": "Date Picker",
       "description": "A button that opens a calendar in a popover to pick a date, plus a time field and a combined date and time picker.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "cn",
         "date-fns",
@@ -497,6 +557,9 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "Displays a list of options for the user to pick from, triggered by a button.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -513,6 +576,9 @@
       "type": "registry:ui",
       "title": "Drawer",
       "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -529,6 +595,9 @@
       "type": "registry:ui",
       "title": "Responsive Dialog",
       "description": "A dialog on tablets and larger screens that becomes a drawer on phones.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -550,6 +619,9 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "Displays a menu of actions or options, opened from a button.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -566,6 +638,9 @@
       "type": "registry:ui",
       "title": "Button Group",
       "description": "Groups related buttons and inputs into a single connected control.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -587,6 +662,9 @@
       "type": "registry:ui",
       "title": "Empty",
       "description": "Shows an empty state with an icon, message and actions.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -603,6 +681,9 @@
       "type": "registry:ui",
       "title": "Field",
       "description": "Combines a label, control, help text and error message into an accessible form field.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -624,6 +705,9 @@
       "type": "registry:ui",
       "title": "Form",
       "description": "Collects field values, runs their validation on submit and shows errors returned by a server.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1843,6 +1927,9 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Displays a callout for user attention.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -1876,6 +1963,9 @@
       "type": "registry:ui",
       "title": "Alert Dialog",
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1895,6 +1985,9 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "Shows how far a task has got, as a progress bar.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1926,6 +2019,9 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "A placeholder shown while content is loading.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -1941,6 +2037,9 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "An indicator that shows a loading state.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -1956,6 +2055,9 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "A short label that appears when an element is hovered or focused.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1972,6 +2074,9 @@
       "type": "registry:ui",
       "title": "Hover Card",
       "description": "Shows a preview of the content behind a link when it is hovered or focused.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -1988,6 +2093,9 @@
       "type": "registry:ui",
       "title": "Context Menu",
       "description": "A menu of actions that opens on right click or long press.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2004,6 +2112,9 @@
       "type": "registry:ui",
       "title": "Menubar",
       "description": "A row of menus, like the one at the top of a desktop app.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2023,6 +2134,9 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "A panel that expands and collapses when its trigger is pressed.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2038,6 +2152,9 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "A stack of headings that each expand to reveal a section of content.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2054,6 +2171,9 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Links to the pages of a list, with previous and next links.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2074,6 +2194,9 @@
       "type": "registry:ui",
       "title": "Navigation Menu",
       "description": "A menu of links for navigating a website, with panels that open from the top-level items.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2091,6 +2214,9 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "A set of options where only one can be selected at a time.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2107,6 +2233,9 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Picks a value, or a range of values, by dragging a thumb along a track.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2123,6 +2252,9 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "A two-state button that can be on or off.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2140,6 +2272,9 @@
       "type": "registry:ui",
       "title": "Toggle Group",
       "description": "A set of toggle buttons where one or more can be on.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2160,6 +2295,9 @@
       "type": "registry:ui",
       "title": "Segmented Control",
       "description": "A row of options with a pill that slides to the selected one.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2177,6 +2315,9 @@
       "type": "registry:ui",
       "title": "Native Select",
       "description": "A styled native select element.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2192,6 +2333,9 @@
       "type": "registry:ui",
       "title": "Input OTP",
       "description": "An input for one-time passwords, split into one slot per character.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "cn",
         "input-otp"
@@ -2208,6 +2352,9 @@
       "type": "registry:ui",
       "title": "OTP Field",
       "description": "An input for one-time passwords, with one native input per character.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2224,6 +2371,9 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Shows a key or key combination from the keyboard.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2239,6 +2389,9 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "Keeps content at a set width-to-height ratio.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2254,6 +2407,9 @@
       "type": "registry:ui",
       "title": "Masonry",
       "description": "Stacks items of different heights into columns without gaps, in row or column order.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2270,6 +2426,9 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "A table for rows of data, with a header, footer and caption.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2285,6 +2444,9 @@
       "type": "registry:ui",
       "title": "Scroll Area",
       "description": "A scrollable region with custom scrollbars that match the theme.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2301,6 +2463,9 @@
       "type": "registry:ui",
       "title": "Resizable",
       "description": "Panels that users can resize by dragging or with the keyboard.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "cn",
         "react-resizable-panels"
@@ -2317,6 +2482,9 @@
       "type": "registry:ui",
       "title": "Item",
       "description": "A row of content with media, a title, a description and actions.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2337,6 +2505,9 @@
       "type": "registry:ui",
       "title": "Sonner",
       "description": "Toast notifications from the Sonner library. Call toast() from anywhere for typed, promise and positioned toasts with no markup to compose.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "next-themes",
         "sonner"
@@ -2353,6 +2524,9 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "Toast notifications built on Base UI Toast, from composable parts you can restyle or rearrange, with F6 to reach them from the keyboard.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2389,6 +2563,9 @@
       "type": "registry:ui",
       "title": "Carousel",
       "description": "A slideshow of content that moves with buttons, swipes or arrow keys.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn",
@@ -2409,6 +2586,9 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "Recharts charts that take their colors, labels and tooltips from a shared config.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn",
         "recharts"
@@ -2425,6 +2605,9 @@
       "type": "registry:ui",
       "title": "Direction",
       "description": "Tells the components inside it whether text runs left-to-right or right-to-left, so keyboard navigation and popup placement follow it.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2440,6 +2623,9 @@
       "type": "registry:ui",
       "title": "Data Table",
       "description": "Sortable, filterable and paginated tables built on TanStack Table and our Table.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@base-ui/react",
         "@tanstack/react-table",
@@ -2475,6 +2661,9 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "A composable app sidebar that collapses to icons or off-canvas on desktop and opens as a sheet on mobile.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2552,6 +2741,9 @@
       "type": "registry:ui",
       "title": "Bubble",
       "description": "Frames a piece of conversation, such as a chat message, in a bubble.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2569,6 +2761,9 @@
       "type": "registry:ui",
       "title": "Marker",
       "description": "A short inline note in a conversation, such as a status, a date separator or a system event.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2586,6 +2781,9 @@
       "type": "registry:ui",
       "title": "Attachment",
       "description": "Shows a file or image attached to a message, with its upload state and actions.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2606,6 +2804,9 @@
       "type": "registry:ui",
       "title": "Message",
       "description": "Lays out one chat message: avatar, header, content and footer, aligned to its sender.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2621,6 +2822,9 @@
       "type": "registry:ui",
       "title": "Message Scroller",
       "description": "A scroll container for chat that follows new messages and keeps the reader's place.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "@shadcn/react",
         "cn"
@@ -2640,6 +2844,9 @@
       "type": "registry:ui",
       "title": "Code Block",
       "description": "Displays code with a header, copy button, line numbers and line highlights.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -2661,6 +2868,9 @@
       "type": "registry:ui",
       "title": "Trace",
       "description": "Shows the steps an agent took, such as tool calls and reasoning, as lines that can expand.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2679,6 +2889,9 @@
       "type": "registry:ui",
       "title": "Questionnaire",
       "description": "Asks a series of questions one at a time, with choices, free-text answers and keyboard shortcuts.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "@shadcn/react",
         "cn"
@@ -2703,6 +2916,9 @@
       "type": "registry:ui",
       "title": "Number Field",
       "description": "A numeric input with buttons to step the value up and down, and a label you can drag to change it.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2719,6 +2935,9 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "Shows a measurement within a known range, such as disk space used, as a bar.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2735,6 +2954,9 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "description": "A row of buttons and controls that the arrow keys move between, as one stop in the Tab order.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2756,6 +2978,9 @@
       "type": "registry:ui",
       "title": "Autocomplete",
       "description": "A text input that suggests values as you type, while still accepting your own text.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2775,6 +3000,9 @@
       "type": "registry:ui",
       "title": "Checkbox Group",
       "description": "Keeps a set of checkboxes' values in one array, with an optional box that checks them all.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2794,6 +3022,9 @@
       "type": "registry:ui",
       "title": "Shimmering Text",
       "description": "Sweeps a highlight across a line of text, to show that work is in progress.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn",
@@ -2811,6 +3042,9 @@
       "type": "registry:ui",
       "title": "Prompt Input",
       "description": "The box for typing a message to an assistant, with Enter to send and a button that stops a reply.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2830,6 +3064,9 @@
       "type": "registry:ui",
       "title": "Citation",
       "description": "A numbered link to a source in an answer, with a preview of the source on hover.",
+      "categories": [
+        "AI"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2848,6 +3085,9 @@
       "type": "registry:ui",
       "title": "Rating",
       "description": "A row of stars for picking or showing a score, built as a radio group.",
+      "categories": [
+        "Selection"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2864,6 +3104,9 @@
       "type": "registry:ui",
       "title": "Tags Input",
       "description": "A text input that turns each entry into a removable tag.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2882,6 +3125,9 @@
       "type": "registry:ui",
       "title": "Dropzone",
       "description": "An area to drop files onto or click to pick them, which checks them against accept.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2897,6 +3143,9 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "Shows the steps of a process, which are done and which one is current.",
+      "categories": [
+        "Navigation"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2912,6 +3161,9 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "A list of dated events, joined by a line, that can mark progress.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2928,6 +3180,9 @@
       "type": "registry:ui",
       "title": "Tree View",
       "description": "A list of nested items that expand and collapse, such as files and folders.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -2943,6 +3198,9 @@
       "type": "registry:ui",
       "title": "Color Picker",
       "description": "A set of color swatches to choose from, with an optional custom color.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -2963,6 +3221,9 @@
       "type": "registry:ui",
       "title": "Stat Card",
       "description": "A card for one metric: a label, an animated value, a change badge and an optional sparkline.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@number-flow/react",
         "cn",
@@ -2985,6 +3246,9 @@
       "type": "registry:ui",
       "title": "Banner",
       "description": "A full-width bar for an announcement, with an optional icon, action and dismiss button.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -3021,6 +3285,9 @@
       "type": "registry:ui",
       "title": "Status Dot",
       "description": "A small colored dot that shows whether someone or something is online, away, busy or offline.",
+      "categories": [
+        "Common"
+      ],
       "dependencies": [
         "class-variance-authority",
         "cn"
@@ -3051,6 +3318,9 @@
       "type": "registry:ui",
       "title": "Relative Time",
       "description": "Shows a date as \"3 minutes ago\" or \"in 2 days\", keeps it current, and shows the full date in a tooltip.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -3074,6 +3344,9 @@
       "type": "registry:ui",
       "title": "Install Snippet",
       "description": "An install command with a tab for each package manager (npm, pnpm, yarn and bun) and a copy button.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -3094,6 +3367,9 @@
       "type": "registry:ui",
       "title": "Tour",
       "description": "Walks people through a page one step at a time, with a popover pointing at each element.",
+      "categories": [
+        "Overlays"
+      ],
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -3115,6 +3391,9 @@
       "type": "registry:ui",
       "title": "Sortable",
       "description": "A list you reorder by dragging with a pointer or moving with the keyboard.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@dnd-kit/dom",
         "@dnd-kit/helpers",
@@ -3136,6 +3415,9 @@
       "type": "registry:ui",
       "title": "Kanban",
       "description": "A board of columns whose cards you drag, or move with the keyboard, within and between columns.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "@dnd-kit/react",
         "cn"
@@ -3155,6 +3437,9 @@
       "type": "registry:ui",
       "title": "Phone Input",
       "description": "A phone number field with a searchable country picker that formats the number as you type.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "libphonenumber-js"
       ],
@@ -3174,6 +3459,9 @@
       "type": "registry:ui",
       "title": "QR Code",
       "description": "An SVG QR code for a link or text, with your colors and an optional logo in the middle.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "cn",
         "qrcode.react"
@@ -3190,6 +3478,9 @@
       "type": "registry:ui",
       "title": "Password Input",
       "description": "A password field with a button to show what's typed, and an optional strength meter.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -3209,6 +3500,9 @@
       "type": "registry:ui",
       "title": "Mention Input",
       "description": "A textarea that suggests people after @ and commands after /, or any trigger you set.",
+      "categories": [
+        "Inputs"
+      ],
       "registryDependencies": [
         "@tbdh-design/textarea",
         "@tbdh-design/use-controllable-state"
@@ -3225,6 +3519,9 @@
       "type": "registry:ui",
       "title": "Signature Pad",
       "description": "A box to draw a signature in with a mouse, pen or finger, which gives you a PNG.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -3243,6 +3540,9 @@
       "type": "registry:ui",
       "title": "Image Crop",
       "description": "Drag and resize a box over an image to pick the part to keep, at any shape or a fixed aspect ratio.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "cn"
       ],
@@ -3258,6 +3558,9 @@
       "type": "registry:ui",
       "title": "Emoji Picker",
       "description": "A searchable grid of emoji by category, with skin tones, built on Frimousse.",
+      "categories": [
+        "Pickers"
+      ],
       "dependencies": [
         "cn",
         "frimousse"
