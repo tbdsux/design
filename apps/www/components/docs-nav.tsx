@@ -6,11 +6,23 @@ import { usePathname } from "next/navigation"
 
 import { pages } from "@/lib/docs"
 import { cn } from "@/lib/utils"
-import { components, hooks, subpages } from "@/lib/registry"
+import { componentCategories, hooks, subpages } from "@/lib/registry"
 
-const sections = [
+type Section = {
+  title: string
+  base: string
+  items: { name: string; title: string }[]
+  subpages?: typeof subpages
+}
+
+const sections: Section[] = [
   { title: "Overview", base: "/docs", items: pages },
-  { title: "Components", base: "/docs/components", items: components, subpages },
+  ...componentCategories.map(([title, items = []]) => ({
+    title,
+    base: "/docs/components",
+    items,
+    subpages,
+  })),
   { title: "Hooks", base: "/docs/hooks", items: hooks },
 ]
 
@@ -34,8 +46,11 @@ export function DocsNav() {
   return (
     <nav aria-label="Docs" className="flex flex-col gap-1">
       {sections.map((section) => (
-        <div key={section.title} className="flex flex-col gap-1 not-first:pt-5">
-          <div className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+        <div
+          key={section.title}
+          className="flex flex-col gap-1 not-first:mt-4 not-first:border-t not-first:pt-4"
+        >
+          <div className="px-2 pb-1 text-xs font-semibold text-foreground">
             {section.title}
           </div>
           <div className="flex flex-wrap gap-1 md:flex-col">

@@ -20,6 +20,26 @@ const items = registry.items as RegistryItem[]
 
 export const components = items.filter((item) => item.type === "registry:ui").sort(byTitle)
 
+// Sidebar order of component categories; one not listed here goes last.
+const categoryOrder = [
+  "Common",
+  "Inputs",
+  "Selection",
+  "Pickers",
+  "Overlays",
+  "Navigation",
+  "Feedback",
+  "Layout",
+  "Data display",
+  "AI",
+]
+const rank = (category: string) =>
+  categoryOrder.includes(category) ? categoryOrder.indexOf(category) : categoryOrder.length
+
+export const componentCategories = Object.entries(
+  Object.groupBy(components, (item) => item.categories?.[0] ?? "Other")
+).sort(([a], [b]) => rank(a) - rank(b))
+
 const allBlocks = items.filter((item) => item.type === "registry:block").sort(byTitle)
 
 // Blocks documented as sub-pages of a component: /docs/components/<parent>/<block>.
