@@ -1,0 +1,44 @@
+## Usage
+
+```tsx
+import { SaveBar } from "@/components/ui/save-bar"
+```
+
+```tsx
+const dirty = draft.name !== saved.name
+
+<SaveBar open={dirty}>
+  <p>Careful, you have unsaved changes!</p>
+  <Button variant="ghost" onClick={() => setDraft(saved)}>
+    Reset
+  </Button>
+  <Button onClick={() => setSaved(draft)}>Save changes</Button>
+</SaveBar>
+```
+
+Save Bar is the bar a settings page shows once something has changed, with buttons to undo the changes or save them. Keep the saved values and the edited ones apart, and set `open` while they differ. It slides up when `open` turns true and back down when it turns false, such as after a save or a reset.
+
+Lay out the content as a row: text first, then buttons. The text goes on a `<p>`, which pushes the buttons to the end. When the bar is narrower than 24rem, such as on a phone, the text takes its own line and the buttons go under it.
+
+The bar floats at the bottom of the viewport. To keep it inside one panel, such as the content area next to a settings sidebar, make the panel `relative` and pass `className="absolute"`, as the demo does. Leave room under the last field, such as with padding, so the bar doesn't cover it.
+
+## API Reference
+
+### SaveBar
+
+A `<div role="region">`. Takes the props of a `<div>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `open` | `boolean` | – |
+| `aria-label` | `string` | `"Unsaved changes"` |
+
+`open` is required. The bar has `data-open` or `data-closed`, so you can style either state.
+
+## Accessibility
+
+- The bar is a region landmark named by `aria-label`, so screen readers can jump to it.
+- Showing the bar doesn't move focus. Instead, a hidden `role="status"` reads out its `aria-label`, such as "Unsaved changes", each time it opens.
+- While closed, the bar is `inert`: its buttons are out of the Tab order and hidden from screen readers.
+- When the bar closes with focus on one of its buttons, such as after Save, focus goes back to where it came from, usually the field last changed.
+- The slide turns off when the user prefers reduced motion.
