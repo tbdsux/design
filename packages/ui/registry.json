@@ -112,6 +112,9 @@
           },
           "[data-density=comfortable]": {
             "--spacing": "0.28125rem"
+          },
+          ":is(button, [role=button]):not(:disabled, [aria-disabled=true], a[href])": {
+            "cursor": "var(--button-cursor, default)"
           }
         }
       }

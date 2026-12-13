@@ -76,7 +76,7 @@ function Thumbnails() {
           aria-current={index === selectedIndex || undefined}
           data-active={index === selectedIndex || undefined}
           onClick={() => scrollTo(index)}
-          className="cursor-pointer overflow-hidden rounded-md opacity-50 ring-offset-2 ring-offset-background transition-opacity outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:opacity-100 data-active:ring-2 data-active:ring-foreground"
+          className="overflow-hidden rounded-md opacity-50 ring-offset-2 ring-offset-background transition-opacity outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:opacity-100 data-active:ring-2 data-active:ring-foreground"
         >
           <Image
             src={photo.src}

@@ -212,7 +212,7 @@ function ColorPickerInput({
         data-checked={checked || undefined}
         disabled={disabled}
         aria-label={ariaLabel}
-        className={cn(swatchClassName, "cursor-pointer", className)}
+        className={cn(swatchClassName, className)}
         style={{
           background: color
             ? color

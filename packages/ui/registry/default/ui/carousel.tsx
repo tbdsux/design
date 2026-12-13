@@ -311,7 +311,7 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
           aria-label={`Go to slide ${index + 1}`}
           aria-current={index === selectedIndex || undefined}
           data-active={index === selectedIndex || undefined}
-          className="group/dot flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="group/dot flex h-6 min-w-6 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           onClick={() => scrollTo(index)}
         >
           <span className="h-2 w-2 rounded-full bg-foreground/25 transition-all group-hover/dot:bg-foreground/50 group-data-active/dot:w-5 group-data-active/dot:bg-foreground" />

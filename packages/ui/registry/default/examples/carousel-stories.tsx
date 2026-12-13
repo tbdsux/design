@@ -90,7 +90,7 @@ function StoryPills() {
           aria-label={`Go to slide ${index + 1}`}
           aria-current={index === selectedIndex || undefined}
           onClick={() => scrollTo(index)}
-          className="flex h-6 flex-1 cursor-pointer items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="flex h-6 flex-1 items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <span
             className={cn(
