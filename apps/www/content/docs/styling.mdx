@@ -9,6 +9,7 @@ Components are styled with Tailwind CSS v4 utility classes. Their colors, shadow
 - **Elevation.** A softer, two-layer shadow scale that still shows in dark mode.
 - **Motion.** Easing curves that start fast and settle slowly.
 - **Density.** A `data-density` attribute that makes everything inside it tighter or roomier.
+- **Button cursor.** A `--button-cursor` token for the arrow or the pointing hand on buttons.
 
 ```bash
 npx shadcn@latest add @tbdh-design/theme
@@ -186,6 +187,11 @@ Here is the full global CSS file with the theme installed, `app/globals.css` in 
   }
   [data-density="comfortable"] {
     --spacing: 0.28125rem;
+  }
+
+  /* Button cursor */
+  :is(button, [role="button"]):not(:disabled, [aria-disabled="true"], a[href]) {
+    cursor: var(--button-cursor, default);
   }
 }
 ```
@@ -415,6 +421,18 @@ Controls still line up at every density, because they all scale by the same amou
 To make one part of a page denser, such as a data table, put `data-density` on its wrapper. Set `data-density="default"` on an element inside it to go back.
 
 Menus, popovers, selects, dialogs and toasts render at the end of `<body>`, outside the element you set it on. They only follow the density when it's on `<html>` or `<body>`.
+
+## Button cursor
+
+Buttons show the arrow cursor, like native apps and Tailwind's default. For the pointing hand instead, set `--button-cursor` in `:root`:
+
+```css
+:root {
+  --button-cursor: pointer;
+}
+```
+
+It covers every `<button>` and `role="button"` element, so menu triggers, tabs, toggles and the like follow it too. Disabled buttons keep the arrow, and buttons rendered as links keep the hand. Menu, select and list items aren't buttons, so they keep the arrow, as native menus do.
 
 ## Dark mode
 

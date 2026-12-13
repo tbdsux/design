@@ -73,6 +73,7 @@ const colors: Record<string, { label: string; light?: Lch; dark?: Lch }> = {
 
 const radii = ["0rem", "0.3rem", "0.5rem", "0.625rem", "0.75rem", "1rem"]
 const densities = ["compact", "default", "comfortable"]
+const cursors = ["default", "pointer"]
 
 // Chart series keep the theme's lightness steps, with chroma eased off at the ends to stay in gamut.
 const chartSteps = [
@@ -83,18 +84,26 @@ const chartSteps = [
   [0.269, 0.55],
 ]
 
-type Config = { base: string; color: string; radius: string; density: string }
+type Config = {
+  base: string
+  color: string
+  radius: string
+  density: string
+  cursor: string
+}
 const defaults: Config = {
   base: "slate",
   color: "default",
   radius: "0.625rem",
   density: "default",
+  cursor: "default",
 }
 const choices: Record<keyof Config, string[]> = {
   base: Object.keys(bases),
   color: Object.keys(colors),
   radius: radii,
   density: densities,
+  cursor: cursors,
 }
 
 const configKey = "theme-config"
@@ -112,6 +121,7 @@ function load(): Config {
       color: pick("color"),
       radius: pick("radius"),
       density: pick("density"),
+      cursor: pick("cursor"),
     }
   } catch {
     return defaults
@@ -140,6 +150,9 @@ function themeVars(config: Config) {
     light.spacing =
       theme.css!["@layer base"][`[data-density=${config.density}]`]["--spacing"]
   }
+
+  // Read by the button cursor rule in the theme's base layer, which falls back to the arrow.
+  if (config.cursor !== "default") light["button-cursor"] = config.cursor
 
   const color = colors[config.color]
   if (color.light && color.dark) {
@@ -326,6 +339,22 @@ export function ThemeCustomizer() {
             onValueChange={set("density")}
           >
             {densities.map((value) => (
+              <ToggleGroupItem
+                key={value}
+                value={value}
+                className="flex-1 capitalize"
+              >
+                {value}
+              </ToggleGroupItem>
+            ))}
+          </Choices>
+
+          <Choices
+            label="Button cursor"
+            value={config.cursor}
+            onValueChange={set("cursor")}
+          >
+            {cursors.map((value) => (
               <ToggleGroupItem
                 key={value}
                 value={value}

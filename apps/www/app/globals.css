@@ -268,4 +268,8 @@
   [data-density=comfortable] {
     --spacing: 0.28125rem;
   }
+  /* Buttons keep the arrow unless the theme sets --button-cursor: pointer. Links keep the browser's hand. */
+  :is(button, [role=button]):not(:disabled, [aria-disabled=true], a[href]) {
+    cursor: var(--button-cursor, default);
+  }
 }
