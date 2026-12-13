@@ -88,6 +88,7 @@ const groups = [
     names: [
       "field",
       "form",
+      "save-bar",
       "input",
       "input-group",
       "textarea",

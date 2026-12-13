@@ -3284,6 +3284,24 @@
       }
     },
     {
+      "name": "save-bar",
+      "type": "registry:ui",
+      "title": "Save Bar",
+      "description": "A bar that slides up from the bottom when there are unsaved changes, with buttons to reset or save.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/save-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "status-dot",
       "type": "registry:ui",
       "title": "Status Dot",
