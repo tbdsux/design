@@ -31,8 +31,7 @@ const sections = Object.entries(
 )
 
 // Every word must appear. Page titles rank first, then headings, then body text.
-function search(index: Entry[], query: string) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+function search(index: Entry[], words: string[]) {
   const has = (value: string) => words.every((word) => value.includes(word))
   return index
     .flatMap((entry) => {
@@ -62,6 +61,25 @@ function search(index: Entry[], query: string) {
         snippet: (start > 0 ? "…" : "") + entry.text.slice(start, start + 160),
       }
     })
+}
+
+// Bolds each query word in text. Longest first, so "ab" wins over "a" inside it.
+function highlight(text: string, words: string[]) {
+  if (!words.length) return text
+  const pattern = [...words]
+    .sort((a, b) => b.length - a.length)
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|")
+  // Splitting on a capture group puts the matches at the odd indexes.
+  return text.split(new RegExp(`(${pattern})`, "i")).map((part, i) =>
+    i % 2 ? (
+      <mark key={i} className="bg-transparent font-medium text-foreground">
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  )
 }
 
 // One request at a time, shared by every open; a failed one is forgotten so the
@@ -116,7 +134,8 @@ export function DocsSearch() {
     }
   }, [open, index])
 
-  const results = query.trim() ? search(index ?? [], query) : null
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const results = words.length ? search(index ?? [], words) : null
 
   const go = (href: string) => {
     setOpen(false)
@@ -168,17 +187,17 @@ export function DocsSearch() {
                       >
                         <div className="flex min-w-0 flex-col">
                           <span>
-                            {result.title}
+                            {highlight(result.title, words)}
                             {result.heading && (
                               <span className="text-muted-foreground">
                                 {" "}
-                                › {result.heading}
+                                › {highlight(result.heading, words)}
                               </span>
                             )}
                           </span>
                           {result.snippet && (
                             <span className="truncate text-xs text-muted-foreground">
-                              {result.snippet}
+                              {highlight(result.snippet, words)}
                             </span>
                           )}
                         </div>
