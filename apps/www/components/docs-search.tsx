@@ -26,6 +26,9 @@ type Entry = {
   text: string
 }
 
+// What a list item shows: a page while browsing, a page or section in results.
+type Row = { title: string; href: string; heading?: string; snippet?: string }
+
 const sections = Object.entries(
   Object.groupBy(allPages, (page) => page.section)
 )
@@ -135,7 +138,16 @@ export function DocsSearch() {
   }, [open, index])
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const results = words.length ? search(index ?? [], words) : null
+  // Only back-to-back results share a group, so rank order holds across
+  // sections; a section heading can show more than once.
+  const groups: [string, Row[] | undefined][] = words.length
+    ? search(index ?? [], words).reduce<[string, Row[]][]>((runs, result) => {
+        const last = runs.at(-1)
+        if (last?.[0] === result.section) last[1].push(result)
+        else runs.push([result.section, [result]])
+        return runs
+      }, [])
+    : sections
 
   const go = (href: string) => {
     setOpen(false)
@@ -175,49 +187,34 @@ export function DocsSearch() {
                   ? "Couldn't load search. Close and reopen to try again."
                   : "Loading..."}
             </CommandEmpty>
-            {results
-              ? results.length > 0 && (
-                  // In a group, like the browse list, for the same padding.
-                  <CommandGroup>
-                    {results.map((result) => (
-                      <CommandItem
-                        key={result.href}
-                        value={result.href}
-                        onSelect={() => go(result.href)}
-                      >
-                        <div className="flex min-w-0 flex-col">
-                          <span>
-                            {highlight(result.title, words)}
-                            {result.heading && (
-                              <span className="text-muted-foreground">
-                                {" "}
-                                › {highlight(result.heading, words)}
-                              </span>
-                            )}
+            {groups.map(([heading, rows], i) => (
+              <CommandGroup key={`${heading}-${i}`} heading={heading}>
+                {rows?.map((row) => (
+                  <CommandItem
+                    key={row.href}
+                    value={row.href}
+                    onSelect={() => go(row.href)}
+                  >
+                    <div className="flex min-w-0 flex-col">
+                      <span>
+                        {highlight(row.title, words)}
+                        {row.heading && (
+                          <span className="text-muted-foreground">
+                            {" "}
+                            › {highlight(row.heading, words)}
                           </span>
-                          {result.snippet && (
-                            <span className="truncate text-xs text-muted-foreground">
-                              {highlight(result.snippet, words)}
-                            </span>
-                          )}
-                        </div>
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                )
-              : sections.map(([heading, pages]) => (
-                  <CommandGroup key={heading} heading={heading}>
-                    {pages?.map((page) => (
-                      <CommandItem
-                        key={page.href}
-                        value={page.href}
-                        onSelect={() => go(page.href)}
-                      >
-                        {page.title}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
+                        )}
+                      </span>
+                      {row.snippet && (
+                        <span className="truncate text-xs text-muted-foreground">
+                          {highlight(row.snippet, words)}
+                        </span>
+                      )}
+                    </div>
+                  </CommandItem>
                 ))}
+              </CommandGroup>
+            ))}
           </CommandList>
         </Command>
       </CommandDialog>
