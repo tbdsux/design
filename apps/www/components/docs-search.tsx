@@ -86,6 +86,7 @@ export function DocsSearch() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
   const [index, setIndex] = useState<Entry[] | null>(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -103,10 +104,16 @@ export function DocsSearch() {
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [])
 
-  // Fetched on first open, so pages don't carry the whole docs text.
+  // Fetched on first open, so pages don't carry the whole docs text. Closing
+  // clears a failure, so the next open retries without showing a stale error.
   useEffect(() => {
     if (!open || index) return
-    loadIndex().then(setIndex, () => {})
+    let current = true
+    loadIndex().then(setIndex, () => current && setFailed(true))
+    return () => {
+      current = false
+      setFailed(false)
+    }
   }, [open, index])
 
   const results = query.trim() ? search(index ?? [], query) : null
@@ -143,7 +150,11 @@ export function DocsSearch() {
           />
           <CommandList>
             <CommandEmpty>
-              {index ? "No results found." : "Loading..."}
+              {index
+                ? "No results found."
+                : failed
+                  ? "Couldn't load search. Close and reopen to try again."
+                  : "Loading..."}
             </CommandEmpty>
             {results
               ? results.length > 0 && (
