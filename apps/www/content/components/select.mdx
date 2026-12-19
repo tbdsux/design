@@ -41,6 +41,14 @@ Wrap related items in `SelectGroup` and name each group with `SelectLabel`. A lo
 
 <ComponentPreview name="select-groups" />
 
+### Filter
+
+Wrap `Select` in `SelectFilterProvider` to filter the items as people type. Inside `SelectContent`, put a `SelectInput` for the search, a `SelectEmpty` for when nothing matches, and your items in a `SelectList`. Filtering is a Base UI preview feature, so its API may change before it's stable.
+
+<ComponentPreview name="select-filter" />
+
+Items match when their text contains the query, ignoring case and accents. To match differently, pass `filter`, such as `startsWith` from `Select.useFilter()` in `@base-ui/react/select`. A filterable select opens beside the trigger rather than over it, so `alignItemWithTrigger` has no effect, and the query clears once it closes.
+
 ### Disabled items
 
 Set `disabled` on a `SelectItem` to show it without letting anyone pick it. Typeahead skips it.
@@ -117,7 +125,7 @@ Renders a `<button>` with the chevron icon after its children.
 
 ### SelectContent
 
-The popup. It wraps Base UI's `Portal`, `Positioner`, `Popup` and `List`, and adds the scroll arrows.
+The popup. It wraps Base UI's `Portal`, `Positioner`, `Popup` and `List`, and adds the scroll arrows. Inside `SelectFilterProvider` it leaves out the list and the arrows, so you place `SelectInput`, `SelectEmpty` and `SelectList` yourself.
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -151,6 +159,33 @@ The heading of a `SelectGroup`. Takes `className` and the props of a `<div>`.
 
 A line between items or groups. Takes `className` and the props of a `<div>`.
 
+### SelectFilterProvider
+
+Makes the `Select` inside it filterable. It renders no element of its own.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | – |
+| `defaultValue` | `string` | – |
+| `onValueChange` | `(query, eventDetails) => void` | – |
+| `filter` | `((text, query) => boolean) \| null` | – |
+| `autoHighlight` | `boolean \| "always"` | `false` |
+| `locale` | `Intl.LocalesArgument` | – |
+
+`value` is the query, not the selected item. Pass `filter={null}` to filter the items yourself, such as on a server.
+
+### SelectInput
+
+The search field, with a search icon and a clear button that shows once there's text. Takes the props of an `<input>`. Name it with `aria-label`.
+
+### SelectEmpty
+
+Shows its children only when no items match. Takes `className` and the props of a `<div>`.
+
+### SelectList
+
+Holds the items of a filterable select, and scrolls below `SelectInput`. Takes `className` and the props of a `<div>`. A select without `SelectFilterProvider` doesn't need one.
+
 ### SelectScrollUpButton
 
 `SelectContent` renders this for you. It shows when the list can scroll up. Takes `className`.
@@ -166,4 +201,5 @@ See the [Base UI Select API](https://base-ui.com/react/components/select#api-ref
 - The trigger has `role="combobox"` and `aria-haspopup="listbox"`. The list has `role="listbox"` and each item has `role="option"`.
 - Arrow keys move through the items and Escape closes the popup.
 - Typeahead: with the popup closed, typing selects the matching item, like a native `<select>`. With the popup open, typing moves the highlight. Both skip disabled items.
+- In a filterable select, the trigger opens a dialog holding the search field (`role="searchbox"`) and the list. The arrow keys move through the items while focus stays in the field, and `SelectEmpty` is announced as a status message.
 - Give the trigger a name. Use `aria-label`, or a `<Label htmlFor>` that matches the trigger's `id`.

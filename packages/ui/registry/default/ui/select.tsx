@@ -5,8 +5,26 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 
 import { IconPlaceholder } from "@/components/icon-placeholder"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+} from "@/registry/default/ui/input-group"
 
 const Select = SelectPrimitive.Root
+
+// Set by SelectFilterProvider, so SelectContent leaves room for SelectInput and
+// SelectEmpty beside SelectList instead of putting everything in the list.
+const SelectFilterContext = React.createContext(false)
+
+// Filtering is a Base UI preview feature: its API may change before it's stable.
+function SelectFilterProvider(props: SelectPrimitive.FilterProvider.Props) {
+  return (
+    <SelectFilterContext value>
+      <SelectPrimitive.FilterProvider {...props} />
+    </SelectFilterContext>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
@@ -78,6 +96,8 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
+  const filterable = React.useContext(SelectFilterContext)
+
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -90,19 +110,102 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
-          data-align-trigger={alignItemWithTrigger}
+          // A filterable select never aligns the item with the trigger.
+          data-align-trigger={alignItemWithTrigger && !filterable}
+          data-filterable={filterable}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 rtl:data-[side=inline-end]:slide-in-from-right-2 data-[side=inline-start]:slide-in-from-right-2 rtl:data-[side=inline-start]:slide-in-from-left-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 rtl:data-[side=inline-end]:slide-in-from-right-2 data-[side=inline-start]:slide-in-from-right-2 rtl:data-[side=inline-start]:slide-in-from-left-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[filterable=true]:flex data-[filterable=true]:flex-col data-[filterable=true]:overflow-hidden",
             className
           )}
           {...props}
         >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
-          <SelectScrollDownButton />
+          {filterable ? (
+            children
+          ) : (
+            <>
+              <SelectScrollUpButton />
+              <SelectPrimitive.List>{children}</SelectPrimitive.List>
+              <SelectScrollDownButton />
+            </>
+          )}
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
+  )
+}
+
+// The search field of a filterable select. A plain input, not Input: that would
+// register with a surrounding Field and take the label meant for the trigger.
+function SelectInput({ className, ...props }: SelectPrimitive.Input.Props) {
+  return (
+    <div data-slot="select-input-wrapper" className="p-1 pb-0">
+      <InputGroup className="h-8! rounded-[calc(var(--radius-lg)-(--spacing(1)))]! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:ps-2!">
+        <SelectPrimitive.Input
+          data-slot="select-input"
+          className={cn(
+            "w-full min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground",
+            className
+          )}
+          {...props}
+        />
+        <InputGroupAddon>
+          <IconPlaceholder
+            lucide="SearchIcon"
+            tabler="IconSearch"
+            hugeicons="Search01Icon"
+            phosphor="MagnifyingGlassIcon"
+            remixicon="RiSearchLine"
+            aria-hidden="true"
+            className="size-4 shrink-0 opacity-50"
+          />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          {/* Renders only while there's text; hidden from screen readers, which clear with the keyboard. */}
+          <SelectPrimitive.Clear
+            data-slot="select-clear"
+            render={<InputGroupButton size="icon-xs" />}
+          >
+            <IconPlaceholder
+              lucide="XIcon"
+              tabler="IconX"
+              hugeicons="Cancel01Icon"
+              phosphor="XIcon"
+              remixicon="RiCloseLine"
+              aria-hidden="true"
+              className="pointer-events-none"
+            />
+          </SelectPrimitive.Clear>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+
+// Holds the items of a filterable select and scrolls below SelectInput. A
+// select without SelectFilterProvider already wraps its items in one.
+function SelectList({ className, ...props }: SelectPrimitive.List.Props) {
+  return (
+    <SelectPrimitive.List
+      data-slot="select-list"
+      className={cn(
+        "max-h-72 min-h-0 scroll-py-1 overflow-y-auto overscroll-contain p-1 empty:p-0 *:data-[slot=select-group]:p-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function SelectEmpty({ className, ...props }: SelectPrimitive.Empty.Props) {
+  return (
+    <SelectPrimitive.Empty
+      data-slot="select-empty"
+      className={cn(
+        "py-6 text-center text-sm text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -128,7 +231,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-[calc(var(--radius-lg)-(--spacing(1)))] py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-[calc(var(--radius-lg)-(--spacing(1)))] py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}
@@ -221,9 +324,13 @@ function SelectScrollDownButton({
 export {
   Select,
   SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
   SelectGroup,
+  SelectInput,
   SelectItem,
   SelectLabel,
+  SelectList,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,

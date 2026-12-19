@@ -567,6 +567,9 @@
         "@base-ui/react",
         "cn"
       ],
+      "registryDependencies": [
+        "@tbdh-design/input-group"
+      ],
       "files": [
         {
           "path": "registry/default/ui/select.tsx",
