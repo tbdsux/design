@@ -6,6 +6,8 @@ export type RegistryItem = {
   title: string
   description: string
   categories?: string[]
+  // `preview`: built on a Base UI preview component, whose API may change before it's stable.
+  meta?: { preview?: boolean }
   dependencies?: string[]
   registryDependencies?: string[]
   files: { path: string; type: string; target?: string }[]

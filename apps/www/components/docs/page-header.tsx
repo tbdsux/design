@@ -57,9 +57,13 @@ export async function PageHeader({
     )
   )
   let i = 0
+  const preview =
+    item?.meta?.preview &&
+    "Preview: built on a Base UI preview component, so its API may change before it's stable."
   const markdown = [
     `# ${title}`,
     description,
+    preview && `> ${preview}`,
     demo && (await fence(demo)),
     item &&
       `## Installation\n\n\`\`\`bash\nnpx shadcn@latest add @${registryName}/${item.name}\n\`\`\``,
@@ -75,16 +79,31 @@ export async function PageHeader({
         <CopyButton value={markdown + "\n"} label="Copy Markdown" className="mt-1" />
       </div>
       <p className="text-muted-foreground">{description}</p>
-      {api && (
-        <a
-          href={`${api}#api-reference`}
-          target="_blank"
-          rel="noreferrer"
-          className={badgeVariants({ variant: "secondary", className: "mt-2" })}
-        >
-          API Reference
-          <ArrowUpRightIcon />
-        </a>
+      {(api || preview) && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {preview && (
+            <span className={badgeVariants({ tone: "warning" })}>
+              Preview
+            </span>
+          )}
+          {api && (
+            <a
+              href={`${api}#api-reference`}
+              target="_blank"
+              rel="noreferrer"
+              className={badgeVariants({ variant: "secondary" })}
+            >
+              API Reference
+              <ArrowUpRightIcon />
+            </a>
+          )}
+        </div>
+      )}
+      {preview && (
+        <p className="text-sm text-muted-foreground">
+          Built on a Base UI preview component, so its API may change before
+          it&apos;s stable.
+        </p>
       )}
     </div>
   )

@@ -11,7 +11,7 @@ import { componentCategories, hooks, subpages } from "@/lib/registry"
 type Section = {
   title: string
   base: string
-  items: { name: string; title: string }[]
+  items: { name: string; title: string; meta?: { preview?: boolean } }[]
   subpages?: typeof subpages
 }
 
@@ -29,7 +29,7 @@ const sections: Section[] = [
 export function DocsNav() {
   const pathname = usePathname()
 
-  const link = (href: string, title: string, sub = false) => (
+  const link = (href: string, title: string, sub = false, preview = false) => (
     <Link
       key={href}
       href={href}
@@ -40,6 +40,12 @@ export function DocsNav() {
       )}
     >
       {title}
+      {preview && (
+        <>
+          {" "}
+          <span className="text-xs text-warning">Preview</span>
+        </>
+      )}
     </Link>
   )
 
@@ -58,7 +64,7 @@ export function DocsNav() {
               const href = `${section.base}/${item.name}`
               return (
                 <Fragment key={item.name}>
-                  {link(href, item.title)}
+                  {link(href, item.title, false, item.meta?.preview)}
                   {section.subpages?.[item.name]?.map((sub) =>
                     link(`${href}/${sub.name}`, sub.title, true)
                   )}
