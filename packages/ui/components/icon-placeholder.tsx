@@ -66,38 +66,49 @@ export function setIconLibrary(library: IconLibraryName) {
 type IconProps = ComponentProps<"svg">
 type NamedIconProps = IconProps & { name: string }
 
+// Only an icon added while `next dev` runs can be missing from the generated maps.
+function Missing({ name, ...props }: NamedIconProps) {
+  console.warn(`${name} isn't in the icon maps; run pnpm icons:build`)
+  return <svg aria-hidden="true" width="24" height="24" {...props} />
+}
+
 function byName(load: () => Promise<object>) {
   return lazy(async () => {
     const icons = (await load()) as Record<string, ComponentType<IconProps>>
     return {
       default: ({ name, ...props }: NamedIconProps) => {
         const Icon = icons[name]
-        return <Icon {...props} />
+        return Icon ? <Icon {...props} /> : <Missing name={name} {...props} />
       },
     }
   })
 }
 
-// shortcut: each library loads whole, in its own chunk, once it's picked. Fine for docs; a
-// generated map of the icons in use would trim it.
+// Each library loads in its own chunk once it's picked, holding only the icons that
+// scripts/build-icons.mjs found in use: whole libraries ran the build out of memory.
 const libraries: Record<IconLibraryName, ComponentType<NamedIconProps>> = {
-  lucide: byName(() => import("lucide-react")),
-  tabler: byName(() => import("@tabler/icons-react")),
-  phosphor: byName(() => import("@phosphor-icons/react")),
-  remixicon: byName(() => import("@remixicon/react")),
+  lucide: byName(() => import("./icons/lucide")),
+  tabler: byName(() => import("./icons/tabler")),
+  phosphor: byName(() => import("./icons/phosphor")),
+  remixicon: byName(() => import("./icons/remixicon")),
   hugeicons: lazy(async () => {
     const [{ HugeiconsIcon }, icons] = await Promise.all([
       import("@hugeicons/react"),
-      import("@hugeicons/core-free-icons"),
+      import("./icons/hugeicons"),
     ])
     return {
-      default: ({ name, strokeWidth = 2, ...props }: NamedIconProps) => (
-        <HugeiconsIcon
-          icon={icons[name as keyof typeof icons] as IconSvgElement}
-          strokeWidth={Number(strokeWidth)}
-          {...props}
-        />
-      ),
+      default: ({ name, strokeWidth = 2, ...props }: NamedIconProps) => {
+        const icon = (icons as Record<string, IconSvgElement>)[name]
+        return icon ? (
+          <HugeiconsIcon
+            icon={icon}
+            strokeWidth={Number(strokeWidth)}
+            {...props}
+          />
+        ) : (
+          <Missing name={name} {...props} />
+        )
+      },
     }
   }),
 }

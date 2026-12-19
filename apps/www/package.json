@@ -5,8 +5,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "pnpm -w run registry:build && next build",
+    "dev": "pnpm -w run icons:build && next dev",
+    "build": "pnpm -w run icons:build && pnpm -w run registry:build && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },
