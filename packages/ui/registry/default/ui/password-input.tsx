@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { PasswordFieldPreview as PasswordFieldPrimitive } from "@base-ui/react/password-field"
 import { cn } from "cn"
 
 import { IconPlaceholder } from "@/components/icon-placeholder"
@@ -12,70 +13,72 @@ import {
 } from "@/registry/default/ui/input-group"
 import { Meter, MeterLabel, MeterValue } from "@/registry/default/ui/meter"
 
+// Built on Base UI's Password Field, which is in preview: its API may change before it's stable.
 function PasswordInput({
-  ref,
   className,
   size,
+  id,
   disabled,
+  revealed,
+  defaultRevealed,
+  onRevealedChange,
   ...props
-}: Omit<React.ComponentProps<typeof InputGroupInput>, "type">) {
-  const [visible, setVisible] = React.useState(false)
-  const inputRef = React.useRef<HTMLInputElement>(null)
-  React.useImperativeHandle(ref, () => inputRef.current!, [])
-
-  // Hides the password again when its form is sent, so the browser doesn't
-  // save it as a plain-text suggestion. The DOM changes now; a render is too late.
-  React.useEffect(() => {
-    const input = inputRef.current!
-    const form = input.form
-    if (!form) return
-    const hide = () => {
-      input.type = "password"
-      setVisible(false)
-    }
-    form.addEventListener("submit", hide)
-    return () => form.removeEventListener("submit", hide)
-  }, [])
-
+}: Omit<React.ComponentProps<typeof InputGroupInput>, "type"> &
+  Pick<
+    PasswordFieldPrimitive.Root.Props,
+    "revealed" | "defaultRevealed" | "onRevealedChange"
+  >) {
   return (
-    <InputGroup data-slot="password-input" size={size} className={className}>
-      <InputGroupInput
-        ref={inputRef}
-        type={visible ? "text" : "password"}
-        disabled={disabled}
-        spellCheck={false}
-        {...props}
-      />
-      <InputGroupAddon align="inline-end">
-        <InputGroupButton
-          size="icon-xs"
-          aria-label="Show password"
-          aria-pressed={visible}
-          disabled={disabled}
-          onClick={() => setVisible(!visible)}
-        >
-          {visible ? (
-            <IconPlaceholder
-              lucide="EyeOffIcon"
-              tabler="IconEyeOff"
-              hugeicons="ViewOffSlashIcon"
-              phosphor="EyeSlashIcon"
-              remixicon="RiEyeOffLine"
-              aria-hidden="true"
+    <PasswordFieldPrimitive.Root
+      id={id}
+      disabled={disabled}
+      revealed={revealed}
+      defaultRevealed={defaultRevealed}
+      onRevealedChange={onRevealedChange}
+    >
+      <PasswordFieldPrimitive.Group
+        render={
+          <InputGroup
+            data-slot="password-input"
+            size={size}
+            className={className}
+          />
+        }
+      >
+        <PasswordFieldPrimitive.Input render={<InputGroupInput />} {...props} />
+        <InputGroupAddon align="inline-end">
+          <PasswordFieldPrimitive.Toggle
+            aria-label="Show password"
+            render={<InputGroupButton size="icon-xs" />}
+          >
+            <PasswordFieldPrimitive.ToggleIndicator
+              match="on"
+              render={
+                <IconPlaceholder
+                  lucide="EyeOffIcon"
+                  tabler="IconEyeOff"
+                  hugeicons="ViewOffSlashIcon"
+                  phosphor="EyeSlashIcon"
+                  remixicon="RiEyeOffLine"
+                />
+              }
             />
-          ) : (
-            <IconPlaceholder
-              lucide="EyeIcon"
-              tabler="IconEye"
-              hugeicons="ViewIcon"
-              phosphor="EyeIcon"
-              remixicon="RiEyeLine"
-              aria-hidden="true"
+            <PasswordFieldPrimitive.ToggleIndicator
+              match="off"
+              render={
+                <IconPlaceholder
+                  lucide="EyeIcon"
+                  tabler="IconEye"
+                  hugeicons="ViewIcon"
+                  phosphor="EyeIcon"
+                  remixicon="RiEyeLine"
+                />
+              }
             />
-          )}
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+          </PasswordFieldPrimitive.Toggle>
+        </InputGroupAddon>
+      </PasswordFieldPrimitive.Group>
+    </PasswordFieldPrimitive.Root>
   )
 }
 

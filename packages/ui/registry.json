@@ -3505,7 +3505,11 @@
       "categories": [
         "Inputs"
       ],
+      "meta": {
+        "preview": true
+      },
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
