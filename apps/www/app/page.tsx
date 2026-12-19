@@ -62,6 +62,7 @@ const groups = [
       "relative-time",
       "sidebar",
       "tree-view",
+      "listbox",
       "sortable",
       "resizable",
       "toolbar",

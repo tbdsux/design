@@ -1,0 +1,92 @@
+## Usage
+
+```tsx
+import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from "@/components/ui/listbox"
+```
+
+```tsx
+<Listbox defaultValue="geist">
+  <ListboxLabel>Font</ListboxLabel>
+  <ListboxList>
+    <ListboxItem value="inter">Inter</ListboxItem>
+    <ListboxItem value="geist">Geist</ListboxItem>
+    <ListboxItem value="jetbrains-mono">JetBrains Mono</ListboxItem>
+  </ListboxList>
+</Listbox>
+```
+
+Listbox is built on the [Base UI Listbox](https://base-ui.com/react/components/listbox). It's a list of options that stays on the page, unlike [Select](/docs/components/select), which hides them in a popup. A check marks each selected item.
+
+Listbox doesn't send its value with a form or work with [Field](/docs/components/field). In a form, use Select, [Radio Group](/docs/components/radio-group) or [Checkbox Group](/docs/components/checkbox-group) instead.
+
+`Listbox` renders no element of its own, so wrap `ListboxLabel` and `ListboxList` in your own layout, such as a `flex flex-col gap-2` div.
+
+## Examples
+
+### Multiple
+
+Set `multiple` to let people pick more than one item. The value is then an array. A click toggles one item, and Shift+click selects a range. Set `multiple="opt-in"` instead to make a click replace the selection, and Ctrl or ⌘+click add to it, as in a file manager.
+
+<ComponentPreview name="listbox-multiple" />
+
+### Groups
+
+Wrap related items in `ListboxGroup` and name each group with `ListboxGroupLabel`. Without a visible label, give `ListboxList` an `aria-label`.
+
+<ComponentPreview name="listbox-groups" />
+
+## API Reference
+
+### Listbox
+
+The root. It renders no element of its own.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Value \| Value[] \| null` | – |
+| `defaultValue` | `Value \| Value[] \| null` | – |
+| `onValueChange` | `(value, eventDetails) => void` | – |
+| `multiple` | `boolean \| "opt-in"` | `false` |
+| `activateOnFocus` | `boolean` | `false` |
+| `onItemHighlighted` | `(value, eventDetails) => void` | – |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` |
+| `disabled` | `boolean` | `false` |
+
+`activateOnFocus` selects an item as the arrow keys reach it, rather than on Space or Enter.
+
+### ListboxLabel
+
+Names the list. Clicking it moves focus to the list. Takes `className` and the props of a `<div>`.
+
+### ListboxList
+
+The bordered list. It scrolls past 18rem. Takes `className` and the props of a `<div>`.
+
+### ListboxItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `any` | – |
+| `disabled` | `boolean` | `false` |
+| `label` | `string` | – |
+| `className` | `string \| (state) => string` | – |
+
+Keep `value` stable between renders: use an id, or the same object each time. `label` sets the text that typeahead matches. It defaults to the item's text content.
+
+### ListboxGroup and ListboxGroupLabel
+
+`ListboxGroup` groups items and `ListboxGroupLabel` names the group. Both take `className` and the props of a `<div>`.
+
+See the [Base UI Listbox API](https://base-ui.com/react/components/listbox#api-reference) for the full reference.
+
+## Accessibility
+
+- The list has `role="listbox"`, with `aria-multiselectable` when `multiple` is set. Each item has `role="option"` and `aria-selected`.
+- Tab moves focus into the list once, onto the selected item. The arrow keys, Home and End move between items, and typing jumps to a matching item. Space or Enter selects.
+- Items are read as plain text, so don't put buttons, links or inputs inside one.
+- The check is not the only cue: screen readers announce each item as selected or not.
