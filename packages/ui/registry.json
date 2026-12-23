@@ -1074,6 +1074,34 @@
       ]
     },
     {
+      "name": "chat-02",
+      "type": "registry:block",
+      "title": "Agent chat",
+      "description": "A chat with an agent that shows its reasoning and tool calls, cites its sources, and asks before it changes anything.",
+      "categories": [
+        "AI"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/bubble",
+        "@tbdh-design/button",
+        "@tbdh-design/citation",
+        "@tbdh-design/code-block",
+        "@tbdh-design/input-group",
+        "@tbdh-design/message",
+        "@tbdh-design/message-scroller",
+        "@tbdh-design/prompt-editor",
+        "@tbdh-design/prompt-input",
+        "@tbdh-design/response",
+        "@tbdh-design/trace"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chat-02/components/chat-02.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing",

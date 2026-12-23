@@ -14,6 +14,7 @@ export {
   ArrowRight01Icon,
   ArrowRight02Icon,
   ArrowRightDoubleIcon,
+  ArrowTurnBackwardIcon,
   ArrowUp01Icon,
   ArrowUp02Icon,
   ArrowUpRight01Icon,
