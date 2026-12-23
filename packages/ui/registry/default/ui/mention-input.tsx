@@ -127,7 +127,8 @@ function MentionInput({
         onKeyDown={(event) => {
           // Runs first and calls preventDefault, so a handler that sends on Enter
           // can check event.defaultPrevented and leave Enter to the list.
-          if (open && !event.nativeEvent.isComposing) {
+          // Key code 229 is an IME's Enter in Safari, which says it isn't composing.
+          if (open && !event.nativeEvent.isComposing && event.keyCode !== 229) {
             const step =
               event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0
             if (step) {

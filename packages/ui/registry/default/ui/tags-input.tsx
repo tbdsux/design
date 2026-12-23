@@ -48,7 +48,7 @@ function TagsInput({
       data-slot="tags-input"
       data-disabled={disabled || undefined}
       className={cn(
-        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent px-1 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40 dark:data-disabled:bg-input/80",
+        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent px-1 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80",
         className
       )}
     >
@@ -98,7 +98,12 @@ function TagsInput({
           onKeyDown?.(event)
           // The caller can keep a key from us with preventDefault.
           if (event.defaultPrevented) return
-          if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+          // Key code 229 is an IME's Enter in Safari, which says it isn't composing.
+          if (
+            event.key === "Enter" &&
+            !event.nativeEvent.isComposing &&
+            event.keyCode !== 229
+          ) {
             if (draft.trim()) event.preventDefault()
             add([draft])
             setDraft("")

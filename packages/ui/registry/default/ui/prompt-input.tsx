@@ -30,12 +30,14 @@ function PromptInputTextarea({
       className={cn("max-h-48 min-h-12 px-3 py-2.5", className)}
       onKeyDown={(event) => {
         onKeyDown?.(event)
-        // Shift+Enter adds a line; isComposing leaves Enter to the IME while it picks a word.
+        // Shift+Enter adds a line. While an IME picks a word, Enter is left to it; Safari says
+        // that Enter isn't composing, but gives it key code 229.
         if (
           event.defaultPrevented ||
           event.key !== "Enter" ||
           event.shiftKey ||
-          event.nativeEvent.isComposing
+          event.nativeEvent.isComposing ||
+          event.keyCode === 229
         ) {
           return
         }
