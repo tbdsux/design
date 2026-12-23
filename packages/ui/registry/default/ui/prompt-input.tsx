@@ -14,7 +14,10 @@ import { Spinner } from "@/registry/default/ui/spinner"
 function PromptInput({ children, ...props }: React.ComponentProps<"form">) {
   return (
     <form data-slot="prompt-input" {...props}>
-      <InputGroup className="rounded-xl">{children}</InputGroup>
+      {/* InputGroup rings its own controls; this adds Prompt Editor's contenteditable. */}
+      <InputGroup className="rounded-xl has-[[contenteditable]:focus-visible]:border-ring has-[[contenteditable]:focus-visible]:ring-3 has-[[contenteditable]:focus-visible]:ring-ring/50">
+        {children}
+      </InputGroup>
     </form>
   )
 }

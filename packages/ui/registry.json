@@ -3066,6 +3066,32 @@
       ]
     },
     {
+      "name": "prompt-editor",
+      "type": "registry:ui",
+      "title": "Prompt Editor",
+      "description": "A prompt box that holds files, people and commands as tokens, suggests them as you type, and brings back earlier messages.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "preview": true
+      },
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/prompt-input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/prompt-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "response",
       "type": "registry:ui",
       "title": "Response",

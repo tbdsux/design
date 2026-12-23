@@ -18,7 +18,7 @@ Mention Input is a [Textarea](/docs/components/textarea) that opens a list of su
 
 `triggers` maps each character to its suggestions, so `@` can suggest people and `/` commands, or `#` issues and `:` emoji. A trigger in the middle of a word, as in `a@b.com` or `and/or`, doesn't open the list.
 
-The value is plain text. To find who was mentioned, look for the trigger and a value in it, such as with `/(?:^|\s)@(\w+)/g`, when the form is sent. Like the component, it skips an `@` inside a word, as in an email address.
+The value is plain text. For mentions that act as one piece, with a remove button and an id, use [Prompt Editor](/docs/components/prompt-editor). To find who was mentioned, look for the trigger and a value in it, such as with `/(?:^|\s)@(\w+)/g`, when the form is sent. Like the component, it skips an `@` inside a word, as in an email address.
 
 ## API Reference
 

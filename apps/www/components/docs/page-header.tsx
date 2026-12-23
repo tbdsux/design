@@ -56,7 +56,7 @@ export async function PageHeader({
   let i = 0
   const preview =
     item?.meta?.preview &&
-    "Preview: built on a Base UI preview component, so its API may change before it's stable."
+    "Preview: the library it's built on may still change this component's API before it's stable."
   const markdown = [
     `# ${title}`,
     description,
@@ -98,8 +98,8 @@ export async function PageHeader({
       )}
       {preview && (
         <p className="text-sm text-muted-foreground">
-          Built on a Base UI preview component, so its API may change before
-          it&apos;s stable.
+          The library it&apos;s built on may still change this component&apos;s
+          API before it&apos;s stable.
         </p>
       )}
     </div>

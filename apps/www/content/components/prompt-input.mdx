@@ -24,6 +24,8 @@ Prompt Input is the box people type a message to an assistant in. It is a `<form
 - The textarea grows with its text up to `max-h-48`, then scrolls.
 - `PromptInputSubmit` sits at the end of its row. It shows a send arrow, then a spinner and a stop button while `status` is `"submitted"` or `"streaming"`. Those are the statuses the AI SDK's `useChat` returns, so you can pass its `status` and `stop` straight in.
 
+To hold files, people or commands as tokens, or to bring back earlier messages with ArrowUp, put a [Prompt Editor](/docs/components/prompt-editor) in place of `PromptInputTextarea`.
+
 The textarea's `name` is `"message"`, so `new FormData(event.currentTarget).get("message")` reads it in `onSubmit`.
 
 ## Examples

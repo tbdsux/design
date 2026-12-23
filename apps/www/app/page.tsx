@@ -72,6 +72,7 @@ const groups = [
     title: "AI interfaces",
     names: [
       "prompt-input",
+      "prompt-editor",
       "response",
       "message",
       "message-scroller",
