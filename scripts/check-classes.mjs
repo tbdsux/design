@@ -10,7 +10,7 @@ import { __unstable__loadDesignSystem } from "@tailwindcss/node"
 
 const css = fs.readFileSync("apps/www/app/globals.css", "utf8")
 const ds = await __unstable__loadDesignSystem(css, { base: `${process.cwd()}/apps/www` })
-const files = fs.globSync(["apps/*/{app,components}/**/*.tsx", "packages/*/{registry,components}/**/*.tsx"], {
+const files = fs.globSync(["apps/*/{app,components}/**/*.tsx", "packages/*/{registry,components}/**/*.{ts,tsx}"], {
   // Copied as-is from the Bklit and EvilCharts registries, same as in eslint.config.mjs.
   exclude: [
     "packages/ui/components/charts/**",
