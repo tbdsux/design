@@ -7,7 +7,7 @@ import { ComponentPreview } from "@/components/docs/component-preview"
 import { H2 } from "@/components/docs/heading"
 import { Installation } from "@/components/docs/installation"
 import { PageHeader } from "@/components/docs/page-header"
-import { components, getComponent } from "@/lib/registry"
+import { components, getComponent, registryStyle } from "@/lib/registry"
 
 type Props = { params: Promise<{ name: string }> }
 
@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
         description={item.description}
         doc={`components/${item.name}.mdx`}
         item={item}
-        demo={`registry/default/examples/${item.name}-demo.tsx`}
+        demo={`registry/${registryStyle(item.name)}/examples/${item.name}-demo.tsx`}
       />
 
       <ComponentPreview name={`${item.name}-demo`} />

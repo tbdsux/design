@@ -1,3 +1,4 @@
+import editorRegistry from "@tbdh-design/editor/registry.json"
 import registry from "@tbdh-design/ui/registry.json"
 
 export type RegistryItem = {
@@ -9,6 +10,7 @@ export type RegistryItem = {
   // `preview`: built on a Base UI preview component, whose API may change before it's stable.
   meta?: { preview?: boolean }
   dependencies?: string[]
+  devDependencies?: string[]
   registryDependencies?: string[]
   files: { path: string; type: string; target?: string }[]
   cssVars?: Partial<Record<"theme" | "light" | "dark", Record<string, string>>>
@@ -18,7 +20,17 @@ export type RegistryItem = {
 export const registryName = registry.name
 
 const byTitle = (a: RegistryItem, b: RegistryItem) => a.title.localeCompare(b.title)
-const items = registry.items as RegistryItem[]
+const items = [...registry.items, ...editorRegistry.items] as RegistryItem[]
+
+// The folder under registry/ that holds an item or one of its examples, such as
+// editor-demo: "editor" for packages/editor, "default" for packages/ui.
+export function registryStyle(name: string) {
+  return editorRegistry.items.some(
+    (item) => name === item.name || name.startsWith(`${item.name}-`)
+  )
+    ? "editor"
+    : "default"
+}
 
 export const components = items.filter((item) => item.type === "registry:ui").sort(byTitle)
 

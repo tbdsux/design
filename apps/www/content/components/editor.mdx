@@ -1,0 +1,290 @@
+## Usage
+
+```tsx
+import {
+  Editor,
+  EditorBubbleMenu,
+  EditorButton,
+  EditorContent,
+  EditorSlashMenu,
+  EditorToolbar,
+} from "@/components/ui/editor"
+```
+
+```tsx
+<Editor
+  content="<p>Hello</p>"
+  onUpdate={({ editor }) => save(editor.getHTML())}
+>
+  <EditorToolbar>
+    <EditorButton action="bold" />
+    <EditorButton action="italic" />
+  </EditorToolbar>
+  <EditorContent />
+  <EditorBubbleMenu>
+    <EditorButton action="bold" />
+  </EditorBubbleMenu>
+  <EditorSlashMenu />
+</Editor>
+```
+
+Editor is a rich text editor built on [Tiptap](https://tiptap.dev). It comes with headings, lists, task lists, quotes, code blocks, tables, images, links, highlights, text alignment and undo history, and Markdown shortcuts such as `#`, `-` and `>` at the start of a line.
+
+`Editor` creates the editor and holds it for the parts inside it. Put an `EditorContent` where the text goes, and add only the controls you want, in any order: a toolbar above or below the text or floating over it, a toolbar over selected text, a block menu on empty lines, a `/` menu for adding blocks, a handle for dragging blocks, and a word count. The [editor playground](/editor) puts them together for you and writes the code.
+
+Every control runs an action, such as `bold` or `heading2`. `EditorButton` shows one as a button, and `EditorActionMenu` groups several under one button, showing the icon of whichever one applies to the selection. Pass an action's name, or your own action for an extension you add. The names are in the [API reference](#editorbutton).
+
+The editor loads `EditorKit`, a bundle of the extensions its actions use. Configure it like Tiptap's StarterKit, turning off what you don't need, and add any other Tiptap extension next to it:
+
+```tsx
+<Editor
+  extensions={[
+    EditorKit.configure({ table: false, placeholder: "Write a reply…" }),
+    Mention.configure({ suggestion }),
+  ]}
+>
+```
+
+## Examples
+
+### Without a toolbar
+
+Format selected text from the floating toolbar, and add blocks from the menu on an empty line or by typing `/`.
+
+<ComponentPreview name="editor-minimal" />
+
+### Adding extensions
+
+Add an extension next to `EditorKit`, and give its commands a button with your own action: a `label`, an `icon`, `run`, which adds its command to a chain, and `isActive`, which marks the button pressed. This one adds subscript and superscript, from `@tiptap/extension-subscript` and `@tiptap/extension-superscript`, and turns off tables and images.
+
+<ComponentPreview name="editor-extensions" />
+
+### Reading the content
+
+`value` and `onValueChange` work like an input's: `onValueChange` gets the document as HTML after every change, and `value` loads it. An empty document reads as `""`. For other forms of the document, such as `editor.getJSON()`, use Tiptap's `onUpdate`.
+
+<ComponentPreview name="editor-output" />
+
+### Markdown
+
+With `format="markdown"`, `value`, `content`, `onValueChange` and the form field use Markdown instead of HTML. Pasted Markdown turns into formatting whatever the format, except inside a code block.
+
+<ComponentPreview name="editor-markdown" />
+
+Markdown has no syntax for underline or highlight, so they're saved as `<u>text</u>` and `==text==`. This editor reads both back, but other Markdown tools may not. Alignment is dropped.
+
+### In a form
+
+Give the editor a `name` to submit its content with a form, like an input. Pass `aria-labelledby` and `aria-invalid` yourself, as Field can't attach them to an editor.
+
+<ComponentPreview name="editor-form" />
+
+With a form library, control it with `value` and `onValueChange`, and pass its `ref` so the library can focus it on an error. With React Hook Form:
+
+```tsx
+<Controller
+  name="body"
+  control={form.control}
+  render={({ field, fieldState }) => (
+    <Field invalid={fieldState.invalid}>
+      <FieldLabel id="body-label">Body</FieldLabel>
+      <Editor
+        ref={field.ref}
+        value={field.value}
+        onValueChange={field.onChange}
+        onBlur={field.onBlur}
+        aria-labelledby="body-label"
+        aria-invalid={fieldState.invalid}
+      >
+        <EditorContent />
+      </Editor>
+      <FieldError errors={[fieldState.error]} />
+    </Field>
+  )}
+/>
+```
+
+### Uploading images
+
+Give `EditorKit` an `upload` function, and pasted, dropped and picked images go through it. It gets the file and resolves to the image's URL. The image shows straight away, faded, and switches to that URL when the upload finishes. If the upload fails, the image is removed and the error logged, so show your own message from `upload`. PNG, JPEG, GIF, WebP and AVIF files are taken.
+
+<ComponentPreview name="editor-upload" />
+
+`onUploadingChange` gets `true` when images start uploading and `false` once none are left, so you can disable your save button in between. `onValueChange` and the form field leave out an image until its upload finishes, so they never hold its temporary `blob:` URL. Tiptap's own `editor.getHTML()`, `getJSON()` and `getMarkdown()` do include it.
+
+Uploaded images start without alt text. To add it, select the image and press the image button.
+
+### Showing saved content
+
+`EditorViewer` shows HTML saved from the editor with the same styles. It's a separate file, `editor-viewer`, that works in Server Components, so a page that only shows content doesn't load the editor.
+
+```tsx
+import { EditorViewer } from "@/components/ui/editor-viewer"
+```
+
+<ComponentPreview name="editor-viewer" />
+
+It removes scripts, event handlers, classes and other markup the editor doesn't need before showing the HTML, so content from your users is safe to pass in. If you saved Markdown, turn it into HTML first with a parser such as [marked](https://marked.js.org): `<EditorViewer content={await marked.parse(markdown)} />`. Tasks then keep a bullet beside their checkbox, and highlights show as typed, `==text==`, unless you add an extension for them.
+
+## API Reference
+
+### Editor
+
+Creates a Tiptap editor and renders a bordered `<div>` around its parts. Use it in a Client Component (`"use client"`), because extensions and callbacks such as `onUpdate` can't be passed from the server. Takes Tiptap's [editor options](https://tiptap.dev/docs/editor/api/editor#settings), such as `content`, `onUpdate`, `onCreate` and `autofocus`, plus:
+
+| Prop                | Type                           | Default       |
+| ------------------- | ------------------------------ | ------------- |
+| `extensions`        | `Extension[]`                  | `[EditorKit]` |
+| `value`             | `string`                       | –             |
+| `onValueChange`     | `(value: string) => void`      | –             |
+| `onUploadingChange` | `(uploading: boolean) => void` | –             |
+| `format`            | `"html" \| "markdown"`         | `"html"`      |
+| `name`              | `string`                       | –             |
+| `aria-label`        | `string`                       | `"Editor"`    |
+| `aria-labelledby`   | `string`                       | –             |
+| `aria-describedby`  | `string`                       | –             |
+| `aria-invalid`      | `boolean`                      | –             |
+| `editable`          | `boolean`                      | `true`        |
+| `ref`               | `Ref<{ focus(): void }>`       | –             |
+
+`value` replaces the document only when it differs from the editor's last value, so passing back what `onValueChange` gave doesn't move the cursor. `format` is read once, like `extensions`, and `"markdown"` needs EditorKit's `markdown`. `name` adds a hidden input holding the content in `format`. `aria-invalid` also turns the border red.
+
+Keep `EditorKit` in `extensions` when you pass your own, or the actions that need its extensions turn disabled. Set `editable` to `false` to show the content read-only, which disables the toolbar's buttons. Like the other options, `extensions` and `editable` are read when the editor is created; to make it read-only later, call `editor.setEditable()`, such as from `onCreate`, and to change the extensions, give `Editor` a new `key`. The editor only renders in the browser, so the server's HTML has an empty content area.
+
+The parts draw the lines between them, so a toolbar, `EditorContent` and `EditorCharacterCount` can go in any order.
+
+### EditorKit
+
+A Tiptap extension that loads the others the actions use. Each option takes that extension's options, or `false` to leave it out.
+
+| Option           | Extension                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `starterKit`     | [StarterKit](https://tiptap.dev/docs/editor/extensions/functionality/starterkit): headings, lists, quotes, code, links, history and more |
+| `highlight`      | Highlight                                                                                                                                |
+| `image`          | Image                                                                                                                                    |
+| `taskList`       | TaskList and TaskItem, with TaskItem's options                                                                                           |
+| `table`          | TableKit                                                                                                                                 |
+| `textAlign`      | TextAlign                                                                                                                                |
+| `placeholder`    | Placeholder. A string sets its text, `"Write something…"` by default                                                                     |
+| `characterCount` | CharacterCount, which `EditorCharacterCount` needs                                                                                       |
+| `markdown`       | Tiptap's Markdown, plus pasting Markdown as formatting                                                                                   |
+| `upload`         | A function that uploads an image file and resolves to its URL. Off by default                                                            |
+
+`starterKit` can't be `false`, but turns off its own parts the same way, such as `starterKit: { codeBlock: false }`. While editing, clicking a link selects it instead of opening it; `starterKit: { link: {…} }` replaces those link options.
+
+### EditorContent
+
+The editable document. Takes the props of a `<div>`. Give it a `min-h-*` class to size the area that takes clicks.
+
+### EditorToolbar
+
+A [Toolbar](/docs/components/toolbar) for above or below `EditorContent`. While the editor is taller than the screen, it sticks to the screen's top or bottom edge. Put `EditorButton`, `EditorActionMenu`, `EditorLinkButton`, `EditorImageButton` and `ToolbarSeparator` in it. If your page has a sticky header, offset the toolbar with a class such as `top-14`.
+
+| Prop      | Type                       | Default      |
+| --------- | -------------------------- | ------------ |
+| `variant` | `"attached" \| "floating"` | `"attached"` |
+
+`"floating"` draws it as a separate bar with a shadow. Put it after `EditorContent`: it rests under the text and, while the text runs past the screen, floats just above the screen's bottom edge.
+
+```tsx
+<Editor>
+  <EditorContent />
+  <EditorToolbar variant="floating">…</EditorToolbar>
+</Editor>
+```
+
+To show the whole toolbar only over selected text, put its controls in an `EditorBubbleMenu` instead.
+
+### EditorButton
+
+A toolbar button that runs one action. It shows the action's icon, a tooltip with its name and keyboard shortcut, and `aria-pressed` while it applies to the selection. It's disabled where the action can't run, such as Undo with nothing to undo.
+
+| Prop     | Type                               | Default |
+| -------- | ---------------------------------- | ------- |
+| `action` | `EditorActionName \| EditorAction` | –       |
+
+The named actions are:
+
+- **Blocks:** `paragraph`, `heading1`, `heading2`, `heading3`, `bulletList`, `orderedList`, `taskList`, `blockquote`, `codeBlock`, `horizontalRule`
+- **Text:** `bold`, `italic`, `underline`, `strike`, `code`, `highlight`
+- **Alignment:** `alignLeft`, `alignCenter`, `alignRight`, `alignJustify`
+- **Tables:** `table`, which inserts one, then `addRowBefore`, `addRowAfter`, `addColumnBefore`, `addColumnAfter`, `mergeOrSplit`, `toggleHeaderRow`, `deleteRow`, `deleteColumn` and `deleteTable`, which work in the table the cursor is in
+- **History:** `undo`, `redo`
+
+Actions whose extension isn't loaded, such as `table` with `EditorKit.configure({ table: false })`, stay disabled.
+
+An `EditorAction` is an object you can pass instead of a name:
+
+| Field      | Type                                          |
+| ---------- | --------------------------------------------- |
+| `label`    | `string`                                      |
+| `run`      | `(chain: ChainedCommands) => ChainedCommands` |
+| `icon`     | `ReactNode`                                   |
+| `shortcut` | `string`, such as `"Mod+Shift+X"`             |
+| `isActive` | `(editor: Editor) => boolean`                 |
+
+`run` adds the action's command to a chain, such as `(chain) => chain.toggleSubscript()`. The controls run the chain, and dry-run it to tell whether the action can run. `shortcut` only shows in the tooltip; the extension binds the keys. `editorActions` holds the named actions in this shape.
+
+### EditorActionMenu
+
+A toolbar button that opens a menu of actions.
+
+| Prop      | Type                                   | Default |
+| --------- | -------------------------------------- | ------- |
+| `label`   | `string`                               | –       |
+| `actions` | `(EditorActionName \| EditorAction)[]` | –       |
+
+`label` names the button for screen readers and its tooltip, such as `"Text style"`. Actions that can apply to the selection, such as headings, show a check while they do.
+
+### EditorLinkButton
+
+Opens a field to add, change or remove the link on the selection. With nothing selected, the address is inserted as the link's text. Addresses without a scheme, such as `example.com`, get `https://`, and paths, such as `/about`, stay as typed. Links to `javascript:` are refused.
+
+### EditorImageButton
+
+Opens fields to insert an image from its address, with alt text describing it for screen readers. Leave the alt text empty for an image that's only decoration. With an image selected, the button is pressed and the fields change that image instead. With EditorKit's `upload`, it also offers picking image files from the device.
+
+### EditorBubbleMenu
+
+A floating toolbar that shows over selected text. Takes Tiptap's [bubble menu props](https://tiptap.dev/docs/editor/extensions/functionality/bubble-menu), such as `shouldShow` and `options`. Put the same controls as in `EditorToolbar` in it, a few for quick formatting or all of them in place of a toolbar. A long toolbar wraps on narrow screens.
+
+### EditorFloatingMenu
+
+A floating toolbar that shows under an empty line, for adding blocks. Takes Tiptap's [floating menu props](https://tiptap.dev/docs/editor/extensions/functionality/floatingmenu); `options` defaults to `{ placement: "bottom-start" }`, so it doesn't cover the placeholder. Put the same controls as in `EditorToolbar` in it.
+
+### EditorDragHandle
+
+A handle that shows to the left of the block under the pointer. Drag it to move the block; ProseMirror's own drop handling places it, and Undo puts it back. It moves top-level blocks, so a list or table moves whole. Adding it widens the editor's left padding to make room. Takes the props of a `<div>`.
+
+The handle is for the mouse: it's hidden from screen readers and can't be focused, and keyboard users move a block by cutting and pasting it. Touch screens don't show it.
+
+### EditorSlashMenu
+
+Opens a list of blocks when `/` is typed at the start of a word. Typing after the `/` filters it, and actions that can't run there are left out.
+
+| Prop      | Type                                   | Default                       |
+| --------- | -------------------------------------- | ----------------------------- |
+| `actions` | `(EditorActionName \| EditorAction)[]` | All block actions and `table` |
+
+### EditorViewer
+
+Shows HTML saved from the editor, read-only. Takes the props of a `<div>`, plus:
+
+| Prop      | Type     | Default |
+| --------- | -------- | ------- |
+| `content` | `string` | –       |
+
+It cleans the HTML with [sanitize-html](https://github.com/apostrophecms/sanitize-html), keeping the tags, attributes and styles `EditorKit` writes. If you add an extension that writes others, such as a mention's `data-id`, add them to `sanitizeOptions` in `lib/sanitize-editor-html`.
+
+### EditorCharacterCount
+
+A footer with the document's word and character counts. Takes the props of a `<div>`. It needs EditorKit's `characterCount`.
+
+## Accessibility
+
+- The document is a multi-line `textbox` named by `aria-label`, or by `aria-labelledby` when given. `aria-invalid` and `aria-describedby` go on it too.
+- The toolbar is one stop in the Tab order. The arrow keys move between its buttons, and each button's tooltip names its keyboard shortcut.
+- Formatting buttons set `aria-pressed`, and menu items are checked, while they apply to the selection. Disabled buttons stay focusable, so their tooltips still show.
+- In the `/` menu, focus stays in the document. The up and down arrows move the highlight, which the document points to with `aria-activedescendant`, Enter or Tab picks it, and Escape closes the menu.
+- Images take alt text from the image button. `EditorViewer` keeps it, and shows tasks as checkboxes that can't be changed.
+- After a menu or link field closes from a choice, focus goes back to the document. After Escape, it goes back to the button that opened it.

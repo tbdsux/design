@@ -111,6 +111,7 @@ const groups = [
       "phone-input",
       "tags-input",
       "mention-input",
+      "editor",
       "color-picker",
       "emoji-picker",
       "rating",

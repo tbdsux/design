@@ -1,0 +1,59 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tbdh-design",
+  "homepage": "https://design.tbdh.dev",
+  "items": [
+    {
+      "name": "editor",
+      "type": "registry:ui",
+      "title": "Editor",
+      "description": "A rich text editor built on Tiptap, with toolbars, floating menus, slash commands, drag and drop, image uploads, Markdown and form support, and a viewer for the saved content.",
+      "categories": ["Inputs"],
+      "dependencies": [
+        "@floating-ui/dom",
+        "@tiptap/extension-file-handler",
+        "@tiptap/extension-highlight",
+        "@tiptap/extension-image",
+        "@tiptap/extension-list",
+        "@tiptap/extension-table",
+        "@tiptap/extension-text-align",
+        "@tiptap/extensions",
+        "@tiptap/markdown",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@tiptap/suggestion",
+        "cn",
+        "sanitize-html"
+      ],
+      "devDependencies": ["@types/sanitize-html"],
+      "registryDependencies": [
+        "@tbdh-design/button",
+        "@tbdh-design/dropdown-menu",
+        "@tbdh-design/input",
+        "@tbdh-design/kbd",
+        "@tbdh-design/popover",
+        "@tbdh-design/toolbar",
+        "@tbdh-design/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/editor/ui/editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/editor/ui/editor-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/editor/lib/editor-content.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/editor/lib/sanitize-editor-html.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

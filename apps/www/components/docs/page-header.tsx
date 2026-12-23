@@ -4,7 +4,12 @@ import { ArrowUpRightIcon } from "lucide-react"
 
 import { withIconLibrary } from "@/components/docs/code-block"
 import { CopyButton } from "@/components/docs/copy-button"
-import { registryName, type RegistryItem } from "@/lib/registry"
+import { readRegistryFile } from "@/lib/read-registry-file"
+import {
+  registryName,
+  registryStyle,
+  type RegistryItem,
+} from "@/lib/registry"
 import { badgeVariants } from "@/registry/default/ui/badge"
 
 const previewTag = /<ComponentPreview name="([^"]+)" \/>/g
@@ -13,15 +18,7 @@ const builtOn =
 
 // Copied code uses lucide, the default icon library.
 async function fence(file: string) {
-  // The literal "registry" segment keeps Next from tracing the whole project.
-  const code = await readFile(
-    path.join(
-      process.cwd(),
-      "../../packages/ui/registry",
-      path.relative("registry", file)
-    ),
-    "utf8"
-  )
+  const code = await readRegistryFile(file)
   return "```tsx\n" + (await withIconLibrary(code, "lucide")).trimEnd() + "\n```"
 }
 
@@ -53,7 +50,7 @@ export async function PageHeader({
   // Previews become their example's code, so the copy is plain markdown.
   const codes = await Promise.all(
     [...mdx.matchAll(previewTag)].map(([, name]) =>
-      fence(`registry/default/examples/${name}.tsx`)
+      fence(`registry/${registryStyle(name)}/examples/${name}.tsx`)
     )
   )
   let i = 0

@@ -1,11 +1,10 @@
-import { readFile } from "node:fs/promises"
-import path from "node:path"
 import Link from "next/link"
 
 import { iconLibraries } from "@shadcn/registry/internal/icons/libraries"
 
 import { CodeBlock, SourceCodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/docs/install-command"
+import { readRegistryFile } from "@/lib/read-registry-file"
 import { IconLibrarySwitch } from "@/components/icon-library"
 import {
   getComponent,
@@ -55,19 +54,12 @@ function itemCss({ cssVars = {}, css }: RegistryItem) {
 // Built from the item's registry.json entry, so it stays in sync with what `shadcn add` installs.
 export async function Installation({ item }: { item: RegistryItem }) {
   const sources = await Promise.all(
-    item.files.map((file) =>
-      // The literal "registry" segment keeps Next from tracing the whole project.
-      readFile(
-        path.join(
-          process.cwd(),
-          "../../packages/ui/registry",
-          path.relative("registry", file.path)
-        ),
-        "utf8"
-      )
-    )
+    item.files.map((file) => readRegistryFile(file.path))
   )
-  const dependencies = item.dependencies ?? []
+  const dependencies = [
+    ...(item.dependencies ?? []),
+    ...(item.devDependencies ?? []),
+  ]
   const install = (packages: readonly string[]) => (
     <InstallCommand packages={packages.join(" ")} />
   )

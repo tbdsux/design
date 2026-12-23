@@ -13,6 +13,7 @@ A pnpm workspace:
 
 - `apps/www` is the Next.js docs site. It also serves the registry at `/r/{name}.json`.
 - `packages/ui` holds the registry: the component source that gets published, plus the icon placeholder and the vendored Bklit and EvilCharts code it uses.
+- `packages/editor` holds the Tiptap editor, so its dependencies stay out of `packages/ui`.
 
 In `packages/ui`:
 
@@ -59,9 +60,9 @@ To start from an upstream shadcn component, run `npx shadcn@latest add <name>` i
 
 Bigger components, like an editor, get their own package so their dependencies stay out of `packages/ui`:
 
-- Create `packages/<name>` with a `package.json` and a `registry.json`, and put its source under `registry/<name>/` (`ui`, `examples`, `blocks`). Import its own files as `@/registry/<name>/...` and ours as `@/registry/default/...`. The CLI rewrites any `@/registry/<style>/ui/...` the same way.
+- Create `packages/<name>` with a `package.json` and a `registry.json`, and put its source under `registry/<name>/` (`ui`, `lib`, `examples`, `blocks`). Import its own files as `@/registry/<name>/...` and ours as `@/registry/default/...`. The CLI rewrites any `@/registry/<style>/ui/...` the same way.
 - Item names must be unique across packages. `pnpm registry:build` picks the package up and fails on a clash.
-- The docs site reads only `packages/ui` so far. When adding the first one, map `@/registry/<name>/*` in `apps/www/tsconfig.json`, import its `registry.json` in `apps/www/lib/registry.ts`, and point the file reads in `apps/www/components/docs` at the right package.
+- For the docs site, map `@/registry/<name>/*` in `apps/www/tsconfig.json`, add the package to `apps/www/package.json` and its `registry.json` to `apps/www/lib/registry.ts` (`items` and `registryStyle`), add a branch for it in `apps/www/lib/read-registry-file.ts`, and add its examples folder to the `import()` in `apps/www/components/docs/component-preview.tsx`. `packages/editor` is wired up this way.
 
 ## Change the theme
 
