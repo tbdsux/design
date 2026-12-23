@@ -412,7 +412,7 @@ export function ThemeCustomizer() {
   )
 }
 
-function Choices({
+export function Choices({
   label,
   value,
   onValueChange,
