@@ -3066,6 +3066,30 @@
       ]
     },
     {
+      "name": "response",
+      "type": "registry:ui",
+      "title": "Response",
+      "description": "Renders an assistant's Markdown as it streams in, with highlighted code, tables and links.",
+      "categories": [
+        "AI"
+      ],
+      "dependencies": [
+        "cn",
+        "streamdown"
+      ],
+      "registryDependencies": [
+        "@tbdh-design/code-block",
+        "@tbdh-design/table",
+        "@tbdh-design/use-highlighted-code"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/response.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "citation",
       "type": "registry:ui",
       "title": "Citation",
