@@ -49,10 +49,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <ThemeProvider>
           <header className="sticky top-0 z-40 border-b bg-background">
-            <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6">
+            <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
               <Link href="/" className="flex items-baseline gap-1.5 px-2">
                 <Logo className="h-4 w-auto" />
-                <span className="text-muted-foreground">design</span>
+                <span className="hidden text-muted-foreground sm:inline">
+                  design
+                </span>
               </Link>
               <SiteNav />
               <div className="ml-auto flex items-center gap-2">
