@@ -1237,6 +1237,16 @@ function EditorImageButton() {
   )
 }
 
+// Keeps a wide toolbar off the screen's edges. The menus' defaults are constants
+// because Tiptap dispatches a transaction whenever a menu's options change.
+const bubbleMenuOptions: BubbleMenuProps["options"] = { shift: { padding: 8 } }
+
+// Below the line rather than beside it, so it doesn't cover the placeholder.
+const floatingMenuOptions: FloatingMenuProps["options"] = {
+  placement: "bottom-start",
+  shift: { padding: 8 },
+}
+
 function EditorBubbleMenu({
   className,
   children,
@@ -1251,8 +1261,9 @@ function EditorBubbleMenu({
     <BubbleMenu
       data-slot="editor-bubble-menu"
       className="z-50"
-      // Keeps a wide toolbar off the screen's edges.
-      options={{ shift: { padding: 8 }, ...options }}
+      options={
+        options ? { ...bubbleMenuOptions, ...options } : bubbleMenuOptions
+      }
       {...props}
     >
       <Toolbar
@@ -1279,12 +1290,13 @@ function EditorFloatingMenu({
   if (!editor) return null
 
   return (
-    // Below the line rather than beside it, so it doesn't cover the placeholder.
     <FloatingMenu
       editor={editor}
       data-slot="editor-floating-menu"
       className="z-50"
-      options={{ placement: "bottom-start", shift: { padding: 8 }, ...options }}
+      options={
+        options ? { ...floatingMenuOptions, ...options } : floatingMenuOptions
+      }
       {...props}
     >
       <Toolbar
