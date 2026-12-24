@@ -16,6 +16,8 @@ import {
   EditorDragHandle,
   EditorFloatingMenu,
   EditorImageButton,
+  EditorImageLibrary,
+  EditorImageMenu,
   EditorKit,
   EditorLinkButton,
   EditorSlashMenu,
@@ -37,6 +39,7 @@ const features = {
   table: "Tables",
   image: "Images",
   highlight: "Highlight",
+  textColor: "Text color",
   textAlign: "Alignment",
 }
 type Feature = keyof typeof features
@@ -51,6 +54,7 @@ const toolbars = {
 
 const menus = {
   bubble: "Bubble menu on selection",
+  image: "Image menu on images",
   floating: "Block menu on empty lines",
   drag: "Drag handle",
   slash: "Slash commands",
@@ -70,6 +74,17 @@ const tableActions: EditorActionName[] = [
   "deleteColumn",
   "deleteTable",
 ]
+const colorActions: EditorActionName[] = [
+  "textColorDefault",
+  "textColorGray",
+  "textColorRed",
+  "textColorOrange",
+  "textColorYellow",
+  "textColorGreen",
+  "textColorBlue",
+  "textColorPurple",
+  "textColorPink",
+]
 const alignActions: EditorActionName[] = [
   "alignLeft",
   "alignCenter",
@@ -86,6 +101,7 @@ const requires: Partial<Record<EditorActionName, Feature>> = {
   taskList: "taskList",
   highlight: "highlight",
   ...Object.fromEntries(tableActions.map((name) => [name, "table"])),
+  ...Object.fromEntries(colorActions.map((name) => [name, "textColor"])),
   ...Object.fromEntries(alignActions.map((name) => [name, "textAlign"])),
 }
 
@@ -114,7 +130,9 @@ const toolbarGroups: Part[][] = [
     ...(
       ["bold", "italic", "underline", "strike", "code", "highlight"] as const
     ).map(button),
+    menu("Text color", colorActions),
     { kind: "link" },
+    button("clearFormatting"),
   ],
   [menu("Align", alignActions)],
   [{ kind: "image" }, menu("Table", tableActions), button("horizontalRule")],
@@ -185,7 +203,16 @@ function kitOptions(on: Record<Feature, boolean>): Partial<EditorKitOptions> {
   return {
     ...(Object.keys(starterKit).length > 0 && { starterKit }),
     ...Object.fromEntries(
-      (["taskList", "table", "image", "highlight", "textAlign"] as const)
+      (
+        [
+          "taskList",
+          "table",
+          "image",
+          "highlight",
+          "textColor",
+          "textAlign",
+        ] as const
+      )
         .filter((feature) => !on[feature])
         .map((feature) => [feature, false])
     ),
@@ -205,6 +232,30 @@ async function demoUpload(file: File) {
   await new Promise((resolve) => setTimeout(resolve, 1500))
   return URL.createObjectURL(file)
 }
+
+const libraryImages = [
+  {
+    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+    alt: "Mountain peaks rising above a sea of clouds",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?w=800&q=80",
+    alt: "A bicycle leaning on a wall in a narrow street",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=800&q=80",
+    alt: "A staircase climbing toward a pale sky",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?w=800&q=80",
+    alt: "Looking up at a jagged building facade",
+  },
+]
+
+const libraryCode = `// The images to choose from, such as your media library.
+const images = [
+${libraryImages.map(({ src, alt }) => `  {\n    src: "${src}",\n    alt: "${alt}",\n  },`).join("\n")}
+]`
 
 const uploadCode = `// Sends an image to your storage and resolves to its URL.
 async function upload(file: File) {
@@ -241,6 +292,7 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
   const [toolbar, setToolbar] = useState<keyof typeof toolbars>("top")
   const [shown, setShown] = useState<Record<Menu, boolean>>({
     bubble: true,
+    image: true,
     floating: false,
     drag: true,
     slash: true,
@@ -253,9 +305,11 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
     table: true,
     image: true,
     highlight: true,
+    textColor: true,
     textAlign: true,
   })
   const [format, setFormat] = useState<EditorFormat>("html")
+  const [library, setLibrary] = useState(true)
   const [uploads, setUploads] = useState(false)
   const [form, setForm] = useState(false)
   const [submitted, setSubmitted] = useState<string | null>(null)
@@ -270,6 +324,7 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
     setFormat(next)
   }
 
+  const withLibrary = library && on.image
   const withUploads = uploads && on.image
   // The form waits for uploads, as a submit would leave out images still uploading.
   const waits = form && withUploads
@@ -285,6 +340,7 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
   const floating = keep(floatingParts, on)
   // The whole toolbar on selection takes the place of the short bubble menu.
   const showBubble = shown.bubble && toolbar !== "selection"
+  const showImageMenu = shown.image && on.image
 
   const toolbarItems = groups.map((group, i) => (
     <Fragment key={i}>
@@ -350,6 +406,10 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
   if (toolbar === "bottom") toolbarCode()
   if (toolbar === "selection") toolbarCode("EditorBubbleMenu")
   if (showBubble) wrap("EditorBubbleMenu", bubble)
+  if (showImageMenu) {
+    used.add("EditorImageMenu")
+    line(1, "<EditorImageMenu />")
+  }
   if (shown.floating) wrap("EditorFloatingMenu", floating)
   if (shown.drag) {
     used.add("EditorDragHandle")
@@ -358,6 +418,10 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
   if (shown.slash) {
     used.add("EditorSlashMenu")
     line(1, "<EditorSlashMenu />")
+  }
+  if (withLibrary) {
+    used.add("EditorImageLibrary")
+    line(1, "<EditorImageLibrary images={images} />")
   }
   line(0, "</Editor>")
   if (form) {
@@ -381,6 +445,7 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
       : []),
     ...(form ? ['import { Button } from "@/components/ui/button"'] : []),
     "",
+    ...(withLibrary ? [libraryCode, ""] : []),
     ...(withUploads ? [uploadCode, ""] : []),
     ...(form ? [saveCode, ""] : []),
     "export function TextEditor() {",
@@ -432,11 +497,13 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
       {showBubble && (
         <EditorBubbleMenu>{bubble.map(renderPart)}</EditorBubbleMenu>
       )}
+      {showImageMenu && <EditorImageMenu />}
       {shown.floating && (
         <EditorFloatingMenu>{floating.map(renderPart)}</EditorFloatingMenu>
       )}
       {shown.drag && <EditorDragHandle />}
       {shown.slash && <EditorSlashMenu />}
+      {withLibrary && <EditorImageLibrary images={libraryImages} />}
     </Editor>
   )
 
@@ -496,8 +563,17 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
             <Setting
               key={key}
               label={menus[key]}
-              checked={key === "bubble" ? showBubble : shown[key]}
-              disabled={key === "bubble" && toolbar === "selection"}
+              checked={
+                key === "bubble"
+                  ? showBubble
+                  : key === "image"
+                    ? showImageMenu
+                    : shown[key]
+              }
+              disabled={
+                (key === "bubble" && toolbar === "selection") ||
+                (key === "image" && !on.image)
+              }
               onCheckedChange={(checked) =>
                 setShown({ ...shown, [key]: checked })
               }
@@ -529,6 +605,12 @@ export function EditorPlayground({ children }: { children: React.ReactNode }) {
               Markdown
             </ToggleGroupItem>
           </Choices>
+          <Setting
+            label="Image library"
+            checked={withLibrary}
+            disabled={!on.image}
+            onCheckedChange={setLibrary}
+          />
           <Setting
             label="Image uploads"
             checked={withUploads}

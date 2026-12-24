@@ -28,9 +28,9 @@ import {
 </Editor>
 ```
 
-Editor is a rich text editor built on [Tiptap](https://tiptap.dev). It comes with headings, lists, task lists, quotes, code blocks, tables, images, links, highlights, text alignment and undo history, and Markdown shortcuts such as `#`, `-` and `>` at the start of a line.
+Editor is a rich text editor built on [Tiptap](https://tiptap.dev). It comes with headings, lists, task lists, quotes, code blocks, tables, images, galleries, links, highlights, text colors, alignment and undo history, and Markdown shortcuts such as `#`, `-` and `>` at the start of a line.
 
-`Editor` creates the editor and holds it for the parts inside it. Put an `EditorContent` where the text goes, and add only the controls you want, in any order: a toolbar above or below the text or floating over it, a toolbar over selected text, a block menu on empty lines, a `/` menu for adding blocks, a handle for dragging blocks, and a word count. The [editor playground](/editor) puts them together for you and writes the code.
+`Editor` creates the editor and holds it for the parts inside it. Put an `EditorContent` where the text goes, and add only the controls you want, in any order: a toolbar above or below the text or floating over it, a toolbar over selected text, a menu on selected images, an image library, a block menu on empty lines, a `/` menu for adding blocks, a handle for dragging blocks, and a word count. The [editor playground](/editor) puts them together for you and writes the code.
 
 Every control runs an action, such as `bold` or `heading2`. `EditorButton` shows one as a button, and `EditorActionMenu` groups several under one button, showing the icon of whichever one applies to the selection. Pass an action's name, or your own action for an extension you add. The names are in the [API reference](#editorbutton).
 
@@ -71,7 +71,7 @@ With `format="markdown"`, `value`, `content`, `onValueChange` and the form field
 
 <ComponentPreview name="editor-markdown" />
 
-Markdown has no syntax for underline or highlight, so they're saved as `<u>text</u>` and `==text==`. This editor reads both back, but other Markdown tools may not. Alignment is dropped.
+Markdown has no syntax for underline or highlight, so they're saved as `<u>text</u>` and `==text==`. This editor reads both back, but other Markdown tools may not. A gallery is saved as HTML, `<div data-type="gallery">…</div>`. Alignment, text colors and image sizes are dropped.
 
 ### In a form
 
@@ -104,15 +104,35 @@ With a form library, control it with `value` and `onValueChange`, and pass its `
 />
 ```
 
+### Images and galleries
+
+Add an `EditorImageLibrary` with a list of `images`, and people can choose from it. One image goes in as an image, and several go in as a gallery, in the order they're chosen. The library opens from the image button, from `/image` in the slash menu, and from the `imageLibrary` action.
+
+`EditorImageMenu` shows over a selected image, to align it, change its address, alt text and width, or delete it. In a gallery it sets the number of columns, adds more images and moves an image back or forward. Drag an image's corners to resize it, or drag the image to move it, also in and out of a gallery.
+
+<ComponentPreview name="editor-gallery" />
+
+`images` is a normal prop, so you can load the list after the editor shows, and add to it later:
+
+```tsx
+const [images, setImages] = useState<EditorImage[]>([])
+
+useEffect(() => {
+  getMediaLibrary().then(setImages)
+}, [])
+
+<EditorImageLibrary images={images} />
+```
+
 ### Uploading images
 
-Give `EditorKit` an `upload` function, and pasted, dropped and picked images go through it. It gets the file and resolves to the image's URL. The image shows straight away, faded, and switches to that URL when the upload finishes. If the upload fails, the image is removed and the error logged, so show your own message from `upload`. PNG, JPEG, GIF, WebP and AVIF files are taken.
+Give `EditorKit` an `upload` function, and pasted, dropped and picked images go through it. It gets the file and resolves to the image's URL. The image shows straight away, faded, and switches to that URL when the upload finishes. If the upload fails, the image is removed and the error logged, so show your own message from `upload`. PNG, JPEG, GIF, WebP and AVIF files are taken. The image library then also offers uploading, and puts several files in a gallery.
 
 <ComponentPreview name="editor-upload" />
 
 `onUploadingChange` gets `true` when images start uploading and `false` once none are left, so you can disable your save button in between. `onValueChange` and the form field leave out an image until its upload finishes, so they never hold its temporary `blob:` URL. Tiptap's own `editor.getHTML()`, `getJSON()` and `getMarkdown()` do include it.
 
-Uploaded images start without alt text. To add it, select the image and press the image button.
+Uploaded images start without alt text. To add it, select the image and press the image button. Uploads aren't added to the image library's list, so add them to your `images` in `upload` if you want them there.
 
 ### Showing saved content
 
@@ -161,10 +181,11 @@ A Tiptap extension that loads the others the actions use. Each option takes that
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `starterKit`     | [StarterKit](https://tiptap.dev/docs/editor/extensions/functionality/starterkit): headings, lists, quotes, code, links, history and more |
 | `highlight`      | Highlight                                                                                                                                |
-| `image`          | Image                                                                                                                                    |
+| `image`          | Image, resized by its corners, and Gallery. `false` turns both off, and `{ resize: false }` turns off resizing                           |
 | `taskList`       | TaskList and TaskItem, with TaskItem's options                                                                                           |
 | `table`          | TableKit                                                                                                                                 |
-| `textAlign`      | TextAlign                                                                                                                                |
+| `textAlign`      | TextAlign, for headings, paragraphs and images                                                                                           |
+| `textColor`      | `false` turns off text colors, which have no other options                                                                               |
 | `placeholder`    | Placeholder. A string sets its text, `"Write something…"` by default                                                                     |
 | `characterCount` | CharacterCount, which `EditorCharacterCount` needs                                                                                       |
 | `markdown`       | Tiptap's Markdown, plus pasting Markdown as formatting                                                                                   |
@@ -206,12 +227,16 @@ A toolbar button that runs one action. It shows the action's icon, a tooltip wit
 The named actions are:
 
 - **Blocks:** `paragraph`, `heading1`, `heading2`, `heading3`, `bulletList`, `orderedList`, `taskList`, `blockquote`, `codeBlock`, `horizontalRule`
-- **Text:** `bold`, `italic`, `underline`, `strike`, `code`, `highlight`
-- **Alignment:** `alignLeft`, `alignCenter`, `alignRight`, `alignJustify`
+- **Text:** `bold`, `italic`, `underline`, `strike`, `code`, `highlight`, and `clearFormatting`, which also turns the selected blocks into plain paragraphs
+- **Text color:** `textColorDefault`, which removes the color, `textColorGray`, `textColorRed`, `textColorOrange`, `textColorYellow`, `textColorGreen`, `textColorBlue`, `textColorPurple`, `textColorPink`
+- **Alignment:** `alignLeft`, `alignCenter`, `alignRight`, `alignJustify`, which also align a selected image
+- **Images:** `imageLibrary`, which opens the `EditorImageLibrary`, `deleteImage`, and for a selected image in a gallery, `moveImageBack`, `moveImageForward`, `galleryColumns2`, `galleryColumns3`, `galleryColumns4` and `deleteGallery`
 - **Tables:** `table`, which inserts one, then `addRowBefore`, `addRowAfter`, `addColumnBefore`, `addColumnAfter`, `mergeOrSplit`, `toggleHeaderRow`, `deleteRow`, `deleteColumn` and `deleteTable`, which work in the table the cursor is in
 - **History:** `undo`, `redo`
 
-Actions whose extension isn't loaded, such as `table` with `EditorKit.configure({ table: false })`, stay disabled.
+Actions whose extension isn't loaded, such as `table` with `EditorKit.configure({ table: false })`, stay disabled, and so does `imageLibrary` without an `EditorImageLibrary`.
+
+Text colors are saved by name, as `<span data-color="red">`, and `lib/editor-content` sets each one's shade for light and dark. Colors in pasted text are dropped, as black text from another app would be unreadable in dark mode.
 
 An `EditorAction` is an object you can pass instead of a name:
 
@@ -242,11 +267,25 @@ Opens a field to add, change or remove the link on the selection. With nothing s
 
 ### EditorImageButton
 
-Opens fields to insert an image from its address, with alt text describing it for screen readers. Leave the alt text empty for an image that's only decoration. With an image selected, the button is pressed and the fields change that image instead. With EditorKit's `upload`, it also offers picking image files from the device.
+Opens fields to insert an image from its address, with alt text describing it for screen readers. Leave the alt text empty for an image that's only decoration. With an image selected, the button is pressed and the fields change that image instead, with one more for its width. With EditorKit's `upload`, it also offers picking image files from the device, and with an `EditorImageLibrary`, choosing from it.
+
+### EditorImageLibrary
+
+A dialog to search and choose from your images. Put it anywhere in `Editor`; it shows nothing until it's opened by the `imageLibrary` action or from `EditorImageButton`. With an image selected, the choice replaces it, and in a gallery, it's added to the end.
+
+| Prop     | Type            | Default |
+| -------- | --------------- | ------- |
+| `images` | `EditorImage[]` | –       |
+
+An `EditorImage` has a `src`, which must differ from the others', and an `alt`, which names it for screen readers, is what the search matches, and becomes the image's alt text.
+
+### EditorImageMenu
+
+A floating toolbar that shows over a selected image, with controls for it or for the gallery it's in. Takes the props of `EditorBubbleMenu`, except `children` and `shouldShow`.
 
 ### EditorBubbleMenu
 
-A floating toolbar that shows over selected text. Takes Tiptap's [bubble menu props](https://tiptap.dev/docs/editor/extensions/functionality/bubble-menu), such as `shouldShow` and `options`. Put the same controls as in `EditorToolbar` in it, a few for quick formatting or all of them in place of a toolbar. A long toolbar wraps on narrow screens.
+A floating toolbar that shows over selected text, but not over a selected image, which `EditorImageMenu` is for. Takes Tiptap's [bubble menu props](https://tiptap.dev/docs/editor/extensions/functionality/bubble-menu), such as `shouldShow` and `options`. Put the same controls as in `EditorToolbar` in it, a few for quick formatting or all of them in place of a toolbar. A long toolbar wraps on narrow screens.
 
 ### EditorFloatingMenu
 
@@ -262,9 +301,9 @@ The handle is for the mouse: it's hidden from screen readers and can't be focuse
 
 Opens a list of blocks when `/` is typed at the start of a word. Typing after the `/` filters it, and actions that can't run there are left out.
 
-| Prop      | Type                                   | Default                       |
-| --------- | -------------------------------------- | ----------------------------- |
-| `actions` | `(EditorActionName \| EditorAction)[]` | All block actions and `table` |
+| Prop      | Type                                   | Default                                       |
+| --------- | -------------------------------------- | --------------------------------------------- |
+| `actions` | `(EditorActionName \| EditorAction)[]` | All block actions, `table` and `imageLibrary` |
 
 ### EditorViewer
 
@@ -286,5 +325,7 @@ A footer with the document's word and character counts. Takes the props of a `<d
 - The toolbar is one stop in the Tab order. The arrow keys move between its buttons, and each button's tooltip names its keyboard shortcut.
 - Formatting buttons set `aria-pressed`, and menu items are checked, while they apply to the selection. Disabled buttons stay focusable, so their tooltips still show.
 - In the `/` menu, focus stays in the document. The up and down arrows move the highlight, which the document points to with `aria-activedescendant`, Enter or Tab picks it, and Escape closes the menu.
-- Images take alt text from the image button. `EditorViewer` keeps it, and shows tasks as checkboxes that can't be changed.
+- In the image library, the images are toggle buttons named by their alt text. They're one stop in the Tab order, and the arrow keys move between them. The dialog returns focus to the document when it closes.
+- The arrow keys also select images in the document, including each one in a gallery. Resizing by the corners needs a mouse; the image button's width field does the same from the keyboard and on touch screens.
+- Images take alt text from the library or the image button. `EditorViewer` keeps it, and shows tasks as checkboxes that can't be changed.
 - After a menu or link field closes from a choice, focus goes back to the document. After Escape, it goes back to the button that opened it.

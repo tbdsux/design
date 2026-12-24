@@ -9,12 +9,29 @@ import {
   EditorContent,
   EditorDragHandle,
   EditorImageButton,
+  EditorImageLibrary,
+  EditorImageMenu,
   EditorKit,
   EditorLinkButton,
   EditorSlashMenu,
   EditorToolbar,
 } from "@/registry/editor/ui/editor"
 import { ToolbarSeparator } from "@/registry/default/ui/toolbar"
+
+const images = [
+  {
+    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+    alt: "Mountain peaks rising above a sea of clouds",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?w=800&q=80",
+    alt: "A bicycle leaning on a wall in a narrow street",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=800&q=80",
+    alt: "A staircase climbing toward a pale sky",
+  },
+]
 
 const content = `
 <h2>Release notes</h2>
@@ -60,7 +77,22 @@ export default function EditorDemo() {
         <EditorButton action="strike" />
         <EditorButton action="code" />
         <EditorButton action="highlight" />
+        <EditorActionMenu
+          label="Text color"
+          actions={[
+            "textColorDefault",
+            "textColorGray",
+            "textColorRed",
+            "textColorOrange",
+            "textColorYellow",
+            "textColorGreen",
+            "textColorBlue",
+            "textColorPurple",
+            "textColorPink",
+          ]}
+        />
         <EditorLinkButton />
+        <EditorButton action="clearFormatting" />
         <ToolbarSeparator />
         <EditorActionMenu
           label="Align"
@@ -93,8 +125,10 @@ export default function EditorDemo() {
         <EditorButton action="code" />
         <EditorLinkButton />
       </EditorBubbleMenu>
+      <EditorImageMenu />
       <EditorDragHandle />
       <EditorSlashMenu />
+      <EditorImageLibrary images={images} />
       <EditorCharacterCount />
     </Editor>
   )

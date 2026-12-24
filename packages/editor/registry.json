@@ -7,7 +7,7 @@
       "name": "editor",
       "type": "registry:ui",
       "title": "Editor",
-      "description": "A rich text editor built on Tiptap, with toolbars, floating menus, slash commands, drag and drop, image uploads, Markdown and form support, and a viewer for the saved content.",
+      "description": "A rich text editor built on Tiptap, with toolbars, floating menus, slash commands, drag and drop, an image library, galleries, uploads, Markdown and form support, and a viewer for the saved content.",
       "categories": ["Inputs"],
       "dependencies": [
         "@floating-ui/dom",
@@ -29,10 +29,12 @@
       "devDependencies": ["@types/sanitize-html"],
       "registryDependencies": [
         "@tbdh-design/button",
+        "@tbdh-design/dialog",
         "@tbdh-design/dropdown-menu",
         "@tbdh-design/input",
         "@tbdh-design/kbd",
         "@tbdh-design/popover",
+        "@tbdh-design/toggle-group",
         "@tbdh-design/toolbar",
         "@tbdh-design/tooltip"
       ],
@@ -47,6 +49,10 @@
         },
         {
           "path": "registry/editor/lib/editor-content.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/editor/lib/editor-extensions.ts",
           "type": "registry:lib"
         },
         {

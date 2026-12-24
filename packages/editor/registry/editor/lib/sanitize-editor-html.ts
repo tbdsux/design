@@ -10,7 +10,9 @@ const sanitizeOptions: sanitizeHtml.IOptions = {
   allowedAttributes: {
     "*": ["style"],
     a: ["href", "target", "rel"],
-    img: ["src", "alt", "title", "width", "height"],
+    img: ["src", "alt", "title", "width", "height", "data-align"],
+    div: ["data-type", "data-columns"],
+    span: ["data-color"],
     ol: ["start", "type"],
     ul: ["data-type"],
     li: ["data-type", "data-checked"],

@@ -3,14 +3,14 @@
 import * as React from "react"
 import { FileHandler } from "@tiptap/extension-file-handler"
 import { Highlight, type HighlightOptions } from "@tiptap/extension-highlight"
-import { Image, type ImageOptions } from "@tiptap/extension-image"
+import type { ImageOptions } from "@tiptap/extension-image"
 import {
   TaskItem,
   TaskList,
   type TaskItemOptions,
 } from "@tiptap/extension-list"
 import { TableKit, type TableKitOptions } from "@tiptap/extension-table"
-import { TextAlign, type TextAlignOptions } from "@tiptap/extension-text-align"
+import type { TextAlignOptions } from "@tiptap/extension-text-align"
 import {
   CharacterCount,
   Placeholder,
@@ -31,6 +31,7 @@ import {
   EditorContent as TiptapEditorContent,
   getHTMLFromFragment,
   isNodeEmpty,
+  isTextSelection,
   useCurrentEditor,
   useEditor,
   useEditorState,
@@ -52,6 +53,14 @@ import { createPortal } from "react-dom"
 import { IconPlaceholder } from "@/components/icon-placeholder"
 import { Button } from "@/registry/default/ui/button"
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/registry/default/ui/dialog"
+import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -65,22 +74,42 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/registry/default/ui/popover"
-import { Toolbar, ToolbarButton } from "@/registry/default/ui/toolbar"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/default/ui/toggle-group"
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+} from "@/registry/default/ui/toolbar"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/registry/default/ui/tooltip"
 import { contentClassName } from "@/registry/editor/lib/editor-content"
+import {
+  EditorImageNode,
+  EditorTextAlign,
+  Gallery,
+  galleryAt,
+  isImageSelection,
+  moveInGallery,
+  TextColor,
+  type TextColorName,
+} from "@/registry/editor/lib/editor-extensions"
 
 type EditorKitOptions = {
   /** StarterKit's options. Turn one of its parts off with false, such as `codeBlock: false`. */
   starterKit: Partial<StarterKitOptions>
   highlight: Partial<HighlightOptions> | false
+  /** The image, which resizes by its corners. False also turns galleries off. */
   image: Partial<ImageOptions> | false
   taskList: Partial<TaskItemOptions> | false
   table: Partial<TableKitOptions> | false
   textAlign: Partial<TextAlignOptions> | false
+  textColor: boolean
   /** The placeholder's text, or its options. */
   placeholder: string | Partial<PlaceholderOptions> | false
   characterCount: Partial<CharacterCountOptions> | false
@@ -179,7 +208,8 @@ const uploadsPlugin = () =>
       const { tr } = state
       for (const { pos, end, url } of localImages(state)) {
         if (url) tr.setNodeAttribute(pos, "src", url)
-        else if (url !== undefined) tr.delete(pos, end)
+        // Also drops the gallery it was the last image of.
+        else if (url !== undefined) tr.deleteRange(pos, end)
       }
       // Undo skips this step, so it never brings back the local URL.
       return tr.docChanged ? tr.setMeta("addToHistory", false) : undefined
@@ -195,25 +225,60 @@ const uploadsPlugin = () =>
     },
   })
 
+/** An image for EditorImageLibrary to offer. */
+type EditorImage = {
+  src: string
+  /** Describes the image to screen readers. The library's search matches it too. */
+  alt: string
+}
+
+// Adds images to the gallery the selection is in. Elsewhere one goes in as an
+// image, and several as a gallery.
+function addImages(
+  editor: TiptapEditor,
+  chain: ChainedCommands,
+  images: { src: string; alt?: string }[]
+) {
+  const nodes = images.map((attrs) => ({ type: "image", attrs }))
+  const gallery = galleryAt(editor.state.selection)
+  if (gallery)
+    return chain.insertContentAt(gallery.pos + gallery.node.nodeSize - 1, nodes)
+  return chain.insertContent(
+    nodes.length > 1 && editor.schema.nodes.gallery
+      ? {
+          type: "gallery",
+          attrs: { columns: Math.min(nodes.length, 3) },
+          content: nodes,
+        }
+      : nodes
+  )
+}
+
 // Shows the images at once from local URLs, which uploadsPlugin swaps for the uploaded ones.
-function insertImages(editor: TiptapEditor, files: File[], pos?: number) {
+function uploadImages(
+  editor: TiptapEditor,
+  files: File[],
+  insert: (
+    chain: ChainedCommands,
+    images: { src: string }[]
+  ) => ChainedCommands = (chain, images) =>
+    chain.insertContent(images.map((attrs) => ({ type: "image", attrs })))
+) {
   const upload = uploadOf(editor)
   const previews = files
     .filter((file) => imageTypes.includes(file.type))
     .map((file) => ({ file, src: URL.createObjectURL(file) }))
   if (!upload || !previews.length) return
 
-  const images = previews.map(({ src }) => ({ type: "image", attrs: { src } }))
-  const chain = editor
-    .chain()
-    .focus()
-    .setMeta(
-      uploadsKey,
-      previews.map(({ src }) => [src, undefined])
-    )
-  ;(pos === undefined
-    ? chain.insertContent(images)
-    : chain.insertContentAt(pos, images)
+  insert(
+    editor
+      .chain()
+      .focus()
+      .setMeta(
+        uploadsKey,
+        previews.map(({ src }) => [src, undefined])
+      ),
+    previews.map(({ src }) => ({ src }))
   ).run()
   previews.forEach(async ({ file, src }) => {
     let url: string | null = null
@@ -245,6 +310,7 @@ const EditorKit = Extension.create<EditorKitOptions>({
       taskList,
       table,
       textAlign,
+      textColor,
       placeholder,
       characterCount,
       markdown,
@@ -260,13 +326,27 @@ const EditorKit = Extension.create<EditorKitOptions>({
         ...starterKit,
       }),
       highlight !== false && Highlight.configure(highlight),
-      image !== false && Image.configure(image),
+      image !== false &&
+        EditorImageNode.configure({
+          resize: {
+            enabled: true,
+            minWidth: 32,
+            alwaysPreserveAspectRatio: true,
+          },
+          ...image,
+        }),
+      // A gallery lays out blocks, so it can't hold inline images.
+      image !== false && !image?.inline && Gallery,
       taskList !== false && TaskList,
       taskList !== false && TaskItem.configure({ nested: true, ...taskList }),
       table !== false &&
         TableKit.configure({ table: { resizable: true }, ...table }),
       textAlign !== false &&
-        TextAlign.configure({ types: ["heading", "paragraph"], ...textAlign }),
+        EditorTextAlign.configure({
+          types: ["heading", "paragraph", "image"],
+          ...textAlign,
+        }),
+      textColor !== false && TextColor,
       placeholder !== false &&
         Placeholder.configure({
           placeholder: "Write something…",
@@ -281,8 +361,14 @@ const EditorKit = Extension.create<EditorKitOptions>({
           allowedMimeTypes: imageTypes,
           // A copied image also brings its HTML; upload it once instead of pasting both.
           consumePasteEvent: true,
-          onPaste: (editor, files) => insertImages(editor, files),
-          onDrop: (editor, files, pos) => insertImages(editor, files, pos),
+          onPaste: (editor, files) => uploadImages(editor, files),
+          onDrop: (editor, files, pos) =>
+            uploadImages(editor, files, (chain, images) =>
+              chain.insertContentAt(
+                pos,
+                images.map((attrs) => ({ type: "image", attrs }))
+              )
+            ),
         }),
     ].filter((extension) => extension !== false)
   },
@@ -301,6 +387,35 @@ type EditorAction = {
   isActive?: (editor: TiptapEditor) => boolean
   run: (chain: ChainedCommands) => ChainedCommands
 }
+
+const textColor = (
+  label: string,
+  color: TextColorName,
+  swatch: string
+): EditorAction => ({
+  label,
+  icon: <span className={cn("size-4 shrink-0 rounded-full", swatch)} />,
+  isActive: (editor) => editor.isActive("textColor", { color }),
+  run: (chain) => chain.setMark("textColor", { color }),
+})
+
+const galleryColumns = (columns: number): EditorAction => ({
+  label: `${columns} columns`,
+  icon: (
+    <IconPlaceholder
+      lucide="LayoutGridIcon"
+      tabler="IconLayoutGrid"
+      hugeicons="GridViewIcon"
+      phosphor="SquaresFourIcon"
+      remixicon="RiLayoutGridLine"
+    />
+  ),
+  isActive: (editor) => editor.isActive("gallery", { columns }),
+  run: (chain) => chain.updateAttributes("gallery", { columns }),
+})
+
+// Opens an editor's EditorImageLibrary, while it has one.
+const imageLibraries = new WeakMap<TiptapEditor, () => void>()
 
 // Every command the toolbar, bubble menu and slash menu offer, by name.
 const actions = {
@@ -497,6 +612,83 @@ const actions = {
     run: (chain) => chain.deleteColumn(),
   },
   deleteTable: { label: "Delete table", run: (chain) => chain.deleteTable() },
+  imageLibrary: {
+    label: "Image or gallery",
+    icon: (
+      <IconPlaceholder
+        lucide="ImagesIcon"
+        tabler="IconLibraryPhoto"
+        hugeicons="Album02Icon"
+        phosphor="ImagesIcon"
+        remixicon="RiGalleryLine"
+      />
+    ),
+    run: (chain) =>
+      chain.command(({ editor, dispatch }) => {
+        const open = imageLibraries.get(editor)
+        if (dispatch) open?.()
+        return !!open
+      }),
+  },
+  galleryColumns2: galleryColumns(2),
+  galleryColumns3: galleryColumns(3),
+  galleryColumns4: galleryColumns(4),
+  moveImageBack: {
+    label: "Move back",
+    icon: (
+      <IconPlaceholder
+        lucide="ArrowLeftIcon"
+        tabler="IconArrowLeft"
+        hugeicons="ArrowLeft02Icon"
+        phosphor="ArrowLeftIcon"
+        remixicon="RiArrowLeftLine"
+        className="rtl:rotate-180"
+      />
+    ),
+    run: (chain) => chain.command(({ tr }) => moveInGallery(tr, -1)),
+  },
+  moveImageForward: {
+    label: "Move forward",
+    icon: (
+      <IconPlaceholder
+        lucide="ArrowRightIcon"
+        tabler="IconArrowRight"
+        hugeicons="ArrowRight02Icon"
+        phosphor="ArrowRightIcon"
+        remixicon="RiArrowRightLine"
+        className="rtl:rotate-180"
+      />
+    ),
+    run: (chain) => chain.command(({ tr }) => moveInGallery(tr, 1)),
+  },
+  deleteGallery: {
+    label: "Delete gallery",
+    run: (chain) =>
+      chain.command(({ tr, dispatch }) => {
+        const gallery = galleryAt(tr.selection)
+        if (gallery && dispatch)
+          tr.delete(gallery.pos, gallery.pos + gallery.node.nodeSize)
+        return !!gallery
+      }),
+  },
+  deleteImage: {
+    label: "Delete image",
+    icon: (
+      <IconPlaceholder
+        lucide="TrashIcon"
+        tabler="IconTrash"
+        hugeicons="Delete02Icon"
+        phosphor="TrashIcon"
+        remixicon="RiDeleteBinLine"
+      />
+    ),
+    // One command, so it never deletes selected text.
+    run: (chain) =>
+      chain.command(
+        ({ state, commands }) =>
+          isImageSelection(state.selection) && commands.deleteSelection()
+      ),
+  },
   bold: {
     label: "Bold",
     shortcut: "Mod+B",
@@ -586,6 +778,41 @@ const actions = {
     ),
     isActive: (editor) => editor.isActive("highlight"),
     run: (chain) => chain.toggleHighlight(),
+  },
+  textColorDefault: {
+    label: "Default",
+    icon: (
+      <IconPlaceholder
+        lucide="BaselineIcon"
+        tabler="IconTextColor"
+        hugeicons="TextColorIcon"
+        phosphor="TextAUnderlineIcon"
+        remixicon="RiFontColor"
+      />
+    ),
+    isActive: (editor) => !editor.isActive("textColor"),
+    run: (chain) => chain.unsetMark("textColor"),
+  },
+  textColorGray: textColor("Gray", "gray", "bg-gray-500"),
+  textColorRed: textColor("Red", "red", "bg-red-500"),
+  textColorOrange: textColor("Orange", "orange", "bg-orange-500"),
+  textColorYellow: textColor("Yellow", "yellow", "bg-yellow-500"),
+  textColorGreen: textColor("Green", "green", "bg-green-500"),
+  textColorBlue: textColor("Blue", "blue", "bg-blue-500"),
+  textColorPurple: textColor("Purple", "purple", "bg-purple-500"),
+  textColorPink: textColor("Pink", "pink", "bg-pink-500"),
+  clearFormatting: {
+    label: "Clear formatting",
+    icon: (
+      <IconPlaceholder
+        lucide="RemoveFormattingIcon"
+        tabler="IconClearFormatting"
+        hugeicons="TextClearIcon"
+        phosphor="TextTSlashIcon"
+        remixicon="RiFormatClear"
+      />
+    ),
+    run: (chain) => chain.unsetAllMarks().clearNodes(),
   },
   alignLeft: {
     label: "Align left",
@@ -740,7 +967,8 @@ type EditorProps = Omit<UseEditorOptions, "element"> & {
 // uploading are left out, as their local URLs only work in this page.
 function readContent(editor: TiptapEditor, format: EditorFormat) {
   const { tr } = editor.state
-  for (const { pos, end } of localImages(editor.state)) tr.delete(pos, end)
+  // deleteRange also drops a gallery left without images.
+  for (const { pos, end } of localImages(editor.state)) tr.deleteRange(pos, end)
   if (isNodeEmpty(tr.doc)) return ""
   return format === "markdown"
     ? editor.storage.markdown.manager.serialize(tr.doc.toJSON())
@@ -947,6 +1175,12 @@ function EditorButton({
   )
 }
 
+// Whether a menu or popover that closed gives focus back to its button, as after
+// Escape. A choice made in it moves focus itself, to the editor or the image library.
+const returnsFocus = (editor: TiptapEditor | null) =>
+  !editor?.isFocused &&
+  !document.querySelector("[data-slot=editor-image-library]")
+
 function EditorActionMenu({
   label,
   actions: actionsProp,
@@ -963,8 +1197,6 @@ function EditorActionMenu({
   })
   // The button shows the active choice's icon, such as the current heading level.
   const current = actions.find((_, i) => states?.[i].active) ?? actions[0]
-  // A menu item puts focus back in the editor, so only Escape returns it to the button.
-  const finalFocus = () => !editor?.isFocused
 
   return (
     <DropdownMenu>
@@ -985,7 +1217,10 @@ function EditorActionMenu({
           className="size-3 text-muted-foreground"
         />
       </TooltipButton>
-      <DropdownMenuContent finalFocus={finalFocus} className="w-auto">
+      <DropdownMenuContent
+        finalFocus={() => returnsFocus(editor)}
+        className="w-auto"
+      >
         {actions.map((action, i) => {
           const run = () => editor && action.run(editor.chain().focus()).run()
           return action.isActive ? (
@@ -1030,9 +1265,9 @@ function UrlPopover({
   defaultValue,
   placeholder,
   children,
+  footer,
   onSubmit,
   onRemove,
-  onUpload,
 }: {
   label: string
   icon: React.ReactNode
@@ -1044,12 +1279,11 @@ function UrlPopover({
   children?: React.ReactNode
   onSubmit: (url: string, data: FormData) => void
   onRemove?: () => void
-  /** Offers picking files too, and gets the ones picked. */
-  onUpload?: (files: File[]) => void
+  /** Other ways to add one, below the form. */
+  footer?: (close: () => void) => React.ReactNode
 }) {
   const { editor } = useCurrentEditor()
   const [open, setOpen] = React.useState(false)
-  const fileInput = React.useRef<HTMLInputElement>(null)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -1061,7 +1295,7 @@ function UrlPopover({
       >
         {icon}
       </TooltipButton>
-      <PopoverContent finalFocus={() => !editor?.isFocused} className="w-80">
+      <PopoverContent finalFocus={() => returnsFocus(editor)} className="w-80">
         <form
           className={cn("flex gap-2", children && "flex-col")}
           onSubmit={(event) => {
@@ -1105,31 +1339,32 @@ function UrlPopover({
             </Button>
           )}
         </form>
-        {onUpload && (
-          <>
-            <input
-              ref={fileInput}
-              type="file"
-              accept={imageTypes.join(",")}
-              multiple
-              hidden
-              onChange={(event) => {
-                onUpload([...(event.target.files ?? [])])
-                event.target.value = ""
-                setOpen(false)
-              }}
-            />
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => fileInput.current?.click()}
-            >
-              Upload from device
-            </Button>
-          </>
-        )}
+        {footer?.(() => setOpen(false))}
       </PopoverContent>
     </Popover>
+  )
+}
+
+function UploadButton({ onUpload }: { onUpload: (files: File[]) => void }) {
+  const fileInput = React.useRef<HTMLInputElement>(null)
+
+  return (
+    <>
+      <input
+        ref={fileInput}
+        type="file"
+        accept={imageTypes.join(",")}
+        multiple
+        hidden
+        onChange={(event) => {
+          onUpload([...(event.target.files ?? [])])
+          event.target.value = ""
+        }}
+      />
+      <Button variant="outline" onClick={() => fileInput.current?.click()}>
+        Upload from device
+      </Button>
+    </>
   )
 }
 
@@ -1190,12 +1425,19 @@ function EditorImageButton() {
     selector: () => ({
       // With an image selected, the fields edit it instead of adding one.
       image: editor?.isActive("image")
-        ? (editor.getAttributes("image") as { src: string; alt: string | null })
+        ? (editor.getAttributes("image") as {
+            src: string
+            alt: string | null
+            width: number | null
+          })
         : null,
+      inGallery: !!editor && !!galleryAt(editor.state.selection),
+      hasLibrary: !!editor && imageLibraries.has(editor),
       disabled:
         !editor?.isEditable || !editor.can().setImage({ src: "https://" }),
     }),
   })
+  const image = state?.image
 
   return (
     <UrlPopover
@@ -1209,33 +1451,247 @@ function EditorImageButton() {
           remixicon="RiImageLine"
         />
       }
-      active={!!state?.image}
+      active={!!image}
       disabled={state?.disabled ?? true}
-      defaultValue={state?.image?.src}
+      defaultValue={image?.src}
       placeholder="example.com/image.png"
       onSubmit={(src, data) => {
-        const image = { src, alt: String(data.get("alt")).trim() }
+        const alt = String(data.get("alt")).trim()
         const chain = editor?.chain().focus()
-        ;(state?.image
-          ? chain?.updateAttributes("image", image)
-          : chain?.setImage(image)
-        )?.run()
+        if (!image) return chain?.setImage({ src, alt }).run()
+        const width = data.has("width")
+          ? Number(data.get("width")) || null
+          : image.width
+        chain
+          ?.updateAttributes("image", {
+            src,
+            alt,
+            // The old height only fits the old image and width.
+            ...((src !== image.src || width !== image.width) && {
+              width,
+              height: null,
+            }),
+          })
+          .run()
       }}
-      onUpload={
-        editor && uploadOf(editor)
-          ? (files) => insertImages(editor, files)
-          : undefined
-      }
+      footer={(close) => (
+        <>
+          {editor && uploadOf(editor) && (
+            <UploadButton
+              onUpload={(files) => {
+                uploadImages(editor, files)
+                close()
+              }}
+            />
+          )}
+          {editor && state?.hasLibrary && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                close()
+                editorActions.imageLibrary.run(editor.chain().focus()).run()
+              }}
+            >
+              {state.inGallery ? "Add from library" : "Choose from library"}
+            </Button>
+          )}
+        </>
+      )}
     >
       <Input
         name="alt"
         aria-label="Alt text"
         placeholder="Alt text (empty if decorative)"
-        defaultValue={state?.image?.alt ?? ""}
+        defaultValue={image?.alt ?? ""}
       />
+      {/* A gallery sizes its images itself. */}
+      {image && !state?.inGallery && (
+        <label className="flex items-center gap-2">
+          Width
+          <Input
+            name="width"
+            type="number"
+            min={32}
+            aria-label="Width in pixels"
+            placeholder="Full size"
+            defaultValue={image.width ?? ""}
+          />
+          px
+        </label>
+      )}
     </UrlPopover>
   )
 }
+
+function EditorImageLibrary({
+  images,
+}: {
+  /** The images to choose from, each with its own `src`. */
+  images: EditorImage[]
+}) {
+  const { editor } = useCurrentEditor()
+  const [open, setOpen] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!editor) return
+    // The action's focus() puts focus in the editor on the next frame, so open
+    // after it, or it would take the focus from the dialog.
+    imageLibraries.set(editor, () => requestAnimationFrame(() => setOpen(true)))
+    // Has the controls check for a library again. Dispatching a transaction would
+    // also let plugins edit the document, which reads as an unsaved change.
+    const refresh = () =>
+      editor.emit("transaction", {
+        editor,
+        transaction: editor.state.tr,
+        appendedTransactions: [],
+      })
+    refresh()
+    return () => {
+      imageLibraries.delete(editor)
+      if (!editor.isDestroyed) refresh()
+    }
+  }, [editor])
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent
+        data-slot="editor-image-library"
+        finalFocus={() => !editor?.isFocused}
+        className="sm:max-w-xl"
+      >
+        {editor && (
+          <ImageChoices
+            editor={editor}
+            images={images}
+            onClose={() => setOpen(false)}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+// The dialog's content, which mounts as it opens, so every visit starts afresh.
+function ImageChoices({
+  editor,
+  images,
+  onClose,
+}: {
+  editor: TiptapEditor
+  images: EditorImage[]
+  onClose: () => void
+}) {
+  const [query, setQuery] = React.useState("")
+  // The chosen images' addresses, in the order they were chosen.
+  const [chosen, setChosen] = React.useState<string[]>([])
+  const inGallery = !!galleryAt(editor.state.selection)
+  const matches = images.filter(({ alt }) =>
+    alt.toLowerCase().includes(query.trim().toLowerCase())
+  )
+
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>
+          {inGallery ? "Add to gallery" : "Choose images"}
+        </DialogTitle>
+        <DialogDescription>
+          {inGallery
+            ? "They go after the gallery’s other images."
+            : "Choose one image, or several to make a gallery."}
+        </DialogDescription>
+      </DialogHeader>
+      <Input
+        type="search"
+        aria-label="Search images"
+        placeholder="Search images…"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      {matches.length ? (
+        <ToggleGroup
+          multiple
+          aria-label="Images"
+          value={chosen}
+          onValueChange={setChosen}
+          // The padding keeps the outlines from being cut off.
+          className="-m-1 grid max-h-[50svh] w-auto grid-cols-3 gap-3 overflow-y-auto p-1 sm:grid-cols-4"
+        >
+          {matches.map(({ src, alt }) => (
+            <ToggleGroupItem
+              key={src}
+              value={src}
+              aria-label={alt}
+              className="relative aspect-square h-auto min-w-0 p-0 outline-2 outline-transparent outline-solid aria-pressed:outline-primary"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                className="size-full rounded-lg object-cover"
+              />
+              {chosen.includes(src) && (
+                <span className="inset-e-1.5 absolute top-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground tabular-nums">
+                  {chosen.indexOf(src) + 1}
+                </span>
+              )}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      ) : (
+        <p className="py-10 text-center text-muted-foreground">
+          {images.length ? "No images match." : "No images yet."}
+        </p>
+      )}
+      <DialogFooter>
+        {uploadOf(editor) && (
+          <UploadButton
+            onUpload={(files) => {
+              uploadImages(editor, files, (chain, images) =>
+                addImages(editor, chain, images)
+              )
+              onClose()
+            }}
+          />
+        )}
+        <Button
+          disabled={!chosen.length}
+          onClick={() => {
+            const picked = chosen.flatMap(
+              (src) => images.find((image) => image.src === src) ?? []
+            )
+            addImages(
+              editor,
+              editor.chain().focus(),
+              picked.map(({ src, alt }) => ({ src, alt }))
+            ).run()
+            onClose()
+          }}
+        >
+          {inGallery
+            ? "Add to gallery"
+            : chosen.length > 1
+              ? "Insert gallery"
+              : "Insert image"}
+        </Button>
+      </DialogFooter>
+    </>
+  )
+}
+
+// Tiptap's own rule for when a bubble menu shows, for either text or images.
+const showOver =
+  (images: boolean): BubbleMenuProps["shouldShow"] =>
+  ({ editor, element, view, state: { doc, selection }, from, to }) =>
+    editor.isEditable &&
+    (view.hasFocus() || element.contains(document.activeElement)) &&
+    isImageSelection(selection) === images &&
+    !selection.empty &&
+    !(isTextSelection(selection) && !doc.textBetween(from, to))
+
+const showOverText = showOver(false)
+const showOverImages = showOver(true)
 
 // Keeps a wide toolbar off the screen's edges. The menus' defaults are constants
 // because Tiptap dispatches a transaction whenever a menu's options change.
@@ -1251,6 +1707,8 @@ function EditorBubbleMenu({
   className,
   children,
   options,
+  shouldShow = showOverText,
+  "aria-label": ariaLabel = "Formatting",
   ...props
 }: Omit<BubbleMenuProps, "editor">) {
   const { editor } = useCurrentEditor()
@@ -1261,13 +1719,14 @@ function EditorBubbleMenu({
     <BubbleMenu
       data-slot="editor-bubble-menu"
       className="z-50"
+      shouldShow={shouldShow}
       options={
         options ? { ...bubbleMenuOptions, ...options } : bubbleMenuOptions
       }
       {...props}
     >
       <Toolbar
-        aria-label="Formatting"
+        aria-label={ariaLabel}
         className={cn(
           "max-w-[calc(100vw-1rem)] flex-wrap shadow-md",
           className
@@ -1276,6 +1735,55 @@ function EditorBubbleMenu({
         {children}
       </Toolbar>
     </BubbleMenu>
+  )
+}
+
+const addToGallery: EditorAction = {
+  ...editorActions.imageLibrary,
+  label: "Add images",
+}
+
+function EditorImageMenu(
+  props: Omit<BubbleMenuProps, "editor" | "children" | "shouldShow">
+) {
+  const { editor } = useCurrentEditor()
+  const state = useEditorState({
+    editor,
+    selector: () => ({
+      inGallery: !!editor && !!galleryAt(editor.state.selection),
+      hasLibrary: !!editor && imageLibraries.has(editor),
+    }),
+  })
+
+  return (
+    <EditorBubbleMenu aria-label="Image" shouldShow={showOverImages} {...props}>
+      {state?.inGallery ? (
+        <>
+          <EditorActionMenu
+            label="Gallery"
+            actions={[
+              "galleryColumns2",
+              "galleryColumns3",
+              "galleryColumns4",
+              "deleteGallery",
+            ]}
+          />
+          {state.hasLibrary && <EditorButton action={addToGallery} />}
+          <ToolbarSeparator />
+          <EditorButton action="moveImageBack" />
+          <EditorButton action="moveImageForward" />
+        </>
+      ) : (
+        <>
+          <EditorButton action="alignLeft" />
+          <EditorButton action="alignCenter" />
+          <EditorButton action="alignRight" />
+        </>
+      )}
+      <ToolbarSeparator />
+      <EditorImageButton />
+      <EditorButton action="deleteImage" />
+    </EditorBubbleMenu>
   )
 }
 
@@ -1323,6 +1831,7 @@ const slashMenuActions: EditorActionName[] = [
   "blockquote",
   "codeBlock",
   "table",
+  "imageLibrary",
   "horizontalRule",
 ]
 
@@ -1623,6 +2132,8 @@ export {
   EditorActionMenu,
   EditorLinkButton,
   EditorImageButton,
+  EditorImageLibrary,
+  EditorImageMenu,
   EditorBubbleMenu,
   EditorFloatingMenu,
   EditorDragHandle,
@@ -1631,6 +2142,7 @@ export {
   editorActions,
   type EditorAction,
   type EditorActionName,
+  type EditorImage,
   type EditorKitOptions,
   type EditorFormat,
 }
