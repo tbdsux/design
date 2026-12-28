@@ -274,3 +274,12 @@
     cursor: var(--button-cursor, default);
   }
 }
+
+/* Docpine sets these widths in its own markup: the page with its header and footer, then the docs text. */
+body > .max-w-7xl,
+body > :is(header, footer) > .max-w-7xl {
+    max-width: 96rem;
+}
+#content > .max-w-3xl {
+    max-width: 56rem;
+}
