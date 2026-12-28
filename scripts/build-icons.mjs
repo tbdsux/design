@@ -1,7 +1,7 @@
 // Writes packages/ui/components/icons/<library>.ts, re-exporting only the icons that
 // IconPlaceholder props name. The docs import these instead of whole libraries: compiling
 // all ~25,000 icon modules ran the build out of memory on Vercel's 8 GB machines.
-// `next dev` and `next build` run it first; run `pnpm icons:build` after adding an icon
+// `pnpm dev` and `pnpm build` run it first; run `pnpm icons:build` after adding an icon
 // while the dev server is up.
 import fs from "node:fs"
 
@@ -18,7 +18,7 @@ const used = Object.fromEntries(
 )
 
 const files = fs.globSync([
-  "apps/*/{app,components}/**/*.tsx",
+  "apps/*/components/**/*.tsx",
   "packages/*/{registry,components}/**/*.tsx",
 ])
 for (const file of files) {

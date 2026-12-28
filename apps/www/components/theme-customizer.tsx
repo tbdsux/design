@@ -107,7 +107,7 @@ const choices: Record<keyof Config, string[]> = {
 }
 
 const configKey = "theme-config"
-// app/layout.tsx reads this before first paint, so a reload doesn't flash the default theme.
+// components/head.tsx reads this before first paint, so a reload doesn't flash the default theme.
 const cssKey = "theme-css"
 
 function load(): Config {
@@ -213,7 +213,7 @@ export function ThemeCustomizer() {
   const isDefault = JSON.stringify(config) === JSON.stringify(defaults)
 
   React.useEffect(() => {
-    // `html` raises specificity over globals.css, so the order of stylesheets in <head> doesn't matter.
+    // `html` raises specificity over theme.css, so the order of stylesheets in <head> doesn't matter.
     const css = isDefault ? "" : themeCss(config, "html:root", "html.dark")
     applyCss(css)
     // Blocked storage only means the theme isn't kept across reloads.

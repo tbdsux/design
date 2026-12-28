@@ -21,16 +21,13 @@ import type * as Lucide from "lucide-react"
 // Registry code names its icon in every library. `shadcn add` keeps the one the
 // user's components.json picks as `iconLibrary` and drops this import, so it never ships.
 
-const storageKey = "icon-library"
-const listeners = new Set<() => void>()
+// The code blocks' library tabs save their choice here too, by its title, so picking
+// a library in either place switches both.
+const storageKey = "docpine-tab:icon-library"
 
 function subscribe(listener: () => void) {
-  listeners.add(listener)
   window.addEventListener("storage", listener)
-  return () => {
-    listeners.delete(listener)
-    window.removeEventListener("storage", listener)
-  }
+  return () => window.removeEventListener("storage", listener)
 }
 
 // Storage throws where it's blocked, e.g. in some sandboxed iframes; the choice
@@ -42,9 +39,10 @@ function getIconLibrary(): IconLibraryName {
   try {
     value = localStorage.getItem(storageKey) ?? unsaved
   } catch {}
-  return value && Object.hasOwn(iconLibraries, value)
-    ? (value as IconLibraryName)
-    : "lucide"
+  return (
+    Object.values(iconLibraries).find((library) => library.title === value)
+      ?.name ?? "lucide"
+  )
 }
 
 export function useIconLibrary() {
@@ -56,17 +54,21 @@ export function useIconLibrary() {
 }
 
 export function setIconLibrary(library: IconLibraryName) {
-  unsaved = library
+  const { title } = iconLibraries[library]
+  unsaved = title
   try {
-    localStorage.setItem(storageKey, library)
+    localStorage.setItem(storageKey, title)
   } catch {}
-  listeners.forEach((listener) => listener())
+  // The browser tells only other tabs.
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: storageKey, newValue: title })
+  )
 }
 
 type IconProps = ComponentProps<"svg">
 type NamedIconProps = IconProps & { name: string }
 
-// Only an icon added while `next dev` runs can be missing from the generated maps.
+// Only an icon added while the dev server runs can be missing from the generated maps.
 function Missing({ name, ...props }: NamedIconProps) {
   console.warn(`${name} isn't in the icon maps; run pnpm icons:build`)
   return <svg aria-hidden="true" width="24" height="24" {...props} />

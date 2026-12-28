@@ -5,13 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  { settings: { next: { rootDir: "apps/www/" } } },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
     "**/.next/**",
     "**/out/**",
     "**/build/**",
+    "**/dist/**",
     "**/next-env.d.ts",
     // Copied as-is from the Bklit and EvilCharts registries; `shadcn add --overwrite` replaces them.
     "packages/ui/components/charts/**",

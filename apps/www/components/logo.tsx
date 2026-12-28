@@ -1,5 +1,5 @@
 // The tbdh wordmark. Its d is the same shape as the favicon in app/icon.svg.
-export function Logo(props: React.ComponentProps<"svg">) {
+function Wordmark(props: React.ComponentProps<"svg">) {
   return (
     <svg
       viewBox="0 6 63 20"
@@ -24,5 +24,14 @@ export function Logo(props: React.ComponentProps<"svg">) {
         />
       </g>
     </svg>
+  )
+}
+
+export function Logo() {
+  return (
+    <span className="flex items-baseline gap-1.5 px-1">
+      <Wordmark className="h-4 w-auto" />
+      <span className="hidden text-muted-foreground sm:inline">design</span>
+    </span>
   )
 }

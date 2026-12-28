@@ -1,3 +1,8 @@
+---
+title: "Styling"
+description: "The theme's colors, elevation and motion, the shared tone and size props, density, and how to change a component's look."
+---
+
 Components are styled with Tailwind CSS v4 utility classes. Their colors, shadows, easing and radius come from CSS variables in your global CSS file, so you can retheme every component from one place.
 
 ## The theme
@@ -11,7 +16,7 @@ Components are styled with Tailwind CSS v4 utility classes. Their colors, shadow
 - **Density.** A `data-density` attribute that makes everything inside it tighter or roomier.
 - **Button cursor.** A `--button-cursor` token for the arrow or the pointing hand on buttons.
 
-```bash
+```npm
 npx shadcn@latest add @tbdh-design/theme
 ```
 
@@ -202,7 +207,7 @@ Some components add tokens of their own when you install them, such as Progress'
 
 Most tokens come in pairs: a background and the `-foreground` color for text on top of it.
 
-<ComponentPreview name="theme-colors" />
+<Preview name="theme-colors" />
 
 | Token | Used for |
 | --- | --- |
@@ -249,7 +254,7 @@ Each is one token with no `-foreground` pair, the same as `destructive`. Badge, 
 </span>
 ```
 
-<ComponentPreview name="theme-status" />
+<Preview name="theme-status" />
 
 The values are chosen so that this text has at least 4.5:1 contrast, enough for small text under WCAG AA. That holds on the page background and on the 10% tint (20% in dark mode). `destructive` is set a little darker in light mode so that its badge passes too.
 
@@ -332,7 +337,7 @@ You can now use `bg-brand` and `text-brand-foreground`.
 
 The theme replaces Tailwind's `shadow-*` scale. Each shadow has two layers: a tight one under the edge and a wide, soft one that lifts the element off the page. Both use `--shadow-color`. It's a faint blue-gray in light mode and a stronger black in dark mode, so menus still stand apart from a dark page.
 
-<ComponentPreview name="theme-elevation" />
+<Preview name="theme-elevation" />
 
 | Class | Used by |
 | --- | --- |
@@ -386,7 +391,7 @@ Controls take a `size` prop with the same names and heights as [Button](/docs/co
 | `default` | 32px (`h-8`) |
 | `lg` | 36px (`h-9`) |
 
-<ComponentPreview name="input-sizes" />
+<Preview name="input-sizes" />
 
 | Component | Sizes |
 | --- | --- |
@@ -412,7 +417,7 @@ Set `data-density` on an element to make everything inside it tighter or roomier
 | `default` | 4px | 32px tall |
 | `comfortable` | 4.5px | 36px tall |
 
-<ComponentPreview name="theme-density" />
+<Preview name="theme-density" />
 
 Density changes Tailwind's spacing unit, `--spacing`. Every class built on it scales: heights, padding, gaps, margins, and icon sizes like `size-4`. That covers every component and your own layout classes, with nothing to change in the components. Text size, corner radius, border widths and fixed values such as `w-[200px]` stay the same.
 

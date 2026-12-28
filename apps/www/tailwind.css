@@ -1,0 +1,3 @@
+/* The site's whole stylesheet, for Prettier and scripts/check-classes.mjs. Docpine puts the same two together by itself. */
+@import "@docpine/ui/styles.css";
+@import "./theme.css";

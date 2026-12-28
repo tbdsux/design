@@ -1,11 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { MoonIcon, SunIcon } from "lucide-react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
-import { Button } from "@/registry/default/ui/button"
-
+// Follows the theme button in the header, which saves its choice under this key.
 function ThemeProvider({
   children,
   ...props
@@ -13,6 +11,7 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
+      storageKey="docpine-theme"
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
@@ -71,22 +70,4 @@ function ThemeHotkey() {
   return null
 }
 
-// Icons swap with the `dark` class, so the server render matches without waiting for the resolved theme.
-function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme()
-
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label="Toggle theme"
-      title="Toggle theme (D)"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
-      <SunIcon className="dark:hidden" />
-      <MoonIcon className="hidden dark:block" />
-    </Button>
-  )
-}
-
-export { ThemeProvider, ThemeToggle }
+export { ThemeProvider }

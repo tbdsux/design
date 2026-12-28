@@ -5,40 +5,34 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "pnpm -w run icons:build && next dev",
-    "build": "pnpm -w run icons:build && pnpm -w run registry:build && next build",
-    "start": "next start",
+    "dev": "pnpm -w run icons:build && docpine dev",
+    "build": "pnpm -w run icons:build && pnpm -w run registry:build && docpine build",
+    "preview": "docpine preview",
+    "check": "docpine check",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@mdx-js/loader": "^3.1.1",
-    "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.5.1",
+    "@docpine/kit": "^0.1.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/dm-mono": "^6.0.0",
     "@shadcn/registry": "^0.3.1",
     "@tbdh-design/editor": "workspace:*",
     "@tbdh-design/ui": "workspace:*",
     "cn": "^0.5.2",
-    "github-slugger": "^2.0.0",
     "lucide-react": "^1.89.0",
-    "next": "16.4.6",
     "next-themes": "^0.4.6",
     "prettier": "^3.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "rehype-slug": "^6.0.0",
-    "remark-gfm": "^4.0.1",
     "shadcn": "^4.24.1",
-    "shiki": "^4.6.1",
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/mdx": "^2.0.14",
+    "@docpine/ui": "^0.1.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }

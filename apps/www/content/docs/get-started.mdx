@@ -1,3 +1,8 @@
+---
+title: "Get started"
+description: "Add the registry to your project and install your first component."
+---
+
 ## Requirements
 
 - A React 19 project, such as Next.js, Vite or React Router.
@@ -8,7 +13,7 @@
 
 Skip this if your project already has a `components.json`.
 
-```bash
+```npm
 npx shadcn@latest init --base base
 ```
 
@@ -20,7 +25,7 @@ Components use the icon library set as `iconLibrary` in `components.json`: `luci
 
 Point the `@tbdh-design` namespace at this registry:
 
-```bash
+```npm
 npx shadcn@latest registry add @tbdh-design=https://design.tbdh.dev/r/{name}.json
 ```
 
@@ -38,7 +43,7 @@ Or add it to `components.json` yourself:
 
 Optional. To get our colors, shadows, easing and density modes instead of shadcn's defaults:
 
-```bash
+```npm
 npx shadcn@latest add @tbdh-design/theme
 ```
 
@@ -46,7 +51,7 @@ This overwrites the values of the theme tokens already in your global CSS file. 
 
 ## Add a component
 
-```bash
+```npm
 npx shadcn@latest add @tbdh-design/button
 ```
 
@@ -70,11 +75,11 @@ The import path follows the `ui` alias in your `components.json`.
 
 List everything in the registry, or search it:
 
-```bash
+```npm
 npx shadcn@latest search @tbdh-design
 ```
 
-```bash
+```npm
 npx shadcn@latest search @tbdh-design --query menu
 ```
 
@@ -84,12 +89,12 @@ Or browse the sidebar. Each component page has the install command and examples.
 
 Your copy doesn't change when the registry does. To see what changed before you take an update, compare your file with the latest version:
 
-```bash
+```npm
 npx shadcn@latest add @tbdh-design/button --diff
 ```
 
 To replace your copy with the latest version, add it again with `--overwrite`. This discards any edits you made to that file.
 
-```bash
+```npm
 npx shadcn@latest add @tbdh-design/button --overwrite
 ```

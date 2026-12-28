@@ -7,18 +7,14 @@ import {
   type PackageManager,
 } from "@/registry/default/ui/install-snippet"
 
-// One saved choice, so picking pnpm on one snippet switches every snippet, on every page.
-const storageKey = "package-manager"
+// Docpine's package manager tabs save their choice here, so picking pnpm in one
+// snippet switches every snippet, on every page.
+const storageKey = "docpine-tab:package-manager"
 const managers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"]
-const listeners = new Set<() => void>()
 
 function subscribe(listener: () => void) {
-  listeners.add(listener)
   window.addEventListener("storage", listener)
-  return () => {
-    listeners.delete(listener)
-    window.removeEventListener("storage", listener)
-  }
+  return () => window.removeEventListener("storage", listener)
 }
 
 // Storage throws where it's blocked, e.g. in some sandboxed iframes; the choice
@@ -40,7 +36,10 @@ function setPackageManager(value: PackageManager) {
   try {
     localStorage.setItem(storageKey, value)
   } catch {}
-  listeners.forEach((listener) => listener())
+  // The browser tells only other tabs.
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: storageKey, newValue: value })
+  )
 }
 
 export function InstallCommand(

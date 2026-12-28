@@ -4,13 +4,13 @@
 // Don't apply radius suggestions blindly. Tailwind resolves --radius from its default
 // theme (0.25rem), not our :root value (0.625rem), so it suggests e.g.
 // rounded-[4px] -> rounded-lg, but rounded-lg is 10px here. Map radii onto the
-// --radius-* scale in apps/www/app/globals.css instead.
+// --radius-* scale in apps/www/theme.css instead.
 import fs from "node:fs"
 import { __unstable__loadDesignSystem } from "@tailwindcss/node"
 
-const css = fs.readFileSync("apps/www/app/globals.css", "utf8")
+const css = fs.readFileSync("apps/www/tailwind.css", "utf8")
 const ds = await __unstable__loadDesignSystem(css, { base: `${process.cwd()}/apps/www` })
-const files = fs.globSync(["apps/*/{app,components}/**/*.tsx", "packages/*/{registry,components}/**/*.{ts,tsx}"], {
+const files = fs.globSync(["apps/*/components/**/*.tsx", "packages/*/{registry,components}/**/*.{ts,tsx}"], {
   // Copied as-is from the Bklit and EvilCharts registries, same as in eslint.config.mjs.
   exclude: [
     "packages/ui/components/charts/**",
