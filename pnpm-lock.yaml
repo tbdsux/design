@@ -191,8 +191,8 @@ importers:
         specifier: ^1.10.0
         version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@docpine/kit':
-        specifier: ^0.1.1
-        version: 0.1.1(@types/node@20.19.43)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(terser@5.51.4)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@20.19.43)))(yaml@2.9.1)
+        specifier: ^0.1.2
+        version: 0.1.2(@types/node@20.19.43)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(terser@5.51.4)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@20.19.43)))(yaml@2.9.1)
       '@fontsource-variable/dm-sans':
         specifier: ^6.0.0
         version: 6.0.0
@@ -234,8 +234,8 @@ importers:
         version: 1.4.0
     devDependencies:
       '@docpine/ui':
-        specifier: ^0.1.1
-        version: 0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+        specifier: ^0.1.2
+        version: 0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@types/node':
         specifier: ^20
         version: 20.19.43
@@ -740,12 +740,12 @@ packages:
   '@dnd-kit/state@0.5.3':
     resolution: {integrity: sha512-NJTQkBglAT/SXLc+IOLiKwNvsTrWmPG5AO+7Gn0F0n8XyVaf4VCbTCuPuU48sDBfcpg23O0tfGkfZNiZbYTvMw==}
 
-  '@docpine/core@0.1.1':
-    resolution: {integrity: sha512-TAJZp/QmEHnq242axm3WS569YRQUbqbCOzxBz892EA3o6UmKcS0CuwVQwo70MkYyxbBSA5qyAGrsM/7C3HMUpw==}
+  '@docpine/core@0.1.2':
+    resolution: {integrity: sha512-fQMruvYT7VHnUFGOMtBQWehVd3NeBTKqCsj4JToI5F1o9fxLmPlcyYbNWul/bjPEV32rMGOzGyuZeVPCPix0/w==}
     engines: {node: '>=22.15'}
 
-  '@docpine/kit@0.1.1':
-    resolution: {integrity: sha512-zo8PPXPfK6cL31Gu2cZRzq9XgNhweOqgTauwWUNPmk1GdJ69P8sCyfEayAKSQbAoG0/WwSKq3NeEfzr0AmftTQ==}
+  '@docpine/kit@0.1.2':
+    resolution: {integrity: sha512-YhPKlMeWe+EVLzvaVS2AlrspMI6+SjWIkblPA9pF6wecxxUJV2uHjSuDCh5EYyRp9od5QehmbDpFqBqvPHTJCQ==}
     engines: {node: '>=22.15'}
     hasBin: true
     peerDependencies:
@@ -756,12 +756,12 @@ packages:
       '@anthropic-ai/sdk':
         optional: true
 
-  '@docpine/mdx@0.1.1':
-    resolution: {integrity: sha512-GhGp+I7dFnJrekg9s4aFJcRRKkk469iSsJHA00tnjFSB8CbqEenKZUGs8u+2ymSI0Gb09i7XDeNJLBTxAJ0xBA==}
+  '@docpine/mdx@0.1.2':
+    resolution: {integrity: sha512-Vg65WaEqmnzJo+g+sn+QR7MgnEce6yOFsZ0RrCN2yikpyzCe4IkqppjjnEkw6s3SynGWTE8NZRXJupFs0roCLg==}
     engines: {node: '>=22.15'}
 
-  '@docpine/ui@0.1.1':
-    resolution: {integrity: sha512-M2E6daoDanu8C7A0lDuvNLKb/r8JhWuY8kpLJmS/v+vdgPftKrA2mqCHteHA0e4Qxj5HZ8Hd8b+ycGPGDR838A==}
+  '@docpine/ui@0.1.2':
+    resolution: {integrity: sha512-BjyyN4TfDfz9/bRsJU9V7j7eSTqip1jT0sl1+nlvbPTSfYWuyQ7HTTThDaqUOu7O2rK1Lfnqb0f/41DvEsOl9Q==}
     engines: {node: '>=22.15'}
     peerDependencies:
       react: ^19.3.1
@@ -6128,7 +6128,7 @@ snapshots:
       '@preact/signals-core': 1.15.0
       tslib: 2.9.1
 
-  '@docpine/core@0.1.1(supports-color@8.1.1)':
+  '@docpine/core@0.1.2(supports-color@8.1.1)':
     dependencies:
       github-slugger: 2.0.0
       mdast-util-to-string: 4.0.0
@@ -6143,11 +6143,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@docpine/kit@0.1.1(@types/node@20.19.43)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(terser@5.51.4)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@20.19.43)))(yaml@2.9.1)':
+  '@docpine/kit@0.1.2(@types/node@20.19.43)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(terser@5.51.4)(webpack@5.114.4(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@20.19.43)))(yaml@2.9.1)':
     dependencies:
-      '@docpine/core': 0.1.1(supports-color@8.1.1)
-      '@docpine/mdx': 0.1.1(@types/node@20.19.43)(supports-color@8.1.1)
-      '@docpine/ui': 0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@docpine/core': 0.1.2(supports-color@8.1.1)
+      '@docpine/mdx': 0.1.2(@types/node@20.19.43)(supports-color@8.1.1)
+      '@docpine/ui': 0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@8.1.1)(zod@4.6.7)
       '@tailwindcss/vite': 4.3.5(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       github-slugger: 2.0.0
@@ -6179,9 +6179,9 @@ snapshots:
       - webpack
       - yaml
 
-  '@docpine/mdx@0.1.1(@types/node@20.19.43)(supports-color@8.1.1)':
+  '@docpine/mdx@0.1.2(@types/node@20.19.43)(supports-color@8.1.1)':
     dependencies:
-      '@docpine/core': 0.1.1(supports-color@8.1.1)
+      '@docpine/core': 0.1.2(supports-color@8.1.1)
       '@mdx-js/mdx': 3.1.1(supports-color@8.1.1)
       '@shikijs/transformers': 4.8.2
       '@shikijs/twoslash': 4.8.2(supports-color@8.1.1)(typescript@5.9.3)
@@ -6202,11 +6202,11 @@ snapshots:
       - colorjs.io
       - supports-color
 
-  '@docpine/ui@0.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+  '@docpine/ui@0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@codemirror/lang-javascript': 6.2.5
       '@codemirror/language': 6.13.1
-      '@docpine/core': 0.1.1(supports-color@8.1.1)
+      '@docpine/core': 0.1.2(supports-color@8.1.1)
       '@lezer/highlight': 1.2.5
       codemirror: 6.0.2
       react: 19.3.1
